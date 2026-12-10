@@ -1,0 +1,10 @@
+# Raw downloads and crawls: never committed (design draft §10.1)
+data/raw/
+data/
+.env
+.env.*
+__pycache__/
+.venv/
+*.pyc
+node_modules/
+release/
