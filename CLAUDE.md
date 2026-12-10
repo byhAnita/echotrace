@@ -1,15 +1,17 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-10 (after Batch A)
-- Written by: Claude Code. Branch `dev`. Nothing pushed; no remote.
-- Phase 0 plan approved: `docs/phase0-plan.md` (batches A–D, each one commit).
-- Done: Batch A. Fanchive's fetch layer has been ported to `backend/src/echotrace/fetch/` (limiter, http, store, context), along with a minimal
-  `sources/base.py` and 49 tests. Six guards were mutation-verified, each RED then restored: the delay floor, the UA, no cookies, replay,
-  the `.part` name check and the no-network guard.
-- Verified: in `backend/`, `uv run pytest` gives 49 passed, `uv run ruff check` and `ruff format --check` are clean, and `uv run mypy` (strict) is clean.
-- Not verified: speaker attribution in the transcript (Yuhan); video URL. No live request has been made yet.
-- Next action: Batch B, the reconnaissance spike `scripts/spike/tieba_recon.py`, about 30 polite requests, with findings in `docs/SOURCES.md`.
-  Then **stop for review** with Yuhan before Batch C.
+## Pick up here — 2026-12-10 (after Batch B, review stop)
+- Written by Claude Code, on branch `dev`. Nothing has been pushed, and there is no remote.
+- Batch A (fetch layer port) is commit 3fa0375. Batch B (recon spike) is the next commit, with no uncommitted work.
+- Batch B results (`docs/SOURCES.md`): the Tieba web returns 403 (百度安全验证). The Weibo API redirects to the visitor
+  check. The Wayback Machine has sparse page-1 snapshots only. There were 16 live requests; the run's manifest SHA is in SOURCES.md.
+- A safety classifier blocked a retry of the 403'd Tieba URL with Accept headers (it read as evading a block).
+  Don't retry that or any other route to Tieba without Yuhan's explicit OK.
+- Verified: in `backend/`, pytest, ruff and mypy are green (no backend change in B), and ruff is clean on `scripts/spike/tieba_recon.py`.
+- Not verified: speaker attribution in the transcript (Yuhan); the video URL; whether the 403 depends on the UA, headers or IP;
+  whether the aiotieba app API reaches 2008–2012 threads.
+- Next action: **wait for Yuhan** on D1 (Tieba route), D2 (Weibo) and D3 (term-per-year from thread text) in
+  `docs/SOURCES.md`. Record her answers in design-draft 16, then finalise Batch C in `docs/phase0-plan.md`.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's
@@ -32,5 +34,8 @@ wording. The full design is in `docs/design-draft.md`.
 - The 2012 episode names no one and contains none of 许飞/告密/背刺/插刀/出卖/律师函/私活.
   She heard about the friend going "to the boss" from the company. Details:
   `docs/transcripts/balingshangxian-2012.md`.
+- Anonymous access (2026-12-10, from Sweden): `tieba.baidu.com` /f and /p return 403 (百度安全验证);
+  robots.txt disallows `/f/search` for every named crawler; m.weibo.cn redirects to the visitor check. Details: `docs/SOURCES.md`.
+- The Wayback snapshot of 许飞吧 on 2012-07-18 shows a counter of 605,944 threads and 20,450,181 posts; no Wayback snapshots for 2013–2015.
 - The Baidu mirror of 厉娜's Weibo starts on 2018-12-07, and her Sina blog covers 2007 to 2010
   (both per Fanchive's docs). So for H5 there is no own-post data for 2010 to 2018.

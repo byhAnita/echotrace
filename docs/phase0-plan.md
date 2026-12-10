@@ -38,6 +38,15 @@ Port, renaming `fanchive`→`echotrace`, with their tests:
 Findings → `docs/SOURCES.md` (endpoint, what it returns, date field, limits, refusal signal), committed.
 **Stop here** and review with Yuhan; Batch C's details depend on it.
 
+**Outcome (2026-12-10).** It used 16 live requests, ended early, and the findings are in `docs/SOURCES.md`.
+- The Tieba web (`/f`, `/p`) returns HTTP 403 with a 百度安全验证 JS challenge.
+- robots.txt disallows `/f/search` for every crawler it names, so it was not requested.
+- m.weibo.cn redirects to the Sina Visitor System.
+- The Wayback Machine has only sparse page-1 snapshots and no thread pages.
+
+So nothing on the per-forum list was measured beyond what the Wayback snapshots show. Batch C waits on
+decisions D1–D3 in `docs/SOURCES.md`.
+
 ## Batch C — probes (outline; finalised after B)
 Each probe = `iter_raw()` adapter + pure parser tested on trimmed fixtures + a summary script writing a table.
 1. **Tieba reachability**: full thread-list walk per forum → tids; stratified sample of threads by tid range → creation year; reachable-per-year vs displayed totals → coverage per (forum, year). Sets the H2 threshold proposal.
