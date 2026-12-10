@@ -1,26 +1,27 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-10 (Batch C + step 7 done; comments crawl awaits approval; then Batch D)
+## Pick up here — 2026-12-10 (Batch C steps 0-8 done; Batch D, the coverage.md write-up, is next)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public, created
-  with Yuhan's OK on 2026-12-10); `dev` was pushed up to f1124e4. The step-7 commit after it is not pushed
+  with Yuhan's OK on 2026-12-10). Pushed up to f077866 (step 7). The step-8 commit after it is not pushed
   (each push needs her OK). `main` is not on the remote. Nothing is uncommitted.
 - Batch C live runs, all within budget, 0 refusals (`docs/SOURCES.md`, "Batch C runs"): Wayback 85; `pb/page`
-  survival 1,187; `frs/page` list depth 67; step 7 (CP forums, `scripts/phase0/feixue.py`): 飞雪王道吧 3 + 2,
-  飞雪吧 34 + 357. Derived CSVs are in `data/phase0/` (gitignored), regenerated offline by the scripts'
-  `summary` commands and `thread_text.py --source <run key>`.
+  survival 1,187; `frs/page` list depth 67; step 7 (CP forums, `feixue.py`): 飞雪王道吧 3 + 2, 飞雪吧 34 + 357;
+  step 8 (`deep.py`): floor-comment probe 10, later pages 2,111, floor comments 1,612. Derived CSVs are in
+  `data/phase0/` (gitignored), regenerated offline by the scripts' `summary` commands and
+  `thread_text.py --source <run key> [--deep]`.
 - Headline results:
   - pre-2016 threads survive at 50-90% per creation year; the 2016 list floor is a listing cutoff;
-  - 飞雪王道吧 is abandoned since 2006; 飞雪吧 is the CP forum: 2,823 listed threads, mostly 2006-2009 and
-    2026-11 on, almost none 2011-2024; its fetched text has no post from 2011 or 2012;
-  - narrative terms are nearly absent everywhere, except 飞雪吧 2026 (告密 3, 出卖 1, 雪藏 1, 八零上线 1);
-  - every text count covers floors 1-30 (page 1) only; later pages and 楼中楼 are not fetched.
-- Verified: `uv run pytest` (123 passed), ruff check and format, mypy, all green in `backend/`; the new
-  `per_cell_for_cap` test was seen RED under two mutations.
-- Not verified: speaker attribution (Yuhan); the video URL; 楼中楼 without login; Baidu's ToS on automated
-  access; whether the low 2012 cells are one deletion event; the 2026 show the 飞雪吧 replies mention.
-- Next action: Yuhan asked (2026-12-10) to crawl comments and grep them. Proposal waiting for her approval
-  (`docs/SOURCES.md`, "Not yet fetched"): a 10-request anonymous 楼中楼 probe, then pages up to 10 per thread
-  (1,158 requests) plus the last page and 5 spread pages of the 74 longer threads (about 440). Then Batch D.
+  - 飞雪王道吧 is abandoned since 2006; 飞雪吧 is the CP forum (2,823 listed threads, mostly 2006-2009 and 2026-11 on);
+  - floor comments (楼中楼) open with no login; none is dated before 2012;
+  - with later pages and comments (41,062 units in step 2's threads, 13,560 in 飞雪吧) the narrative terms stay
+    near absent: sampling list-page threads, not reading depth, is what misses the hostility.
+- Verified: `uv run pytest` (127 passed), ruff check and format, mypy, all green in `backend/`. New tests
+  (`floor_body`, `parse_floor`, `later_pages`, `per_cell_for_cap`) were each seen RED under mutation.
+- Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low
+  2012 cells are one deletion event; the 2026 show the 飞雪吧 replies mention.
+- Next action: Batch D in `docs/phase0-plan.md` (`docs/coverage.md`). It needs Yuhan's decision on how to find
+  hostile threads, since sampled list-page threads hold almost none of the terms even read in depth. "Crawl all"
+  is P2 in `docs/PROPOSALS.md`.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's
@@ -58,5 +59,7 @@ wording. The full design is in `docs/design-draft.md`.
 - The thread list's `created` is not the creation time for old threads (reply-sorted and featured lists show
   dates years later); read creation time from `pb/page`. The Tieba app API serves 飞雪王道吧 (2 threads) and
   飞雪吧 (2,823 threads); 飞雪吧's featured list reaches back to 2006.
+- Floor comments (`c/f/pb/floor`, cmd 302002) open anonymously (2026-12-10); `total_page` can read 0 on a floor
+  that holds comments, so page on while a page is full (30).
 - The Baidu mirror of 厉娜's Weibo starts on 2018-12-07, and her Sina blog covers 2007 to 2010
   (both per Fanchive's docs). So for H5 there is no own-post data for 2010 to 2018.

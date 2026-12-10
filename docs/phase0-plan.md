@@ -113,6 +113,21 @@ before parsing. A refusal or an unexpected error code stops the run.
    **As run:** 飞雪王道吧 is abandoned (2 threads served; its pinned thread sends readers to 飞雪吧), so 飞雪吧 was
    added with the same caps (`--forum feixueba`). 飞雪王道吧: 3 + 2 requests; 飞雪吧: 34 + 357; 0 refusals. Results:
    `docs/SOURCES.md`, "Step 7". Open: floors after page 1 and 楼中楼 are not fetched (same section).
+8. **Later pages and floor comments** (approved by Yuhan, 2026-12-10, "approve with your current plan"; the full
+   crawl is P2 in `docs/PROPOSALS.md`). `scripts/phase0/deep.py`, over the opened threads of step 2 (`survival`)
+   and of step 7 (`feixueba_threads`):
+   - `probe`: page 1 of the comments of the 10 step-2 floors with the most comments, through
+     `c/f/pb/floor` (cmd 302002, aiotieba's `get_comments`), with no login, like the other calls. If any answer is
+     a login demand or a refusal, the run stops and no comment is fetched; a login is a red line.
+   - `pages`: pages 2 to 10 of every thread; for a thread with more than 10 pages, also its last page and 5 pages
+     spread evenly between 11 and the last (seeded positions are not needed: even spacing is fixed). Cap: 2,200
+     `pb/page` requests (1,602 for step 2, 579 for 飞雪吧, calculated from the reported `total_page`).
+   - `comments`: every comment page of every fetched floor whose `sub_post_number` is not 0, in thread order.
+     Cap: 3,000 `pb/floor` requests; the page-1 floors alone need about 564 at 10 comments a page (an estimate:
+     the page size is read from the probe). Over the cap, the run stops and the rest is reported, not fetched.
+   - Text: `thread_text.py` counts floors and comments together, and reports them separately.
+   **As run:** probe 10, pages 2,111, comments 1,612 requests; 0 refusals; floor comments open with no login.
+   Results: `docs/SOURCES.md`, "Step 8". The narrative terms stay near absent with 4.6 times the text.
 
 Gaps that stay open: 2013–2015 has no Wayback snapshots, so no frame (unless step 3 finds older list
 pages); 06超女吧 and 飞雪王道吧 have no snapshots (names unverified); 楼中楼 (replies inside a floor) are

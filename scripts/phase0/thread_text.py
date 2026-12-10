@@ -1,16 +1,19 @@
-"""Batch C steps 4 and 5, offline: term counts per year and posts per author.
+"""Batch C steps 4, 5 and 8, offline: term counts per year and posts per author.
 
 Reads one finished pb/page run (--source: step 2, survival.py, by default; or a
-step-7 run of feixue.py) and nothing else; no network. Other sources write CSVs
-with the source as a suffix.
-- Step 4 (design-draft 5.4, D3): for each year, the posts fetched (floors 1-30 of
-  page 1 of each opened thread) and, per lexicon term, how many of them contain it.
-  A post's year is its own time in China time (UTC+8), not its thread's.
-- Step 5 (L4 input): how many posts each author wrote in that same set, as a
+step-7 run of feixue.py) and nothing else; no network. With --deep, it adds the
+step-8 runs of deep.py for the same threads: floors from later pages (deep_pages)
+and comments inside floors (deep_comments). Other sources than the default, and
+--deep, write CSVs with a suffix.
+- Step 4 (design-draft 5.4, D3): for each year, the units of text fetched (floors,
+  and with --deep comments) and, per lexicon term, how many units contain it, for
+  all units and for comments alone. A unit's year is its own time in China time
+  (UTC+8), not its thread's. Floors and comments are each counted once (by id).
+- Step 5 (L4 input): how many units each author wrote in that same set, as a
   distribution only. No author id is written anywhere.
 
 Run from backend/:
-    uv run python -I ../scripts/phase0/thread_text.py
+    uv run python -I ../scripts/phase0/thread_text.py [--source KEY] [--deep]
 """
 
 from __future__ import annotations
@@ -18,12 +21,14 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import re
 import sys
 from collections import Counter, defaultdict
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-from echotrace.fetch.store import MANIFEST, RawStore
+from echotrace.fetch.store import MANIFEST, RawRun, RawStore
 from echotrace.lexicon import Matcher, load
 from echotrace.sources.tieba import app_api
 
@@ -33,61 +38,121 @@ CHINA = timezone(timedelta(hours=8))
 # finished tieba_app pb/page runs: step 2, and step 7 (feixue.py)
 SOURCES = ("survival", "feixue_threads", "feixueba_threads")
 BUCKETS = [(1, 1), (2, 2), (3, 5), (6, 10), (11, 50), (51, None)]
+FLOOR_FILE = re.compile(r"^floor_(\d+)_(\d+)_pn\d+\.bin$")
 
 
-def opened_pages(source: str) -> tuple[str, list[app_api.PbPage]]:
-    run = RawStore(DATA).finished_run("tieba_app", source)
-    pages = []
+@dataclass(frozen=True)
+class Unit:
+    """One piece of text someone wrote: a floor or a comment inside a floor."""
+
+    tid: int
+    comment: bool
+    time: int
+    author_id: int
+    text: str
+
+
+def bodies(run: RawRun) -> list[tuple[str, bytes]]:
+    out = []
     for line in (run.path / MANIFEST).read_text(encoding="utf-8").splitlines():
-        entry = json.loads(line)
+        name = json.loads(line)["file"]
+        out.append((name, (run.path / name).read_bytes()))
+    return out
+
+
+def floors_of(run: RawRun) -> list[app_api.PbPage]:
+    pages = []
+    for _, body in bodies(run):
         try:
-            pages.append(app_api.parse_pb((run.path / entry["file"]).read_bytes()))
+            pages.append(app_api.parse_pb(body))
         except app_api.ApiError as exc:
             if exc.code not in app_api.GONE_CODES:
                 raise
-    return run.id, pages
+    return pages
+
+
+def units(source: str, deep: bool) -> tuple[str, list[Unit]]:
+    store = RawStore(DATA)
+    run = store.finished_run("tieba_app", source)
+    pages = floors_of(run)
+    tids = {pg.tid for pg in pages}
+    ids = [run.id]
+    if deep:
+        more = store.finished_run("tieba_app", "deep_pages")
+        pages += [pg for pg in floors_of(more) if pg.tid in tids]
+        ids.append(more.id)
+    floors: dict[int, Unit] = {}
+    for pg in pages:
+        for f in pg.posts:
+            floors[f.pid] = Unit(pg.tid, False, f.time, f.author_id, f.text)
+    comments: dict[int, Unit] = {}
+    if deep:
+        run_c = store.finished_run("tieba_app", "deep_comments")
+        ids.append(run_c.id)
+        for name, body in bodies(run_c):
+            m = FLOOR_FILE.match(name)
+            if m is None:
+                raise ValueError(f"unexpected file in deep_comments: {name}")
+            tid = int(m.group(1))
+            if tid not in tids:
+                continue
+            try:
+                page = app_api.parse_floor(body)
+            except app_api.ApiError as exc:
+                if exc.code not in app_api.GONE_CODES:
+                    raise
+                continue
+            for c in page.comments:
+                comments[c.cid] = Unit(tid, True, c.time, c.author_id, c.text)
+    return "+".join(ids), [*floors.values(), *comments.values()]
 
 
 def year(ts: int) -> int:
     return datetime.fromtimestamp(ts, CHINA).year
 
 
-def terms_by_year(pages: list[app_api.PbPage], suffix: str) -> None:
+def terms_by_year(items: list[Unit], suffix: str) -> None:
     lexicon = load()
     terms = lexicon.terms()
     matcher = Matcher(terms)
-    posts: Counter[int] = Counter()
+    n_floors: Counter[int] = Counter()
+    n_comments: Counter[int] = Counter()
     threads: dict[int, set[int]] = defaultdict(set)
     hits: dict[int, Counter[str]] = defaultdict(Counter)
-    for page in pages:
-        for p in page.posts:
-            y = year(p.time)
-            posts[y] += 1
-            threads[y].add(page.tid)
-            for t in matcher.find(p.text):
-                hits[y][t] += 1
-    years = sorted(posts)
+    comment_hits: dict[int, Counter[str]] = defaultdict(Counter)
+    for u in items:
+        y = year(u.time)
+        (n_comments if u.comment else n_floors)[y] += 1
+        threads[y].add(u.tid)
+        for t in matcher.find(u.text):
+            hits[y][t] += 1
+            if u.comment:
+                comment_hits[y][t] += 1
+    years = sorted(set(n_floors) | set(n_comments))
     with (OUT / f"terms_by_year{suffix}.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["term", "group", "context_dependent", *years])
-        w.writerow(["(posts)", "", "", *(posts[y] for y in years)])
-        w.writerow(["(threads)", "", "", *(len(threads[y]) for y in years)])
+        w.writerow(["term", "group", "context_dependent", "unit", *years])
+        w.writerow(["(floors)", "", "", "", *(n_floors[y] for y in years)])
+        w.writerow(["(comments)", "", "", "", *(n_comments[y] for y in years)])
+        w.writerow(["(threads)", "", "", "", *(len(threads[y]) for y in years)])
         group_of: dict[str, list[str]] = defaultdict(list)  # a term may sit in two groups
         for g, ts in lexicon.groups.items():
             for t in ts:
                 group_of[t].append(g)
         for t in terms:
             flag = int(t in lexicon.context_dependent)
-            w.writerow([t, "+".join(group_of[t]), flag, *(hits[y][t] for y in years)])
+            g = "+".join(group_of[t])
+            w.writerow([t, g, flag, "all", *(hits[y][t] for y in years)])
+            w.writerow([t, g, flag, "comment", *(comment_hits[y][t] for y in years)])
     print(f"lexicon {lexicon.version}: {len(terms)} terms")
-    print("year  posts threads  terms with hits (posts)")
+    print("year  floors comments threads  terms with hits (units)")
     for y in years:
         top = ", ".join(f"{t} {n}" for t, n in hits[y].most_common(6))
-        print(f"{y}  {posts[y]:5} {len(threads[y]):7}  {top}")
+        print(f"{y}  {n_floors[y]:6} {n_comments[y]:8} {len(threads[y]):7}  {top}")
 
 
-def authors(pages: list[app_api.PbPage], suffix: str) -> None:
-    by_author: Counter[int] = Counter(p.author_id for page in pages for p in page.posts)
+def authors(items: list[Unit], suffix: str) -> None:
+    by_author: Counter[int] = Counter(u.author_id for u in items)
     unknown = by_author.pop(0, 0)
     counts = sorted(by_author.values(), reverse=True)
     total = sum(counts)
@@ -112,13 +177,15 @@ def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
     p = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     p.add_argument("--source", choices=SOURCES, default="survival")
-    source = p.parse_args().source
-    suffix = "" if source == "survival" else f"_{source}"
-    run_id, pages = opened_pages(source)
+    p.add_argument("--deep", action="store_true", help="add step 8's later pages and comments")
+    a = p.parse_args()
+    suffix = ("" if a.source == "survival" else f"_{a.source}") + ("_deep" if a.deep else "")
+    run_ids, items = units(a.source, a.deep)
     OUT.mkdir(parents=True, exist_ok=True)
-    print(f"run {run_id}: {len(pages)} opened threads")
-    terms_by_year(pages, suffix)
-    authors(pages, suffix)
+    n_comments = sum(u.comment for u in items)
+    print(f"runs {run_ids}: {len(items) - n_comments} floors, {n_comments} comments")
+    terms_by_year(items, suffix)
+    authors(items, suffix)
     print(f"wrote {OUT / f'terms_by_year{suffix}.csv'} and {OUT / f'posts_per_author{suffix}.csv'}")
     return 0
 

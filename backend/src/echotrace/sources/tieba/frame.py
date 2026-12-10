@@ -71,3 +71,18 @@ def per_cell_for_cap(sizes: dict[int, int], cap: int) -> int:
     while k < largest and sum(min(k + 1, n) for n in sizes.values()) <= cap:
         k += 1
     return k
+
+
+def later_pages(total: int, full: int, spread: int) -> list[int]:
+    """Pages to fetch after page 1 of a thread with `total` pages: 2..full, and for a
+    longer thread its last page plus up to `spread` pages spaced evenly over
+    full+1..total-1. Fixed positions: the same thread always gives the same pages."""
+    out = list(range(2, min(total, full) + 1))
+    if total > full:
+        lo, hi = full + 1, total - 1
+        if hi >= lo:
+            n = min(spread, hi - lo + 1)
+            step = (hi - lo) / max(n - 1, 1)
+            out += sorted({lo + round(i * step) for i in range(n)})
+        out.append(total)
+    return out

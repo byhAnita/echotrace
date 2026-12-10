@@ -5,7 +5,13 @@ from __future__ import annotations
 from hypothesis import given
 from hypothesis import strategies as st
 
-from echotrace.sources.tieba.frame import FrameRow, build_frame, per_cell_for_cap, sample
+from echotrace.sources.tieba.frame import (
+    FrameRow,
+    build_frame,
+    later_pages,
+    per_cell_for_cap,
+    sample,
+)
 from echotrace.sources.tieba.list_html import ListRow
 
 
@@ -72,3 +78,28 @@ def test_the_per_cell_size_is_the_largest_that_fits_the_cap(
 def test_small_cells_are_taken_whole_and_leave_their_share_to_large_ones() -> None:
     assert per_cell_for_cap({2012: 3, 2016: 100, 2020: 100}, 103) == 50
     assert per_cell_for_cap({2012: 3, 2016: 10}, 1000) == 10
+
+
+@given(st.integers(0, 20_000), st.integers(1, 20), st.integers(0, 8))
+def test_later_pages_read_the_head_whole_then_spread_and_last(
+    total: int, full: int, spread: int
+) -> None:
+    got = later_pages(total, full, spread)
+    assert got == sorted(set(got)), "each page once, in order"
+    assert all(2 <= pn <= total for pn in got)
+    assert [pn for pn in got if pn <= full] == list(range(2, min(total, full) + 1))
+    tail = [pn for pn in got if pn > full]
+    if total > full:
+        assert tail[-1] == total
+        middle = tail[:-1]
+        assert len(middle) == min(spread, max(0, total - 1 - full))
+        if len(middle) >= 2:
+            assert middle[0] == full + 1 and middle[-1] == total - 1, "spread covers the range"
+    else:
+        assert tail == []
+
+
+def test_later_pages_of_a_long_thread() -> None:
+    assert later_pages(12_890, 10, 5) == [*range(2, 11), 11, 3231, 6450, 9669, 12889, 12890]
+    assert later_pages(13, 10, 5) == [*range(2, 11), 11, 12, 13]
+    assert later_pages(12, 10, 5) == [*range(2, 11), 11, 12]  # one page between head and last

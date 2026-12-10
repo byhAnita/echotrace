@@ -17,7 +17,7 @@ from hypothesis import given, settings
 from hypothesis import strategies as st
 
 from echotrace.sources.tieba import app_api, wire
-from echotrace.sources.tieba.app_api import ApiError, PageInfo, PostRow, ThreadRow
+from echotrace.sources.tieba.app_api import ApiError, CommentRow, PageInfo, PostRow, ThreadRow
 
 F = descriptor_pb2.FieldDescriptorProto
 SCALAR = {
@@ -113,6 +113,28 @@ SCHEMA: dict[str, list[tuple[int, str, str, bool]]] = {
         (25, "common", "CommonReq", False),
     ],
     "PbReq": [(1, "data", "PbReqData", False)],
+    "FloorReqData": [
+        (1, "kz", "int64", False),
+        (2, "pid", "int64", False),
+        (3, "spid", "int64", False),
+        (4, "pn", "int32", False),
+        (9, "common", "CommonReq", False),
+    ],
+    "FloorReq": [(1, "data", "FloorReqData", False)],
+    "User": [(2, "id", "int64", False), (3, "name", "string", False)],
+    "SubPostList": [
+        (1, "id", "int64", False),
+        (2, "content", "PbContent", True),
+        (3, "time", "uint32", False),
+        (4, "author_id", "int64", False),
+        (7, "author", "User", False),
+    ],
+    "FloorData": [
+        (1, "page", "Page", False),
+        (3, "post", "Post", False),
+        (4, "subpost_list", "SubPostList", True),
+    ],
+    "FloorRes": [(1, "error", "Error", False), (2, "data", "FloorData", False)],
 }
 
 
@@ -297,6 +319,14 @@ def test_pb_request_equals_protobuf_serialization(tid: int, pn: int, rn: int) ->
     assert app_api.pb_body(tid, pn, rn) == want.SerializeToString()
 
 
+@given(tid=st.integers(1, 2**63 - 1), pid=st.integers(1, 2**63 - 1), pn=st.integers(1, 10_000))
+def test_floor_request_equals_protobuf_serialization(tid: int, pid: int, pn: int) -> None:
+    want = PB["FloorReq"]()
+    want.data.kz, want.data.pid, want.data.pn = tid, pid, pn  # a floor: pid, not spid
+    _common(want.data)
+    assert app_api.floor_body(tid, pid, pn) == want.SerializeToString()
+
+
 def test_multipart_carries_the_body_in_the_declared_boundary() -> None:
     body = app_api.multipart(b"\x00proto\xff")
     boundary = app_api.HEADERS["Content-Type"].split("boundary=")[1]
@@ -392,12 +422,38 @@ def test_pb_page_reads_what_protobuf_wrote(page: Any, thread: Any, floors: list[
     ]
 
 
+@st.composite
+def comments(draw: st.DrawFn) -> Any:
+    c = PB["SubPostList"](id=draw(i64), time=draw(u32), author_id=draw(i64))
+    c.author.id, c.author.name = draw(i64), draw(text)
+    for _ in range(draw(st.integers(0, 4))):
+        c.content.add(type=draw(st.sampled_from(FRAG_TYPES)), text=draw(text), uid=draw(i64))
+    return c
+
+
+@given(page=pages(), floor=posts(), rows=st.lists(comments(), max_size=4))
+@settings(max_examples=200)
+def test_floor_page_reads_what_protobuf_wrote(page: Any, floor: Any, rows: list[Any]) -> None:
+    res = PB["FloorRes"]()
+    res.data.page.CopyFrom(page)
+    res.data.post.CopyFrom(floor)  # the floor itself comes along; it is not a comment
+    res.data.subpost_list.extend(rows)
+    got = app_api.parse_floor(res.SerializeToString())
+    assert got.page == want_page(page)
+    assert list(got.comments) == [
+        CommentRow(
+            c.id, c.time, c.author.id, "".join(f.text for f in c.content if f.type in WRITTEN)
+        )
+        for c in rows
+    ]
+
+
 @given(code=st.integers(1, 2**31 - 1), msg=text)
 def test_a_nonzero_errorno_raises_with_its_code(code: int, msg: str) -> None:
     res = PB["PbRes"]()
     res.error.errorno, res.error.errmsg = code, msg
     res.data.thread.id = 1  # data present too: the error must still win
-    for parse in (app_api.parse_pb, app_api.parse_frs):
+    for parse in (app_api.parse_pb, app_api.parse_frs, app_api.parse_floor):
         with pytest.raises(ApiError) as caught:
             parse(res.SerializeToString())
         assert (caught.value.code, caught.value.text) == (code, msg)

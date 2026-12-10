@@ -1,8 +1,9 @@
 """Tieba's app API (decision D1, design-draft 10.1): request bodies and typed parsers.
 
-Two calls, both POST with a protobuf body in a one-part multipart form:
+Three calls, all POST with a protobuf body in a one-part multipart form:
 - frs/page: one page of a forum's thread list;
-- pb/page: one page of a thread's floors.
+- pb/page: one page of a thread's floors;
+- pb/floor: one page of the comments inside a floor (lou zhong lou).
 
 Field numbers come from aiotieba 4.9.0's generated descriptors (Unlicense),
 read as data, never imported. The request declares the Android client type
@@ -31,7 +32,8 @@ from echotrace.sources.tieba.wire import (
 HOST = "tiebac.baidu.com"
 FRS_URL = f"http://{HOST}/c/f/frs/page?cmd=301001"
 PB_URL = f"http://{HOST}/c/f/pb/page?cmd=302001"
-CLIENT_TYPE, CLIENT_VERSION = 2, "12.64.1.1"  # aiotieba's LEGACY_VERSION, used for these two calls
+FLOOR_URL = f"http://{HOST}/c/f/pb/floor?cmd=302002"
+CLIENT_TYPE, CLIENT_VERSION = 2, "12.64.1.1"  # aiotieba's LEGACY_VERSION, used for all three calls
 BOUNDARY = "-*endfield-"
 HEADERS = {
     "Content-Type": f"multipart/form-data; boundary={BOUNDARY}",
@@ -83,6 +85,18 @@ def pb_body(tid: int, pn: int, rn: int) -> bytes:
         + field_varint(13, rn)
         + field_varint(18, pn)
         + field_bytes(25, _common())
+    )
+    return field_bytes(1, data)
+
+
+def floor_body(tid: int, pid: int, pn: int) -> bytes:
+    """PbFloorReqIdl for page pn (from 1) of the comments inside floor pid of thread tid,
+    as aiotieba's get_comments sends it for a floor. Fields: data{1 kz, 2 pid, 4 pn, 9 common}."""
+    data = (
+        field_varint(1, tid)
+        + field_varint(2, pid)
+        + field_varint(4, pn)
+        + field_bytes(9, _common())
     )
     return field_bytes(1, data)
 
@@ -141,7 +155,7 @@ class PostRow:
     time: int  # unix seconds
     author_id: int
     text: str
-    sub_posts: int  # replies inside the floor (lou zhong lou); they are not fetched
+    sub_posts: int  # comments inside the floor (lou zhong lou): parse_floor reads them
 
 
 @dataclass(frozen=True)
@@ -151,6 +165,20 @@ class PbPage:
     created: int  # unix seconds
     page: PageInfo
     posts: tuple[PostRow, ...]
+
+
+@dataclass(frozen=True)
+class CommentRow:
+    cid: int
+    time: int  # unix seconds
+    author_id: int
+    text: str
+
+
+@dataclass(frozen=True)
+class FloorPage:
+    page: PageInfo
+    comments: tuple[CommentRow, ...]
 
 
 def _data(body: bytes) -> Fields:
@@ -218,3 +246,19 @@ def parse_pb(body: bytes) -> PbPage:
         for p in messages(data, 6)
     )
     return PbPage(thread.tid, thread.title, thread.created, _page(message(data, 3)), posts)
+
+
+def parse_floor(body: bytes) -> FloorPage:
+    """PbFloorResIdl: data{1 page, 4 subpost_list}. SubPostList: 1 id, 2 content, 3 time,
+    7 author{2 id}; the author is read from the User message, as aiotieba does."""
+    data = _data(body)
+    comments = tuple(
+        CommentRow(
+            cid=int64(c, 1),
+            time=uint32(c, 3),
+            author_id=int64(message(c, 7), 2),
+            text=post_text(messages(c, 2)),
+        )
+        for c in messages(data, 4)
+    )
+    return FloorPage(_page(message(data, 1)), comments)

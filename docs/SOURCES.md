@@ -263,14 +263,33 @@ Added by Yuhan on 2026-12-10. `scripts/phase0/feixue.py`; days and years in Chin
   not change step 3: no pre-2016 survivor is in any creation-sorted list. `list_depth.py` now prints China days
   like the other scripts (it printed UTC days before; no count changed).
 
-### Not yet fetched: later pages and floor comments
-Every text count above uses page 1 (floors 1–30) only. In step 2's 775 opened threads:
-- 264 threads have more pages, 64,767 pages in all; the largest threads have 12,890 and 12,429 pages. Pages per
-  thread capped at 10 would cost 1,158 more requests and complete 701 of the 775 threads; at 20, 1,817 (715); at 50,
-  3,343 (729). (Calculated from the `total_page` the API reported, not measured by fetching.)
-- The floors report 1,001 comments inside floors (楼中楼, `sub_posts`); none was fetched. aiotieba logs in for
-  them; whether they open anonymously is **unverified**.
-A proposal (pages up to 10 per thread, sampled pages beyond, a 10-request anonymous 楼中楼 probe) awaits Yuhan.
+### Step 8: later pages and floor comments (measured)
+Approved by Yuhan on 2026-12-10; the full crawl is P2 in `docs/PROPOSALS.md`. `scripts/phase0/deep.py`, over the
+opened threads of step 2 (775) and of step 7's 飞雪吧 sample (357). All runs: 0 refusals, no deleted thread or floor.
+- **Probe** `20261210T055408Z`: 10 `pb/floor` requests (cmd 302002), no login, SHA-256
+  `4e167d38d1ccfdfaa90dc9fe5fa07df062b86db739761214e54654755977bcd4`. **Floor comments (楼中楼) open
+  anonymously.** Every comment has text and a time; `page_size` is 30. Seven of the ten floors report `total_page`
+  0 while holding comments, so the crawler also asks for the next page whenever a page is full. One floor reporting
+  27 comments returned 21.
+- **Pages** `20261210T055451Z`: 2,111 `pb/page` requests (cap 2,200; 1,563 for step 2, 548 for 飞雪吧), all opened,
+  SHA-256 `1047bc7ac6d1491f1b6826130cf0f7fa8a32e6f3da5dc1b243bcd2a2829151a1`. Pages 2-10 of every thread; for a
+  longer thread its last page and 5 pages spread evenly over 11..last-1 (`frame.later_pages`).
+- **Comments** `20261210T074047Z`: 1,612 `pb/floor` requests (cap 3,000) for the 1,611 fetched floors that have
+  comments; 3,169 comments, SHA-256 `33d0099ac032cdb48e480641ca0cd4e7714c877c47dd0e79cb228ea0fbb5bf5e`.
+  **No comment in either forum is dated before 2012.**
+- **Text now** (`thread_text.py --deep`, CSVs with suffix `_deep`):
+  - step 2's threads: 38,180 floors and 2,882 comments (page 1 alone: 9,010 floors), 6,040 authors;
+  - 飞雪吧: 13,273 floors and 287 comments (page 1 alone: 3,603), 1,953 authors.
+- **Narrative and 2012-source terms stay near absent.** Units (floors or comments) containing each term, all years:
+  - step 2's threads: 好朋友 23 (an everyday phrase; 1 in a comment), 雪藏 5, 无中生有 3, 对号入座 2, 告密 1 (2017),
+    出卖 1 (2006), 不止一次 1, 80上线 1 (2012); 背刺, 插刀, 打小报告, 卖队友, 白眼狼, 律师函, 私活 0;
+  - 飞雪吧: 好朋友 27, 出卖 6 (5 of them 2006-2008), 告密 3 (all 2026), 不止一次 3, 雪藏 1 (2026), 八零上线 1
+    (2026), 对号入座 1.
+  In 2012-2013, the year of the episode and the year after, the 2,841 units of step 2's threads (2012: 1,539 floors
+  and 99 comments; 2013: 788 and 415) contain one 2012 phrase (80上线) and no narrative term but 好朋友 (twice). So reading more of the same threads does not find the hostility: the
+  sample of list-page threads is the limit, not the depth of reading.
+- **P2's measurement cannot be made yet:** there are too few narrative hits to compare the rate per post in the
+  spread pages of long threads with the fully read threads.
 
 ## Decisions (Yuhan, 2026-12-10)
 
