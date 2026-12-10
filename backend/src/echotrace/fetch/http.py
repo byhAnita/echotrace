@@ -85,6 +85,19 @@ class Fetcher:
     def get(self, url: str, *, headers: Mapping[str, str] | None = None) -> Response:
         """GET with retries. Returns a 2xx response, or raises NotFound / FetchError.
         `headers` are added to this request; the user agent cannot be replaced."""
+        return self._send("GET", url, headers, None)
+
+    def post(
+        self, url: str, *, content: bytes, headers: Mapping[str, str] | None = None
+    ) -> Response:
+        """POST `content` under the same limits, retries and stop rules as get().
+        Retrying is only safe for a read, so use it for read APIs only (the Tieba
+        app API reads through POST; docs/SOURCES.md D1)."""
+        return self._send("POST", url, headers, content)
+
+    def _send(
+        self, method: str, url: str, headers: Mapping[str, str] | None, content: bytes | None
+    ) -> Response:
         if headers and any(name.lower() == "user-agent" for name in headers):
             raise ValueError("an adapter may not replace the User-Agent (design-draft 10.1)")
         problem = ""
@@ -95,7 +108,7 @@ class Fetcher:
             self.limiter.wait()
             wait = 0.0
             try:
-                r = self._client.get(url, headers=headers)
+                r = self._client.request(method, url, headers=headers, content=content)
             except httpx.TransportError as exc:  # connection errors and timeouts
                 problem = f"{type(exc).__name__}: {exc}"
                 continue

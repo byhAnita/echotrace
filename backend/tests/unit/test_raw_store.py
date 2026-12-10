@@ -186,3 +186,46 @@ def test_run_start_and_finish_records_read_back(run):
         "finished_at": (T0 + timedelta(minutes=2)).isoformat(),
         "counts": {"items": 3},
     }
+
+
+def test_posts_to_one_url_are_kept_apart_by_body_and_replayed(store, run, make_fetcher):
+    # The Tieba app API answers every page of every forum at one URL; only the
+    # body differs. A replay keyed by url alone would hand page 2 the bytes of page 1.
+    seen = []
+
+    def handler(request):
+        seen.append(request.content)
+        return httpx.Response(200, content=b"answer to " + request.content)
+
+    api = "http://app.example/c/f/frs/page?cmd=1"
+    first = CrawlContext(run, make_fetcher(handler), now=lambda: T0)
+    a = first.post(api, content=b"page1", kind="frs", name="a.bin")
+    b = first.post(api, content=b"page2", kind="frs", name="b.bin")
+    assert (a.body, b.body) == (b"answer to page1", b"answer to page2")
+    assert first.counts["fetched"] == 2
+
+    resumed = CrawlContext(RawRun(store.root, run.path), make_fetcher(handler), now=lambda: T0)
+    assert resumed.post(api, content=b"page2", kind="frs", name="b.bin").body == b"answer to page2"
+    assert resumed.post(api, content=b"page1", kind="frs", name="a.bin").body == b"answer to page1"
+    assert resumed.counts == {"fetched": 0, "replayed": 2, "not_found": 0}
+    assert seen == [b"page1", b"page2"]
+
+
+def test_a_post_404_is_recorded_under_its_body_and_replayed(store, run, make_fetcher):
+    seen = []
+
+    def handler(request):
+        seen.append(request.content)
+        return httpx.Response(404 if request.content == b"gone" else 200, content=b"ok")
+
+    api = "http://app.example/c/f/pb/page?cmd=2"
+    first = CrawlContext(run, make_fetcher(handler), now=lambda: T0)
+    with pytest.raises(NotFound):
+        first.post(api, content=b"gone", kind="pb", name="gone.bin")
+    assert first.post(api, content=b"kept", kind="pb", name="kept.bin").body == b"ok"
+
+    resumed = CrawlContext(RawRun(store.root, run.path), make_fetcher(handler), now=lambda: T0)
+    with pytest.raises(NotFound):
+        resumed.post(api, content=b"gone", kind="pb", name="gone.bin")
+    assert resumed.counts == {"fetched": 0, "replayed": 0, "not_found": 1}
+    assert seen == [b"gone", b"kept"]

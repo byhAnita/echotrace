@@ -7,20 +7,22 @@ Run `data/raw/spike/recon/20261210T021257Z/` (gitignored): 13 saved responses, m
 requests** in total, all at least 3 s apart, with no cookies, using our own user agent
 `echotrace/0.1.0 (non-commercial research crawler)`.
 
-Every number below is **measured** from that run, unless marked otherwise.
+Every number below is **measured** from that run (the app API probe from its own run), unless marked otherwise.
 
 ## Summary
 
 | Source | Anonymous result | Usable for Phase 0? |
 | --- | --- | --- |
-| tieba.baidu.com web (`/f` list, `/p` thread) | **HTTP 403**, a 百度安全验证 JS-challenge page | No, not without a decision (D1) |
-| tieba.baidu.com `/f/search` (in-forum search) | Not requested: robots.txt disallows it for every crawler it names | No (D3) |
+| tieba.baidu.com web (`/f` list, `/p` thread) | **HTTP 403**, a 百度安全验证 JS-challenge page | No (D1 chose the app API instead) |
+| tieba.baidu.com `/f/search` (in-forum search) | Not requested: robots.txt disallows it for every crawler it names | No (D3: count terms in thread text) |
 | Wayback CDX + snapshots of forum list pages | Works; sparse, page 1 only | Partly: dated "front page" samples |
 | Wayback snapshots of thread pages | 0 of 3 sampled 2012 threads archived | No (n = 3, so indicative only) |
-| m.weibo.cn API | Redirect to the Sina Visitor System (JS fingerprint, sets cookies) | No, not without a decision (D2) |
+| m.weibo.cn API | Redirect to the Sina Visitor System (JS fingerprint, sets cookies) | No: dropped from Phase 0 (D2) |
+| tiebac.baidu.com app API (`frs/page`, `pb/page`) | Answers anonymously; threads and posts carry creation times; the list reaches back only to 2016-03 | Yes (D1): old threads open by id |
 
-**Bottom line:** none of the plan's live Tieba probes (Batch C 1, 2, 4) can run as designed under the
-current rules (public web pages, no cookies, no captcha bypass). Batch C needs D1 to D3 decided first.
+**Bottom line:** the Tieba web is walled and Weibo is out of Phase 0. The app API opens old threads
+by id, including 2006 and 2012 ones, but its thread list does not reach before 2016. So the
+early-years sample comes from thread ids in dated Wayback snapshots (D1, probe section below).
 
 ## tieba.baidu.com (web)
 
@@ -92,26 +94,54 @@ anonymous API access is blocked at the first step. This matches why Fanchive use
     sort by creation time. No page cap is documented.
   - Whether 2008–2012 threads are reachable this way: **unverified**.
   - Its docs mention no 安全验证 or captcha.
-- The robots.txt of `tiebac.baidu.com` was not requested.
 
-## Decisions needed (Yuhan) before Batch C
+## Tieba app API probe (D1, 2026-12-10)
 
-- **D1: Tieba access route.**
-  - (a) The app API as aiotieba uses it. Anonymous, with our own UA, but it declares the Android
-    client type. It is not a public web page, and Baidu's terms of service on automated access are
-    **unverified**. If chosen: read `tiebac.baidu.com/robots.txt`, then a probe of at most 5 requests
-    that stops at the first refusal.
-  - (b) Collection from Yuhan's own browser (she exports or saves pages; the crawler parses them).
-    Human-paced and small samples only.
-  - (c) Wayback only: about 1–11 dated front pages a year to 2012, nothing for 2013–2015, no threads.
-  - (d) One web retry with honest Accept headers (the request the classifier refused).
-  - **Recommendation:** (a) under the probe limits above. It needs no login and no captcha bypass,
-    and it is what the research and tooling community uses. Record the client-type declaration
-    openly in design-draft 10.1. Use (c) as a dated cross-check either way.
-- **D2: Weibo.** (a) Accept the anonymous visitor cookie. That needs the visitor JS flow, so
-  effectively a browser. (b) Yuhan's logged-in session; design-draft 10.1 defaults to no. (c) Drop
-  Weibo comment depth from Phase 0 and record it as blocked. **Recommendation:** (c) for Phase 0;
-  revisit in Phase 2.
-- **D3: term-per-year without `/f/search`.** Count terms in the text of the sampled threads instead
-  of in a search engine's hits. This also removes the search ranking and cap bias. **Recommendation:**
-  adopt it; it depends on D1.
+Approved by Yuhan as D1 (a). Script: `scripts/spike/tieba_app_probe.py`. It POSTs a protobuf body
+(multipart part `data`, header `x_bd_data_type: protobuf`) through the same Fetcher, so the 3 s floor
+applies, no cookies are kept, the user agent is our own and it stops at the first refusal. The body declares
+`_client_type = 2` (Android) and `_client_version = "12.64.1.1"`. No login, sign, device id or
+cookie is sent. Before the first request, the hand-encoded bodies were parsed with aiotieba's
+descriptors and are byte-identical to protobuf's own serializer.
+
+- **robots.txt** of `tiebac.baidu.com` (run `data/raw/spike/recon/20261210T023300Z/`, 1 request,
+  manifest SHA-256 `88be77463ccaaad37cc1c173782bac98e2e675d49d34438a82beb791aa7b6709`): the same
+  file as the web host. No `*` group, and no group disallows `/c/f/frs/page` or `/c/f/pb/page`.
+- **Probe run** `data/raw/spike/app_probe/20261210T023635Z/`: **5 requests, 0 refusals**, manifest
+  SHA-256 `c41d34fabdcd1fed95804cae4020ee3f197d2f94d7cde2536314c3c9323ddb59`.
+
+All measured, from that run:
+
+| # | Request | Result |
+| --- | --- | --- |
+| 1 | `frs/page` 许飞, page 1, 30 a page, newest created first | 30 threads, each with `create_time`; `total_count` 1,614, `total_page` 54 |
+| 2 | `frs/page` 许飞, page 54 | 22 threads, created 2016-03-08 to 2016-03-30, then one from 2006-11-09; `has_more` 0 |
+| 3 | `pb/page` tid 1733474519 (newest in the 2012-07-18 Wayback list) | error 4, 贴子可能已被删除 ("the thread may have been deleted") |
+| 4 | `pb/page` tid 146410934 (the 2006 thread from request 2) | thread created 2006-11-09, 12 posts, each with its own time |
+| 5 | `pb/page` tid 1731433752 (median tid of the 2012-07-18 list) | thread created 2012-07-17, 7 posts, each with its own time; floor 2 has 2 replies inside the floor (楼中楼) |
+
+What it means:
+- **The thread list does not reach 2008–2015.** Sorted by creation, 许飞吧 lists 1,614 threads, back to
+  2016-03 only (plus one 2006 straggler). Whether that is a listing cap or the result of deletions is
+  **unverified**. Either way, the list cannot be the sampling frame for the early years.
+- **Old threads still open by id, with dated posts.** 1 of the 2 sampled 2012 threads is readable
+  (n = 2: no rate can be read from it).
+- **A sampling frame exists:** the Wayback snapshots of the forum's front page list thread ids at
+  known dates (46 snapshots of 许飞吧, 2008–2012 and 2016–2024). Opening those ids by `pb/page` gives
+  survival per snapshot year and the thread text. That is the redesigned Batch C probe 1.
+- The forum header's fields 10 and 11 read 20,700,508 and 20,698,562. The 2012 web counter read
+  605,944 threads and 20,450,181 posts, so field 10 is probably not a thread count. The mapping is
+  **unverified**; it is not used.
+- **Not tested:** replies inside a floor (楼中楼; aiotieba sends a login for those), `is_good`
+  (精品) lists, other forums, and rate behaviour beyond 5 requests.
+
+## Decisions (Yuhan, 2026-12-10)
+
+- **D1: Tieba access route = (a), the app API**, as aiotieba uses it: anonymous, with our own user
+  agent, declaring the Android client type, with no login, sign, device id or cookie. That declaration is recorded in
+  design-draft 10.1. The Wayback snapshots stay as the dated cross-check and as the early-years
+  sampling frame. (b) browser exports and (d) the Accept-header web retry were not chosen.
+- **D2: Weibo = (c).** Weibo comment depth is dropped from Phase 0 and recorded as blocked (visitor
+  wall); revisit in Phase 2.
+- **D3: term per year from thread text.** Terms are counted in the text of the sampled threads, not
+  in search hits. `/f/search` stays off-limits.

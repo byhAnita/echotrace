@@ -165,3 +165,33 @@ def test_the_real_network_is_blocked_in_tests():
     # conftest's guard: a client without a fake transport must not get out.
     with httpx.Client() as client, pytest.raises(AssertionError, match="real network"):
         client.get("http://echotrace-test.invalid/")
+
+
+# --- POST (the Tieba app API reads through POST: design-draft 10.1, docs/SOURCES.md D1) ---
+
+
+def test_post_sends_its_body_under_our_user_agent(make_fetcher):
+    handler, seen = scripted(200)
+    r = make_fetcher(handler).post(URL, content=b"\x0a\x02hi", headers={"X-Kind": "proto"})
+    assert seen[0].method == "POST"
+    assert seen[0].content == b"\x0a\x02hi"
+    assert seen[0].headers["X-Kind"] == "proto"
+    assert seen[0].headers["User-Agent"].startswith("echotrace/")
+    assert r.url == URL and r.status == 200
+
+
+def test_post_follows_the_same_stop_and_retry_rules(clock, make_fetcher):
+    handler, seen = scripted(503, 403)
+    with pytest.raises(FetchError, match="HTTP 403"):
+        make_fetcher(handler).post(URL, content=b"x")
+    assert [req.method for req in seen] == ["POST", "POST"]
+    assert [req.content for req in seen] == [b"x", b"x"]
+    assert clock.sleeps[0] == 10.0
+
+
+@pytest.mark.parametrize("name", ["User-Agent", "user-agent"])
+def test_post_cannot_replace_the_user_agent(make_fetcher, name):
+    handler, seen = scripted(200)
+    with pytest.raises(ValueError, match="User-Agent"):
+        make_fetcher(handler).post(URL, content=b"x", headers={name: "Mozilla/5.0"})
+    assert seen == []

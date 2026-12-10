@@ -24,6 +24,16 @@ Features don't get an entry here; `CLAUDE.md` describes how the system behaves n
 - Raw pages contain user names, so `data/` must never be committed (it is gitignored), and test fixtures have to be trimmed and pseudonymized by hand.
 - A 404 is recorded and replayed too, so a page that comes back later is only seen by a *new* run.
 
+**Extended for POST (2026-12-10).** The Tieba app API answers every forum and every page at one URL
+(`/c/f/frs/page?cmd=301001`), and only the protobuf body differs. Keyed by URL alone, a resumed run would
+hand page 2 the saved bytes of page 1, and nothing would fail: the parser would read valid data for the
+wrong page. `CrawlContext.post()` therefore keys the replay on `url#post-sha256=<body digest>`. A
+fragment is never sent to a server, so the key cannot change the request, and the manifest's `url` column
+stays readable. Two tests cover it, each seen failing against a mutated key (`test_posts_to_one_url_are_kept_apart_by_body_and_replayed`,
+`test_a_post_404_is_recorded_under_its_body_and_replayed`). Cost: the key depends on the exact body bytes,
+so two encodings of the same request are two cache entries. The probe's encoder therefore writes the canonical
+protobuf form (fields in number order, zero fields left out).
+
 ## Rate-limit floor as a code constant
 
 **What it is.** `RateLimiter` refuses any delay below `MIN_DELAY_FLOOR_S = 3.0`. A setting can slow a crawl down but never speed it up (design §10.1).

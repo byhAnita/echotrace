@@ -178,7 +178,7 @@ Stored in `packs/lexicon.yaml`, versioned. Seed terms to be curated in Phase 0:
 - CP / duo: 飞雪, 飞雪组合
 - Narrative terms: 告密, 背刺, 插刀, 出卖, 打小报告, 卖队友, 白眼狼, 二五仔, 发卖, 泄密, 私活, 律师函, 雪藏, 对号入座, 好朋友
 - Shows: 八零上线, 王牌对王牌, 后会友期, 乘风破浪, 浪姐, 歌手, 超级女声, 超女
-- **Term drift (Phase 0 task, decided 2026-12-10):** slang such as 背刺 may postdate 2012 (unverified). Before the lexicon is frozen, count each narrative term per year over the reachable corpus and record the table in `docs/coverage.md`. A term that is rare before 2016 must not be the only recall path for early items, or H2 is biased toward “later”.
+- **Term drift (Phase 0 task, decided 2026-12-10):** slang such as 背刺 may postdate 2012 (unverified). Before the lexicon is frozen, count each narrative term per year over the reachable corpus and record the table in `docs/coverage.md`. Counts come from the text of the sampled threads, not from search hits (D3, decided 2026-12-10): in-forum search is disallowed by robots.txt, and search ranking and page caps would bias the counts. A term that is rare before 2016 must not be the only recall path for early items, or H2 is biased toward “later”.
 - Variant handling: Traditional ↔ Simplified (OpenCC, as in Fanchive), pinyin initials, homophones (谐音), spaced or symbol-split characters.
 
 ---
@@ -356,6 +356,8 @@ release/v1.0.0/
 
 Public pages only; no login or captcha bypass; ≥ 3 s between requests with jitter; honor robots.txt where present [DECIDE for Weibo: whether to use the maintainer's own logged-in session at all — default **no** in Phase 1]. Raw data stays on the crawler's machine and is never committed.
 
+**Tieba app API (decided 2026-12-10, D1 in `docs/SOURCES.md`).** The Tieba web answers anonymous requests with a captcha wall, so Tieba is read through the Android app's API on `tiebac.baidu.com` (`/c/f/frs/page`, `/c/f/pb/page`), the route the open-source library aiotieba uses. This is not a public web page, and we say so openly. Requests carry our own user agent, and the protobuf body declares the Android client type (`_client_type = 2`, `_client_version = "12.64.1.1"`), as aiotieba's does. No login, sign, device id or cookie is sent, and nothing is bypassed: an error or refusal stops the run. robots.txt on that host disallows neither path. Baidu's terms of service on automated access are **unverified**. `/f/search` stays off-limits (robots.txt disallows it for every crawler it names). Weibo is out of Phase 0 (D2).
+
 ### 10.2 Pseudonymization
 
 `author_hash = HMAC-SHA256(secret_salt, platform + ":" + user_id)`. The salt is local, never published, and differs per deployment. Display names are never stored in normalized tables.
@@ -400,7 +402,7 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
-| **0 Feasibility** (1–2 wks) | Measure accessible coverage per venue for 2006–2016; Weibo comment depth; Wayback hits; early-years Tieba reachability (sets the H2 threshold); seed lexicon + term-per-year table; author activity distribution for L4 threshold | `docs/coverage.md` with numbers; go/no-go per research question |
+| **0 Feasibility** (1–2 wks) | Measure accessible coverage per venue for 2006–2016; Weibo comment depth (dropped 2026-12-10, D2: visitor wall; Phase 2); Wayback hits; early-years Tieba reachability (sets the H2 threshold); seed lexicon + term-per-year table; author activity distribution for L4 threshold | `docs/coverage.md` with numbers; go/no-go per research question |
 | **1 Prereg** | Codebook v1 with examples, prereg docs, transcript excerpts | `prereg-v1` tag pushed |
 | **2 Crawl + load** | Tieba + Weibo + Wayback adapters, provenance manifest, `verify` command | Full crawl of Phase 1 sources; manifest published |
 | **3 Label + audit** | Recall, LLM labeling, gold set with cross-camp annotators | κ reported; per-class metrics meet pre-set floor or limitations documented |
@@ -485,3 +487,6 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 | 2026-12-10 | Build scope | Postgres / PWA deferred until Phase 0 numbers exist (§7.1) |
 | 2026-12-10 | Transcript speakers | Maintainer checks against the video |
 | 2026-12-10 | Phase 0 plan | Approved: `docs/phase0-plan.md`. Reconnaissance stop after Batch B; 超级女声吧 measured in Phase 0; Baidu-mirror port for H5 moves to Phase 2 |
+| 2026-12-10 | Tieba route (D1) | The app API on `tiebac.baidu.com`, anonymous, with our own user agent, declaring the Android client type (10.1); Wayback snapshots as a dated cross-check and the early-years sampling frame |
+| 2026-12-10 | Weibo (D2) | Dropped from Phase 0, recorded as blocked (visitor wall); revisit in Phase 2 |
+| 2026-12-10 | Term per year (D3) | Counted in the text of sampled threads, not in search hits; `/f/search` stays off-limits (5.4) |

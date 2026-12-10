@@ -44,16 +44,49 @@ Findings → `docs/SOURCES.md` (endpoint, what it returns, date field, limits, r
 - m.weibo.cn redirects to the Sina Visitor System.
 - The Wayback Machine has only sparse page-1 snapshots and no thread pages.
 
-So nothing on the per-forum list was measured beyond what the Wayback snapshots show. Batch C waits on
+So nothing on the per-forum list was measured beyond what the Wayback snapshots show. Batch C waited on
 decisions D1–D3 in `docs/SOURCES.md`.
 
-## Batch C — probes (outline; finalised after B)
-Each probe = `iter_raw()` adapter + pure parser tested on trimmed fixtures + a summary script writing a table.
-1. **Tieba reachability**: full thread-list walk per forum → tids; stratified sample of threads by tid range → creation year; reachable-per-year vs displayed totals → coverage per (forum, year). Sets the H2 threshold proposal.
-2. **Term per year** (§5.4): in-forum time-sorted search per (forum, narrative/`source_2012` term), page-capped; histogram by year; capped cells marked "≥ n".
-3. **Wayback**: CDX per year for list URLs; availability check for the sampled early tids.
-4. **Weibo depth**: comment pages reachable per sampled 许飞 post (only if B shows anonymous access; else recorded as blocked).
-5. **L4 input**: posts-per-author distribution in the sampled threads (author ids HMAC-hashed with a local salt from env, never stored raw in outputs).
+**Decisions and D1 probe (2026-12-10).** Yuhan chose D1 (a) the Tieba app API, D2 (c) no Weibo in Phase 0,
+and D3 term counts from thread text (design-draft 10.1, 16). The app-API probe (1 robots.txt request + 5
+requests, 0 refusals; `docs/SOURCES.md`) found:
+- The thread list answers anonymously with `create_time`, but sorted by creation it reaches back only to
+  2016-03 (1,614 threads in 许飞吧).
+- Old threads open by id with dated posts (a 2006 thread, and 1 of 2 sampled 2012 threads; the other
+  returned "may have been deleted").
+For it, `Fetcher.post` and `CrawlContext.post` were added; the replay key of a POST is the url plus the body's SHA-256.
+
+## Batch C — probes (finalised 2026-12-10; waits for Yuhan's OK on the budgets below)
+Each probe = adapter + pure parser tested on trimmed fixtures + a summary script writing a table. All Tieba
+requests go to the app API (`frs/page`, `pb/page`) through `CrawlContext.post`; raw responses are saved
+before parsing. A refusal or an unexpected error code stops the run.
+
+0. **Wire decoder as package code.** The spike's protobuf decoder (`decode`, field numbers from aiotieba
+   4.9.0's descriptors) moves to `echotrace/sources/tieba/`. Tests are differential: the same bytes are
+   parsed by our decoder and by the `protobuf` library (dev dependency only) from a descriptor built in
+   the test, and must agree. Hypothesis generates the messages.
+1. **Sampling frame from Wayback (H2 threshold).** Fetch every archived snapshot of each forum's list page
+   (CDX counts from Batch B: 许飞吧 46 + 5, 厉娜吧 21, 超级女声吧 27, so about 100 requests to
+   web.archive.org at 3 s or more apart). Parse (snapshot date, tid, title, reply count). The frame is the set of tids,
+   grouped by snapshot year.
+2. **Survival by id.** Per (forum, snapshot year), open up to **40 tids** (all if fewer, else a seeded
+   random sample) with `pb/page` page 1 (up to 30 floors). Record: opened (with `create_time`), "may
+   have been deleted" (error 4), or other (stop). Survival per (forum, year) is the measured reachability
+   that proposes the H2 threshold. **Cap: 1,200 `pb/page` requests** (about 60 minutes at 3 s).
+3. **List depth, 2016 onward.** Walk the creation-sorted list of each forum to the end (`rn` 100, so about 17
+   pages for 许飞吧), plus page 1 of the `is_good` (精品) list and the last page of the reply-sorted list,
+   to see whether either reaches before 2016. **Cap: 80 `frs/page` requests.** Comparing the list with
+   step 2's 2016–2024 survivors answers whether the 2016 floor is a cap or deletions.
+4. **Term per year (D3).** Count each 5.4 term per year in the text of the floors fetched in step 2 (post
+   time, not thread time), with posts per year as the denominator. Caveat in the table: first page of
+   each thread only (floors 1–30), so late replies are under-counted.
+5. **L4 input.** Posts-per-author distribution over step 2's floors. Author ids are HMAC-hashed with a
+   salt from the environment, and raw ids never appear in outputs.
+6. **Weibo.** No requests (D2); recorded as blocked in `coverage.md`.
+
+Gaps that stay open: 2013–2015 has no Wayback snapshots, so no frame (unless step 3 finds older list
+pages); 06超女吧 and 飞雪王道吧 have no snapshots (names unverified); 楼中楼 (replies inside a floor) are
+not fetched (aiotieba sends a login for them).
 
 ## Batch D — write-up
 `docs/coverage.md` (venue × year table, term-per-year table, Wayback, Weibo, author distribution, go/no-go per H1–H5,
