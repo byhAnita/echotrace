@@ -1,18 +1,18 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-10 (after the D1 app-API probe; Batch C plan waits for Yuhan)
-- Written by Claude Code, on branch `dev`. Nothing has been pushed, and there is no remote. Batch A is 3fa0375 and Batch B is 308b9d3.
-  The D1 probe, `Fetcher.post`/`CrawlContext.post` and the finalised Batch C plan are the next commit; there is no uncommitted work.
-- Yuhan decided D1 = Tieba app API, D2 = no Weibo in Phase 0, D3 = term counts from thread text (design-draft 10.1, 16;
-  `docs/SOURCES.md`). Use only the route D1 chose; the web retry with Accept headers stays unapproved.
-- D1 probe: 1 robots.txt request + 5 app-API requests, 0 refusals. The list reaches back only to 2016-03, and old threads
-  (2006, 2012) open by id with dated posts. Details and manifest SHAs: `docs/SOURCES.md`.
-- Verified: `uv run pytest` (55 passed), ruff check and format, and mypy, all green in `backend/`. Each new POST test was
-  seen RED under a mutation. The hand-encoded request bodies equal protobuf's serializer output.
+## Pick up here — 2026-12-10 (Batch C step 0 done; step 1, the Wayback frame, is next)
+- Written by Claude Code, on branch `dev`. There is no git remote, so nothing is pushed (Yuhan asked to push; creating
+  a remote needs her OK). Batch A 3fa0375, Batch B 308b9d3, D1 probe 664727d; step 0 is the commit after that.
+- Yuhan approved Batch C and its budgets (about 100 Wayback, at most 1,200 `pb/page`, at most 80 `frs/page`).
+  Decisions D1-D3: design-draft 10.1, 16 and `docs/SOURCES.md`. The web retry with Accept headers stays unapproved.
+- Step 0: `echotrace/sources/tieba/wire.py` (schema-less protobuf decoder) and `app_api.py` (request bodies,
+  `parse_frs`, `parse_pb`, `ApiError`, `THREAD_GONE`). Tested differentially against protobuf (dev dependency).
+- Verified: `uv run pytest` (69 passed), ruff check and format, mypy, all green in `backend/`. 19 mutations of the
+  new code, all RED. The 5 saved D1 probe responses parse with the new code.
 - Not verified: speaker attribution (Yuhan); the video URL; whether the 2016 list floor is a cap or deletions;
   楼中楼 without login; Baidu's ToS on automated access.
-- Next action: **wait for Yuhan's OK** on Batch C as finalised in `docs/phase0-plan.md`. Its budgets are about 100 Wayback
-  requests, at most 1,200 `pb/page` and at most 80 `frs/page`. Then build step 0 (the wire decoder with differential tests).
+- Next action: Batch C step 1 in `docs/phase0-plan.md`: fetch the Wayback snapshots of the list pages and build
+  the tid frame, then steps 2-3 (live app-API runs within the budgets).
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's

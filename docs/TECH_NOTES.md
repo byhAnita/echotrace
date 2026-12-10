@@ -45,3 +45,22 @@ protobuf form (fields in number order, zero fields left out).
 **What it buys.** The ethics rule is enforced in code, and a test checks it (`test_limiter_refuses_a_delay_below_the_floor`).
 
 **What it costs.** Full crawls are slow. That is accepted.
+
+## A schema-less protobuf decoder, tested differentially against protobuf
+
+**What it is.** The Tieba app API speaks Protocol Buffers. `backend/src/echotrace/sources/tieba/wire.py` (about 150 lines) splits any message into numbered fields by wire type, and `app_api.py` reads the dozen fields Phase 0 needs by number. The field numbers and types come from aiotieba 4.9.0's generated descriptors, read as data (an `ast` walk to the serialized descriptor, then `descriptor_pb2`), never imported.
+
+**What it replaced.** The obvious approaches: run aiotieba itself, or generate `_pb2.py` code with `protoc` from its schema and depend on `protobuf` at runtime.
+
+**Why those fall short.** Running aiotieba executes downloaded code and makes request choices we cannot see (it sends a login for some calls). Generated code is a third party's schema compiled into our package, for about 12 fields out of hundreds. Both are more code we did not write in the path of every response.
+
+**How it is tested.** A hand-written decoder is only as good as its agreement with the reference, so `tests/unit/test_tieba_wire.py` declares the messages (same numbers and types as aiotieba's) as descriptors inside the test, has Hypothesis generate values, has the `protobuf` library (a dev dependency only) serialize them, and asserts that our reader gets back what protobuf wrote. The same goes for the other direction: our request bodies must be byte-identical to protobuf's serialization, because the body's hash is also the replay key. Beyond plain values, the properties cover what a reader gets wrong quietly:
+- negative `int32`/`int64` (sent as 10-byte varints) and wide varints in 32-bit fields;
+- a field written twice (the last scalar wins, nested messages merge, repeated fields concatenate);
+- any truncation of a valid message is rejected exactly when protobuf rejects it.
+
+**What it bought.** 19 hand-made mutations of the decoder and parser (sign handling, merge, length checks, the text-fragment types, the page-1 quirk, the error check) each turned a test red. Four survived the first version of the tests, and each one showed a gap in the generators rather than in the code: values that protobuf never writes (a wide varint), a fixed-width field only ever nested, a group placed where another check caught it first, and two flags drawn from a range so wide they were almost always both true. On the five real responses saved by the D1 probe, the strict decoder raised nothing and agreed with the spike's output.
+
+**Deliberate differences from protobuf, all stricter.** A field read with an unexpected wire type raises `WireError` instead of being kept as unknown and read as its default, so a server-side schema change is loud. Group wire types raise; Tieba sends none.
+
+**What it costs.** The decoder knows no types: `app_api.py` must say which reader (`int32`, `int64`, `uint32`, `string`, `message`) each field needs, and a wrong choice there is only caught if the differential test declares the field with the right type. The test schema is copied by hand from aiotieba's descriptors.

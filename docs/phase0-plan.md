@@ -56,7 +56,7 @@ requests, 0 refusals; `docs/SOURCES.md`) found:
   returned "may have been deleted").
 For it, `Fetcher.post` and `CrawlContext.post` were added; the replay key of a POST is the url plus the body's SHA-256.
 
-## Batch C — probes (finalised 2026-12-10; waits for Yuhan's OK on the budgets below)
+## Batch C — probes (finalised 2026-12-10; budgets approved by Yuhan the same day)
 Each probe = adapter + pure parser tested on trimmed fixtures + a summary script writing a table. All Tieba
 requests go to the app API (`frs/page`, `pb/page`) through `CrawlContext.post`; raw responses are saved
 before parsing. A refusal or an unexpected error code stops the run.
@@ -65,6 +65,8 @@ before parsing. A refusal or an unexpected error code stops the run.
    4.9.0's descriptors) moves to `echotrace/sources/tieba/`. Tests are differential: the same bytes are
    parsed by our decoder and by the `protobuf` library (dev dependency only) from a descriptor built in
    the test, and must agree. Hypothesis generates the messages.
+   **Done 2026-12-10:** `sources/tieba/wire.py` and `app_api.py`, 14 tests in `test_tieba_wire.py`;
+   19 mutations all RED; the 5 saved probe responses parse (docs/TECH_NOTES.md).
 1. **Sampling frame from Wayback (H2 threshold).** Fetch every archived snapshot of each forum's list page
    (CDX counts from Batch B: 许飞吧 46 + 5, 厉娜吧 21, 超级女声吧 27, so about 100 requests to
    web.archive.org at 3 s or more apart). Parse (snapshot date, tid, title, reply count). The frame is the set of tids,
