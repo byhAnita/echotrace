@@ -98,6 +98,21 @@ before parsing. A refusal or an unexpected error code stops the run.
    **As built:** only the distribution is written (authors per posts-by-one-author bucket, top-10 and top-1%
    shares), so no id, hashed or raw, leaves memory and no salt is needed in Phase 0.
 6. **Weibo.** No requests (D2); recorded as blocked in `coverage.md`.
+7. **飞雪王道吧, the CP forum of 许飞 and 厉娜** (added by Yuhan, 2026-12-10, together with the request to
+   continue). Wayback has no snapshot of it (Batch B), so there is no frame and no survival rate; what the
+   app API serves today is measured instead. `scripts/phase0/feixue.py`:
+   - `list`: page 1 of the featured list, page 1 of the reply-sorted list, the whole creation-sorted list, and then
+     the whole featured list if it still fits (the only list that reaches before 2016, step 3)
+     (`rn` 100). Cap: 40 `frs/page` requests.
+   - `threads`: page 1 (floors 1-30) of every thread the list run found, or, if there are more than the cap, a
+     seeded sample per creation year. Cap: 360 `pb/page` requests.
+   - `summary`, offline: threads per creation year, and the step 4/5 term and author tables over this forum's
+     text (`thread_text.py --source feixue_threads` or `feixueba_threads`), written to separate CSVs.
+   A CP forum is where the duo is discussed, so it is the first test of whether the narrative terms occur at all
+   outside list-page threads of the singers' own forums.
+   **As run:** 飞雪王道吧 is abandoned (2 threads served; its pinned thread sends readers to 飞雪吧), so 飞雪吧 was
+   added with the same caps (`--forum feixueba`). 飞雪王道吧: 3 + 2 requests; 飞雪吧: 34 + 357; 0 refusals. Results:
+   `docs/SOURCES.md`, "Step 7". Open: floors after page 1 and 楼中楼 are not fetched (same section).
 
 Gaps that stay open: 2013–2015 has no Wayback snapshots, so no frame (unless step 3 finds older list
 pages); 06超女吧 and 飞雪王道吧 have no snapshots (names unverified); 楼中楼 (replies inside a floor) are

@@ -1,32 +1,26 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-10 (Batch C done; Batch D, the coverage.md write-up, is next)
-- Written by Claude Code, on branch `dev`. There is no git remote, so nothing is pushed: Yuhan asked to push,
-  and creating a remote needs her OK. Batch C commits: c770621 (step 0), 5ca75d7 (step 1), 8790842 (offline
-  analysis), and the commit after it (step 2-3 results). Nothing is uncommitted.
-- All Batch C live runs are done, within the approved budgets, with 0 refusals. Run ids, manifest SHAs and
-  numbers are in `docs/SOURCES.md`, "Batch C runs":
-  - Wayback: 85 requests;
-  - `pb/page` (survival): 1,187;
-  - `frs/page` (list depth): 67.
-  Derived CSVs are in `data/phase0/` (gitignored); they are regenerated offline by the scripts' `summary` commands
-  and by `thread_text.py`.
+## Pick up here — 2026-12-10 (Batch C + step 7 done; comments crawl awaits approval; then Batch D)
+- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public, created
+  with Yuhan's OK on 2026-12-10); `dev` was pushed up to f1124e4. The step-7 commit after it is not pushed
+  (each push needs her OK). `main` is not on the remote. Nothing is uncommitted.
+- Batch C live runs, all within budget, 0 refusals (`docs/SOURCES.md`, "Batch C runs"): Wayback 85; `pb/page`
+  survival 1,187; `frs/page` list depth 67; step 7 (CP forums, `scripts/phase0/feixue.py`): 飞雪王道吧 3 + 2,
+  飞雪吧 34 + 357. Derived CSVs are in `data/phase0/` (gitignored), regenerated offline by the scripts'
+  `summary` commands and `thread_text.py --source <run key>`.
 - Headline results:
-  - pre-2016 threads survive at 50-90% per creation year;
-  - the low 2012 cells for 超级女声吧 and 厉娜吧 each come from one snapshot;
-  - the 2016 list floor is a listing cutoff, not deletions;
-  - narrative terms are nearly absent from list-page threads, so term drift is not measurable from this sample.
-- Verified: `uv run pytest` (121 passed), ruff check and format, and mypy, all green in `backend/`. Every new test
-  was seen RED under mutation, except one equivalent mutant (`list_html` layout order).
-- Not verified:
-  - speaker attribution (Yuhan);
-  - the video URL;
-  - 楼中楼 without login;
-  - Baidu's ToS on automated access;
-  - whether the low 2012 cells are one deletion event.
-- Next action: Batch D in `docs/phase0-plan.md`. Write `docs/coverage.md` from `docs/SOURCES.md` and the
-  CSVs: the venue x year table, the term table, the go/no-go per H1-H5, and a proposed H2 threshold. It needs
-  decisions from Yuhan on how to sample hostile threads, since list-page threads carry almost none of the terms.
+  - pre-2016 threads survive at 50-90% per creation year; the 2016 list floor is a listing cutoff;
+  - 飞雪王道吧 is abandoned since 2006; 飞雪吧 is the CP forum: 2,823 listed threads, mostly 2006-2009 and
+    2026-11 on, almost none 2011-2024; its fetched text has no post from 2011 or 2012;
+  - narrative terms are nearly absent everywhere, except 飞雪吧 2026 (告密 3, 出卖 1, 雪藏 1, 八零上线 1);
+  - every text count covers floors 1-30 (page 1) only; later pages and 楼中楼 are not fetched.
+- Verified: `uv run pytest` (123 passed), ruff check and format, mypy, all green in `backend/`; the new
+  `per_cell_for_cap` test was seen RED under two mutations.
+- Not verified: speaker attribution (Yuhan); the video URL; 楼中楼 without login; Baidu's ToS on automated
+  access; whether the low 2012 cells are one deletion event; the 2026 show the 飞雪吧 replies mention.
+- Next action: Yuhan asked (2026-12-10) to crawl comments and grep them. Proposal waiting for her approval
+  (`docs/SOURCES.md`, "Not yet fetched"): a 10-request anonymous 楼中楼 probe, then pages up to 10 per thread
+  (1,158 requests) plus the last page and 5 spread pages of the 74 longer threads (about 440). Then Batch D.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's
@@ -61,5 +55,8 @@ wording. The full design is in `docs/design-draft.md`.
 - Tieba app API, Batch C (2026-12-10): of the Wayback-listed threads created before 2016, 50-90% per year still
   open by id; none of them is in today's creation-sorted list (a listing cutoff at about 2016-03 / 2016-08).
   Deleted threads answer errorno 4 or 350008. Deep pages of the reply-sorted list repeat page 1.
+- The thread list's `created` is not the creation time for old threads (reply-sorted and featured lists show
+  dates years later); read creation time from `pb/page`. The Tieba app API serves 飞雪王道吧 (2 threads) and
+  飞雪吧 (2,823 threads); 飞雪吧's featured list reaches back to 2006.
 - The Baidu mirror of 厉娜's Weibo starts on 2018-12-07, and her Sina blog covers 2007 to 2010
   (both per Fanchive's docs). So for H5 there is no own-post data for 2010 to 2018.

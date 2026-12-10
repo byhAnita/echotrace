@@ -5,7 +5,7 @@ from __future__ import annotations
 from hypothesis import given
 from hypothesis import strategies as st
 
-from echotrace.sources.tieba.frame import FrameRow, build_frame, sample
+from echotrace.sources.tieba.frame import FrameRow, build_frame, per_cell_for_cap, sample
 from echotrace.sources.tieba.list_html import ListRow
 
 
@@ -54,3 +54,21 @@ def test_a_cell_draw_is_fixed_by_the_seed_and_blind_to_other_cells(seed: str, n:
     together = sample(list(reversed(b + a)), n, seed)
     assert [r for r in together if r.forum == "xufei"] == alone
     assert sample(a, n, seed) == alone
+
+
+@given(
+    st.dictionaries(st.integers(2000, 2030), st.integers(0, 200), max_size=12),
+    st.integers(0, 2000),
+)
+def test_the_per_cell_size_is_the_largest_that_fits_the_cap(
+    sizes: dict[int, int], cap: int
+) -> None:
+    k = per_cell_for_cap(sizes, cap)
+    assert sum(min(k, n) for n in sizes.values()) <= cap
+    largest = max(sizes.values(), default=0)
+    assert k == largest or sum(min(k + 1, n) for n in sizes.values()) > cap
+
+
+def test_small_cells_are_taken_whole_and_leave_their_share_to_large_ones() -> None:
+    assert per_cell_for_cap({2012: 3, 2016: 100, 2020: 100}, 103) == 50
+    assert per_cell_for_cap({2012: 3, 2016: 10}, 1000) == 10

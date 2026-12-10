@@ -58,3 +58,16 @@ def sample(frame: Iterable[FrameRow], per_cell: int, seed: str) -> list[FrameRow
         rng = random.Random(f"{seed}:{forum}:{year}")
         out += sorted(rng.sample(rows, min(per_cell, len(rows))), key=lambda r: r.tid)
     return out
+
+
+def per_cell_for_cap(sizes: dict[int, int], cap: int) -> int:
+    """The largest k such that taking min(k, size) from every cell stays within cap.
+    Small cells are taken whole and their unused share goes to the large ones
+    ("water-filling"). Returns the largest size when everything fits."""
+    if cap < 0:
+        raise ValueError("cap must be >= 0")
+    largest = max(sizes.values(), default=0)
+    k = 0
+    while k < largest and sum(min(k + 1, n) for n in sizes.values()) <= cap:
+        k += 1
+    return k

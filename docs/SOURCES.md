@@ -234,6 +234,44 @@ What it means:
 - **Featured (`is_good`) lists, page 1 only:** 许飞吧 83 threads from 2013–2019, 厉娜吧 79 from 2014–2017, 超级女声吧
   31 from 2007–2026. The 精品 list reaches before 2016, but it was not walked (it is a curated subset).
 
+### Step 7: the duo's CP forums (measured)
+Added by Yuhan on 2026-12-10. `scripts/phase0/feixue.py`; days and years in China time.
+- **飞雪王道吧 (forum id 944940) is abandoned.**
+  - Runs: list `20261210T052554Z` (3 requests, SHA-256
+    `e46844735b14bd56737de0ad9848475446c2447363a18103a75943dd6453226b`) and threads `20261210T052610Z` (2 requests,
+    `6bf9adcfc62acc980f1c5359e1b8b8933fedb8aeb4e953afa159331dc09e1004`); 0 refusals.
+  - The API serves 2 threads. Its pinned thread (2006-06-28) says the moderator is leaving and asks readers to go to
+    飞雪吧. The other (2011-07-31) is titled "都5年了。帖子都不见了。人去楼空" and has replies from 2026-10 and 2026-11.
+- **飞雪吧 (forum id 256471) is the active CP forum.**
+  - List run `20261210T052723Z`: 34 requests (cap 40), 0 refusals, SHA-256
+    `c1c6d57c47cde12e63104d20a03bdd53f649e9c99210f593c930a50f02b65ede`. The creation-sorted list (846 by
+    `total_count`, 9 pages) and the featured list (2,313 by `total_count`, 24 pages) were walked in full.
+  - 2,823 distinct threads listed. By list creation year: 2006 74, 2007 1,198, 2008 540, 2009 169, 2010 22,
+    2011 7, 2012 3, 2013–2024 27 in all, 2025 23, 2026 760 (nearly all from 2026-11 on).
+  - Threads run `20261210T052940Z`: 357 requests (cap 360), 0 refusals, all 357 opened, SHA-256
+    `405a4d9df17ee1ac3956f6101e27793044a93ea3e04defbd179c3f48efe707f5`. Sample: seeded, per list creation year,
+    with the largest per-year size that fits the cap.
+  - Text (floors 1–30 of page 1 only): 3,603 posts, 932 authors, 301 with author id 0. The top 10 authors wrote
+    32.1% of the posts (step 2's forums: 10.3%). Posts per year: 2006–2009 549–1,045, 2010 71, **2011 and 2012
+    none**, 2013–2024 3–26 a year, 2025 119, 2026 227.
+  - Narrative and 2012-source terms: 0 in every year up to 2025, except 出卖, 对号入座 and 不止一次 once each in
+    2007 and 好朋友 7 times. **2026: 告密 3, 出卖 1, 雪藏 1, 八零上线 1** (227 posts). Replies in 2026 say the two
+    appeared on a show; that is **unverified**.
+- **List `created` is not the creation time for old threads.** In the reply-sorted and featured lists it can be
+  years later than the thread page's own time: 飞雪王道吧 tid 110019573 lists 2011-11-22 but was created
+  2006-06-28; three 厉娜吧 threads from 2006–2010 list 2012–2014. Creation time is read from `pb/page`. This does
+  not change step 3: no pre-2016 survivor is in any creation-sorted list. `list_depth.py` now prints China days
+  like the other scripts (it printed UTC days before; no count changed).
+
+### Not yet fetched: later pages and floor comments
+Every text count above uses page 1 (floors 1–30) only. In step 2's 775 opened threads:
+- 264 threads have more pages, 64,767 pages in all; the largest threads have 12,890 and 12,429 pages. Pages per
+  thread capped at 10 would cost 1,158 more requests and complete 701 of the 775 threads; at 20, 1,817 (715); at 50,
+  3,343 (729). (Calculated from the `total_page` the API reported, not measured by fetching.)
+- The floors report 1,001 comments inside floors (楼中楼, `sub_posts`); none was fetched. aiotieba logs in for
+  them; whether they open anonymously is **unverified**.
+A proposal (pages up to 10 per thread, sampled pages beyond, a 10-request anonymous 楼中楼 probe) awaits Yuhan.
+
 ## Decisions (Yuhan, 2026-12-10)
 
 - **D1: Tieba access route = (a), the app API**, as aiotieba uses it: anonymous, with our own user

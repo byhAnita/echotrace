@@ -23,7 +23,7 @@ import hashlib
 import json
 import sys
 from collections import defaultdict
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
 from echotrace.fetch.context import CrawlContext
@@ -37,6 +37,7 @@ DATA = Path(__file__).resolve().parents[2] / "data"
 OUT = DATA / "phase0"
 PLATFORM, KEY = "tieba_app", "list_depth"
 BUDGET = 80
+CHINA = timezone(timedelta(hours=8))  # days are China days, as in survival.py
 RN = 100
 FORUMS = {"xufei": "\u8bb8\u98de", "lina": "\u5389\u5a1c", "chaonv": "\u8d85\u7ea7\u5973\u58f0"}
 
@@ -50,7 +51,7 @@ def open_run() -> RawRun:
 
 
 def day(ts: int) -> str:
-    return datetime.fromtimestamp(ts, UTC).strftime("%Y-%m-%d") if ts else "-"
+    return datetime.fromtimestamp(ts, CHINA).strftime("%Y-%m-%d") if ts else "-"
 
 
 class Walker:
