@@ -56,7 +56,7 @@ requests, 0 refusals; `docs/SOURCES.md`) found:
   returned "may have been deleted").
 For it, `Fetcher.post` and `CrawlContext.post` were added; the replay key of a POST is the url plus the body's SHA-256.
 
-## Batch C — probes (finalised 2026-12-10; budgets approved by Yuhan the same day)
+## Batch C — probes (finalised 2026-12-10; budgets approved by Yuhan the same day; all steps run)
 Each probe = adapter + pure parser tested on trimmed fixtures + a summary script writing a table. All Tieba
 requests go to the app API (`frs/page`, `pb/page`) through `CrawlContext.post`; raw responses are saved
 before parsing. A refusal or an unexpected error code stops the run.
@@ -85,6 +85,8 @@ before parsing. A refusal or an unexpected error code stops the run.
    pages for 许飞吧), plus page 1 of the `is_good` (精品) list and the last page of the reply-sorted list,
    to see whether either reaches before 2016. **Cap: 80 `frs/page` requests.** Comparing the list with
    step 2's 2016–2024 survivors answers whether the 2016 floor is a cap or deletions.
+   **Done 2026-12-10 (67 requests):** a cap. 157 + 181 pre-2016 survivors open by id, 0 of them listed; 124/125
+   and 113/115 of the 2016+ survivors listed. Deep reply-sorted pages repeat page 1 (`docs/SOURCES.md`).
 4. **Term per year (D3).** Count each 5.4 term per year in the text of the floors fetched in step 2 (post
    time, not thread time), with posts per year as the denominator. Caveat in the table: first page of
    each thread only (floors 1–30), so late replies are under-counted.

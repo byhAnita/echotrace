@@ -154,12 +154,85 @@ What it means:
   36 cells. At the planned 40 a cell the sample is 1,343, over the 1,200 cap, so the cap per cell was lowered
   evenly to keep every cell.
 
-### Step 2: survival by id (in progress)
+### Step 2: survival by id (measured)
 - `pb/page` answers a deleted thread with one of two codes, both measured:
   - errorno 4, 贴子可能已被删除 ("the thread may have been deleted");
   - errorno 350008, 该贴已被删除，请浏览其他贴子 ("this thread has been deleted, browse other threads").
 - The run stopped at the first 350008, as designed for an unknown answer, after 20 requests. Both codes now count as
   *gone* (`app_api.GONE_CODES`), and the code is kept per thread so the two can be told apart later.
+
+- Run `data/raw/tieba_app/survival/20261210T025946Z/`: **1,187 requests** (20 before the stop, 1,167 after),
+  **0 refusals**, manifest SHA-256 `8d8fe55e922a62b037701d24af6e39446092c6abfbe799003f7fba7730ff143a`.
+  Outcomes:
+  - 775 opened;
+  - 341 gone with errorno 4;
+  - 71 gone with errorno 350008.
+- **Id-time premise:** among the 775 opened threads sorted by id, 3 neighbouring pairs have a later id
+  but an earlier creation time.
+- **Gone threads by creation year:** each is bounded by the ids of its opened neighbours. 36 of 412 fall in
+  `uncertain`, because their bounds span two years.
+- **Survival by creation year:** 2005–2011 cells with at least 15 threads read 53–93% (see the table below).
+  Cells that stand out:
+  - 2012: 超级女声吧 14% (5 of 35) and 厉娜吧 21% (5 of 24); 许飞吧 is 83% (30 of 36);
+  - 许飞吧 2016: 32% (12 of 37);
+  - 许飞吧 2022: 12% (2 of 16);
+  - 厉娜吧 2023: 7% (1 of 14).
+
+  Each of the low 2012 cells comes entirely from one snapshot (超级女声吧 2012-04-19: 35 of 35; 厉娜吧 2012-06-05: 24 of 24). So
+  they may record one deletion event, not a yearly rate: **unverified**.
+  Full table: `data/phase0/survival.csv` and `survival.py summary`.
+
+  | Creation year | 许飞吧 | 厉娜吧 | 超级女声吧 |
+  | --- | --- | --- | --- |
+  | 2005 | – | – | 21/25 |
+  | 2006 | 9/11 | 14/15 | 27/37 |
+  | 2007 | 9/11 | 43/56 | 25/36 |
+  | 2008 | 20/37 | 25/32 | 20/36 |
+  | 2009 | 29/36 | 35/41 | 19/24 |
+  | 2010 | 27/35 | 30/33 | 17/32 |
+  | 2011 | 28/34 | 28/35 | 11/16 |
+  | 2012 | 30/36 | 5/24 | 5/35 |
+  | 2013–2015 | 5/5 | 1/2 | 2/2 |
+  | 2016 | 12/37 | 25/33 | 25/48 |
+
+  Each cell is opened/sampled, and the sampled total includes the gone threads.
+- **Text (offline, `thread_text.py`, lexicon 0.1.0-seed):**
+  - 9,010 posts (floors 1–30) in the 775 opened threads, 2004–2026;
+  - 2,441 authors, plus 1,396 posts with author id 0;
+  - 1,540 authors wrote one post, and 8 wrote more than 50;
+  - the top 10 authors wrote 10.3% of the posts.
+- **Narrative terms are almost absent** in these posts:
+  - 告密 1 (2017);
+  - 雪藏 4 (2016–2018);
+  - 对号入座 1 (2020);
+  - 好朋友 11 (2006–2014, an everyday phrase);
+  - 背刺, 插刀 and 出卖: 0.
+
+  Of the 2012 phrases, only 80上线 appears (1 post, 2012). So a sample of list-page threads cannot measure term
+  drift: hostile threads are a small share of the threads that make a forum's front page.
+
+### Step 3: list depth (measured)
+- Run `data/raw/tieba_app/list_depth/20261210T040044Z/`: **67 requests** (cap 80), **0 refusals**, manifest SHA-256
+  `ad92f162659e56a42ab417054f8318b4eef9bca98c3cf489aceb0aeba1147e01`.
+  - 许飞吧 and 厉娜吧: creation-sorted list walked in full.
+  - 超级女声吧: page 1 and the last page only; the full walk needed 98 requests, 13 were left, so it was skipped as designed.
+- **The 2016 floor is a listing cutoff, not deletions.** Threads created before 2016 that still open by id:
+  - 许飞吧: 157, of which 0 are in its creation-sorted list;
+  - 厉娜吧: 181, of which 0 are in the list.
+
+  For threads created from 2016, the list is nearly complete: 124 of 125 such survivors in 许飞吧 are listed, and
+  113 of 115 in 厉娜吧. List ends:
+  - 许飞吧: 958 threads served, back to 2016-03-23, plus one 2006 thread;
+  - 厉娜吧: 1,373 threads; the last page spans 2006-10-24 to 2016-08-07, so the main run reaches 2016-08 plus
+    some older threads (not counted separately);
+  - 超级女声吧: page 100 of 100 comes back empty (`total_count` 0).
+- **`total_count` is not what the list serves.** 许飞吧 reports 1,614, but its pages hold 958; pages carry 1 to 87
+  threads, not 100. So the list is a fixed window with hidden threads left out.
+- **Deep pages of the reply-sorted list are not served.** For all three forums, the last page (许飞吧 pn 5,593, 厉娜吧
+  6,647, 超级女声吧 8,384) returns exactly page 1's threads. Its huge `total_count` (559,285 for 许飞吧) shows nothing
+  about reach. The 2006 threads on it are old threads with recent replies.
+- **Featured (`is_good`) lists, page 1 only:** 许飞吧 83 threads from 2013–2019, 厉娜吧 79 from 2014–2017, 超级女声吧
+  31 from 2007–2026. The 精品 list reaches before 2016, but it was not walked (it is a curated subset).
 
 ## Decisions (Yuhan, 2026-12-10)
 

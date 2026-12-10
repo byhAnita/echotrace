@@ -22,6 +22,7 @@ import csv
 import hashlib
 import json
 import sys
+from collections import defaultdict
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -124,10 +125,14 @@ def cmd_finish() -> int:
 
 
 def cmd_summary() -> int:
-    """Re-read the finished run (no network): data/phase0/list_threads.csv, one line per
-    (list, thread), and per forum the oldest creation date each list reaches."""
+    """Re-read the finished run (no network). Writes data/phase0/list_threads.csv, one
+    line per (list page, thread). Prints, per forum and list, the creation dates it
+    spans; then, per forum, how many step-2 survivors created in 2016 or later the
+    creation-sorted list contains (needs data/phase0/survival.csv from survival.py)."""
     run = RawStore(DATA).finished_run(PLATFORM, KEY)
     OUT.mkdir(parents=True, exist_ok=True)
+    spans: dict[tuple[str, str], list[int]] = defaultdict(list)
+    listed: dict[str, set[int]] = defaultdict(set)  # creation-sorted, all pages
     with (OUT / "list_threads.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
         w.writerow(
@@ -136,12 +141,29 @@ def cmd_summary() -> int:
         for line in (run.path / MANIFEST).read_text(encoding="utf-8").splitlines():
             entry = json.loads(line)
             page = app_api.parse_frs((run.path / entry["file"]).read_bytes())
-            forum = entry["file"].split("_")[1]
+            _, forum, which, sort, _pn = entry["file"].removesuffix(".bin").split("_")
             for t in page.threads:
+                spans[(forum, f"{which}_{sort}")].append(t.created)
+                if which == "all" and sort == f"s{app_api.SORT_CREATE}":
+                    listed[forum].add(t.tid)
                 w.writerow(
                     [entry["file"], forum, t.tid, day(t.created), day(t.last_reply), t.replies,
                      int(t.is_top), int(t.is_good)]
                 )  # fmt: skip
+    for (forum, which), created in sorted(spans.items()):
+        dated = sorted(c for c in created if c)
+        span = f"{day(dated[0])} .. {day(dated[-1])}" if dated else "-"
+        print(f"{forum:7} {which:8} threads {len(created):5}  created {span}")
+    survival = OUT / "survival.csv"
+    if survival.exists():
+        with survival.open(encoding="utf-8") as f:
+            late = [
+                r for r in csv.DictReader(f) if r["outcome"] == "opened" and r["created"] >= "2016"
+            ]
+        for forum in sorted({r["forum"] for r in late}):
+            mine = [int(r["tid"]) for r in late if r["forum"] == forum]
+            found = sum(t in listed[forum] for t in mine)
+            print(f"{forum:7} survivors created 2016+: {len(mine)}, in the creation list: {found}")
     print(f"run {run.id}; wrote {OUT / 'list_threads.csv'}")
     return 0
 

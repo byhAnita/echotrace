@@ -1,18 +1,32 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-10 (Batch C step 0 done; step 1, the Wayback frame, is next)
-- Written by Claude Code, on branch `dev`. There is no git remote, so nothing is pushed (Yuhan asked to push; creating
-  a remote needs her OK). Batch A 3fa0375, Batch B 308b9d3, D1 probe 664727d; step 0 is the commit after that.
-- Yuhan approved Batch C and its budgets (about 100 Wayback, at most 1,200 `pb/page`, at most 80 `frs/page`).
-  Decisions D1-D3: design-draft 10.1, 16 and `docs/SOURCES.md`. The web retry with Accept headers stays unapproved.
-- Step 0: `echotrace/sources/tieba/wire.py` (schema-less protobuf decoder) and `app_api.py` (request bodies,
-  `parse_frs`, `parse_pb`, `ApiError`, `THREAD_GONE`). Tested differentially against protobuf (dev dependency).
-- Verified: `uv run pytest` (69 passed), ruff check and format, mypy, all green in `backend/`. 19 mutations of the
-  new code, all RED. The 5 saved D1 probe responses parse with the new code.
-- Not verified: speaker attribution (Yuhan); the video URL; whether the 2016 list floor is a cap or deletions;
-  楼中楼 without login; Baidu's ToS on automated access.
-- Next action: Batch C step 1 in `docs/phase0-plan.md`: fetch the Wayback snapshots of the list pages and build
-  the tid frame, then steps 2-3 (live app-API runs within the budgets).
+## Pick up here — 2026-12-10 (Batch C done; Batch D, the coverage.md write-up, is next)
+- Written by Claude Code, on branch `dev`. There is no git remote, so nothing is pushed: Yuhan asked to push,
+  and creating a remote needs her OK. Batch C commits: c770621 (step 0), 5ca75d7 (step 1), 8790842 (offline
+  analysis), and the commit after it (step 2-3 results). Nothing is uncommitted.
+- All Batch C live runs are done, within the approved budgets, with 0 refusals. Run ids, manifest SHAs and
+  numbers are in `docs/SOURCES.md`, "Batch C runs":
+  - Wayback: 85 requests;
+  - `pb/page` (survival): 1,187;
+  - `frs/page` (list depth): 67.
+  Derived CSVs are in `data/phase0/` (gitignored); they are regenerated offline by the scripts' `summary` commands
+  and by `thread_text.py`.
+- Headline results:
+  - pre-2016 threads survive at 50-90% per creation year;
+  - the low 2012 cells for 超级女声吧 and 厉娜吧 each come from one snapshot;
+  - the 2016 list floor is a listing cutoff, not deletions;
+  - narrative terms are nearly absent from list-page threads, so term drift is not measurable from this sample.
+- Verified: `uv run pytest` (121 passed), ruff check and format, and mypy, all green in `backend/`. Every new test
+  was seen RED under mutation, except one equivalent mutant (`list_html` layout order).
+- Not verified:
+  - speaker attribution (Yuhan);
+  - the video URL;
+  - 楼中楼 without login;
+  - Baidu's ToS on automated access;
+  - whether the low 2012 cells are one deletion event.
+- Next action: Batch D in `docs/phase0-plan.md`. Write `docs/coverage.md` from `docs/SOURCES.md` and the
+  CSVs: the venue x year table, the term table, the go/no-go per H1-H5, and a proposed H2 threshold. It needs
+  decisions from Yuhan on how to sample hostile threads, since list-page threads carry almost none of the terms.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's
@@ -44,5 +58,8 @@ wording. The full design is in `docs/design-draft.md`.
 - The Wayback snapshot of 许飞吧 on 2012-07-18 shows a counter of 605,944 threads and 20,450,181 posts; no Wayback snapshots for 2013–2015.
 - Tieba app API (`tiebac.baidu.com`, 2026-12-10): it answers anonymously. 许飞吧's creation-sorted list holds 1,614 threads, back to
   2016-03 only. Threads from 2006 and 2012 still open by id (`pb/page`), and every post has a time.
+- Tieba app API, Batch C (2026-12-10): of the Wayback-listed threads created before 2016, 50-90% per year still
+  open by id; none of them is in today's creation-sorted list (a listing cutoff at about 2016-03 / 2016-08).
+  Deleted threads answer errorno 4 or 350008. Deep pages of the reply-sorted list repeat page 1.
 - The Baidu mirror of 厉娜's Weibo starts on 2018-12-07, and her Sina blog covers 2007 to 2010
   (both per Fanchive's docs). So for H5 there is no own-post data for 2010 to 2018.
