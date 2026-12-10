@@ -215,7 +215,9 @@ For every (venue, month): `expected` (from thread-list counts, page counts, or a
 
 Kept as is or lightly adapted: Python 3.12, httpx, Beautiful Soup + lxml, pydantic, OpenCC; PostgreSQL 16 + SQLAlchemy 2 + Alembic; React 19 + Vite + TypeScript + vite-plugin-pwa; pytest + Hypothesis, ruff, mypy strict, vitest; Docker Compose; GitHub Actions with a Postgres service container; YAML `packs/`; the two-step `crawl` (save raw) → `load` (parse + normalize) split; polite crawling (public pages only, ≥ 3 s between requests, no login or captcha bypass).
 
-**Deferred (decided 2026-12-10):** Postgres, Alembic, the release bundle and the PWA are not built until Phase 0's coverage numbers exist. Phase 0 is scripts plus `docs/coverage.md`.
+**Deferred (decided 2026-12-10):** Postgres, Alembic, the release bundle and the PWA are not built until Phase 0's coverage numbers exist. Phase 0 is scripts plus `docs/coverage.md` (plan: `docs/phase0-plan.md`).
+
+**Ported in Phase 0 (2026-12-10):** Fanchive's fetch layer (rate limiter with the 3 s floor, retrying fetcher, raw store with `manifest.jsonl`, record-and-replay `CrawlContext`) into `backend/src/echotrace/fetch/`, with its tests. Code only, no Fanchive data or pack values. Why: `docs/TECH_NOTES.md`.
 
 **Changed:** no public API server. The PWA reads a versioned **static data release** (§7.5). This removes hosting cost, makes every chart traceable to a release, and rules out full-text search by design (§10).
 
@@ -223,7 +225,7 @@ Kept as is or lightly adapted: Python 3.12, httpx, Beautiful Soup + lxml, pydant
 
 ```
 echotrace/
-├── backend/
+├── backend/               # src layout, as Fanchive: backend/src/echotrace/
 │   ├── echotrace/
 │   │   ├── crawl/            # platform adapters: tieba.py, weibo.py, wayback.py
 │   │   │   └── base.py       # Adapter protocol: discover() → fetch() → parse() → normalize()
@@ -482,3 +484,4 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 | 2026-12-10 | Jurisdiction | Maintainer is in Sweden (§10.4) |
 | 2026-12-10 | Build scope | Postgres / PWA deferred until Phase 0 numbers exist (§7.1) |
 | 2026-12-10 | Transcript speakers | Maintainer checks against the video |
+| 2026-12-10 | Phase 0 plan | Approved: `docs/phase0-plan.md`. Reconnaissance stop after Batch B; 超级女声吧 measured in Phase 0; Baidu-mirror port for H5 moves to Phase 2 |
