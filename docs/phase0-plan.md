@@ -76,7 +76,9 @@ before parsing. A refusal or an unexpected error code stops the run.
 2. **Survival by id.** Per (forum, snapshot year), open up to **40 tids** (all if fewer, else a seeded
    random sample) with `pb/page` page 1 (up to 30 floors). Record: opened (with `create_time`), "may
    have been deleted" (error 4), or other (stop). Survival per (forum, year) is the measured reachability
-   that proposes the H2 threshold. **Cap: 1,200 `pb/page` requests** (about 60 minutes at 3 s).
+   that proposes the H2 threshold. Survival is also reported by creation year: an opened thread has
+   its own; a gone thread's is bounded by the opened threads with the nearest ids (`tid_dates.py`,
+   docs/TECH_NOTES.md), and goes to `uncertain` when the bounds span two years. **Cap: 1,200 `pb/page` requests** (about 60 minutes at 3 s).
    **As run:** 35 a cell, not 40, because 40 gives 1,343 > 1,200 (1,187 threads in 36 cells). Gone =
    errorno 4 or 350008 (the second was found by the run, which stopped on it as designed; `scripts/phase0/survival.py`).
 3. **List depth, 2016 onward.** Walk the creation-sorted list of each forum to the end (`rn` 100, so about 17
@@ -86,8 +88,13 @@ before parsing. A refusal or an unexpected error code stops the run.
 4. **Term per year (D3).** Count each 5.4 term per year in the text of the floors fetched in step 2 (post
    time, not thread time), with posts per year as the denominator. Caveat in the table: first page of
    each thread only (floors 1–30), so late replies are under-counted.
+   **Built:** seed lexicon in `packs/lexicon.yaml` (design-draft 5.4); matching folds both sides with the
+   normaliser ported from Fanchive (Traditional to Simplified, width, case); Latin aliases (`xf`, `ln`) match
+   only as whole words. A post's year is its own time in China time (UTC+8). `scripts/phase0/thread_text.py`.
 5. **L4 input.** Posts-per-author distribution over step 2's floors. Author ids are HMAC-hashed with a
    salt from the environment, and raw ids never appear in outputs.
+   **As built:** only the distribution is written (authors per posts-by-one-author bucket, top-10 and top-1%
+   shares), so no id, hashed or raw, leaves memory and no salt is needed in Phase 0.
 6. **Weibo.** No requests (D2); recorded as blocked in `coverage.md`.
 
 Gaps that stay open: 2013–2015 has no Wayback snapshots, so no frame (unless step 3 finds older list

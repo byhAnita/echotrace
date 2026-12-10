@@ -1,0 +1,18 @@
+# Seed lexicon (design-draft 5.4). Recall only: a match never labels a post.
+# Matching folds both sides with echotrace.normalize (Traditional -> Simplified,
+# full width -> half width, case). A term of ASCII letters and digits only
+# matches as a whole word; any other term matches as a substring.
+version: 0.1.0-seed
+groups:
+  xufei_alias: [许飞, 飞飞, 小飞, xf, 许老师]
+  lina_alias: [厉娜, 娜娜, ln]
+  # Phrases quoted from the 2012 episode (speaker attribution: unverified, Yuhan checks it
+  # against the video), plus candidate spellings of the show's name.
+  source_2012: [跑到老板面前, 老板面前, 朋友间的背叛, 我上你就下, 无中生有, 远离这样的朋友, 不止一次,
+    八零上线, 八零后上线, 80上线]
+  duo: [飞雪, 飞雪组合]
+  narrative: [告密, 背刺, 插刀, 出卖, 打小报告, 卖队友, 白眼狼, 二五仔, 发卖, 泄密, 私活, 律师函, 雪藏,
+    对号入座, 好朋友]
+  shows: [八零上线, 王牌对王牌, 后会友期, 乘风破浪, 浪姐, 歌手, 超级女声, 超女]
+# Terms whose meaning depends on context: counted, but flagged in every table.
+context_dependent: [许老师]

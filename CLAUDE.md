@@ -30,6 +30,10 @@ wording. The full design is in `docs/design-draft.md`.
 - No Fanchive data. Reuse its *method* (code) for crawling 厉娜's public posts, never its stored data.
 - Line endings: keep LF. In Fanchive, the Write tool produced CRLF on this machine. Check with
   `git ls-files --eol | grep crlf` before committing.
+- Agent tool inputs decode `\uXXXX`: a `"\u8bb8"` written through the Write tool, or even inside a quoted Bash
+  heredoc, lands in the file as the CJK character itself. After writing Python, run
+  `grep -rnP '[^\x00-\x7F]' --include=*.py backend/src backend/tests scripts`; re-escape with a script that maps
+  each non-ASCII character to `\uXXXX` (only valid inside ordinary string literals). Seen four times on 2026-12-10.
 
 ## Facts found (keep)
 - The 2012 episode names no one and contains none of 许飞/告密/背刺/插刀/出卖/律师函/私活.

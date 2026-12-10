@@ -21,7 +21,7 @@ import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta, timezone
 from pathlib import Path
 
 from echotrace.fetch.context import CrawlContext, post_key
@@ -32,6 +32,7 @@ from echotrace.sources.base import ParseError
 from echotrace.sources.tieba import app_api
 from echotrace.sources.tieba.frame import FrameRow, build_frame, sample
 from echotrace.sources.tieba.list_html import parse_list
+from echotrace.sources.tieba.tid_dates import bounds, calibration_breaks
 
 DATA = Path(__file__).resolve().parents[2] / "data"
 OUT = DATA / "phase0"
@@ -39,6 +40,7 @@ PLATFORM, KEY = "tieba_app", "survival"
 BUDGET = 1200
 SEED = "echotrace-phase0-step2"
 RN = 30
+CHINA = timezone(timedelta(hours=8))
 
 
 def load_frame() -> list[FrameRow]:
@@ -126,43 +128,79 @@ def cmd_finish() -> int:
 
 
 def cmd_summary(per_cell: int) -> int:
-    """Re-read the finished run (no network) and write data/phase0/survival.csv:
-    one line per sampled thread with its outcome and creation time."""
+    """Re-read the finished run (no network) and write data/phase0/survival.csv: one line
+    per sampled thread with its outcome, its creation date if it opened, and else the
+    years its creation is bounded by (tid_dates). Dates and years are China time (UTC+8)."""
     run = RawStore(DATA).finished_run(PLATFORM, KEY)
     picked = sample(load_frame(), per_cell, SEED)
+    results: list[
+        tuple[FrameRow, str, int | None, int | None]
+    ] = []  # row, outcome, created, floors
+    for r in picked:
+        item = run.lookup(
+            post_key(app_api.PB_URL, app_api.multipart(app_api.pb_body(r.tid, 1, RN)))
+        )
+        if item is None:
+            results.append((r, "not_fetched", None, None))
+            continue
+        try:
+            page = app_api.parse_pb(item.body)
+            results.append((r, "opened", page.created, len(page.posts)))
+        except app_api.ApiError as exc:
+            if exc.code not in app_api.GONE_CODES:
+                raise
+            results.append((r, f"gone_{exc.code}", None, None))
+    known = sorted({(r.tid, c) for r, o, c, _ in results if o == "opened" and c})
+    print(
+        f"calibration: {len(known)} opened threads, {calibration_breaks(known)} id/time inversions"
+    )
+
     OUT.mkdir(parents=True, exist_ok=True)
-    cells: dict[tuple[str, int], Counter[str]] = defaultdict(Counter)
+    by_snapshot: dict[tuple[str, int], Counter[str]] = defaultdict(Counter)
+    by_created: dict[tuple[str, str], Counter[str]] = defaultdict(Counter)
     with (OUT / "survival.csv").open("w", encoding="utf-8", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["forum", "snapshot", "tid", "outcome", "created", "floors_on_page1"])
-        for r in picked:
-            item = run.lookup(
-                post_key(app_api.PB_URL, app_api.multipart(app_api.pb_body(r.tid, 1, RN)))
-            )
-            if item is None:
-                outcome, created, floors = "not_fetched", "", ""
-            else:
-                try:
-                    page = app_api.parse_pb(item.body)
-                    outcome = "opened"
-                    created = datetime.fromtimestamp(page.created, UTC).strftime("%Y-%m-%d")
-                    floors = str(len(page.posts))
-                except app_api.ApiError as exc:
-                    if exc.code not in app_api.GONE_CODES:
-                        raise
-                    outcome, created, floors = f"gone_{exc.code}", "", ""
-            cells[(r.forum, r.year)][outcome] += 1
-            w.writerow([r.forum, r.snapshot, r.tid, outcome, created, floors])
-    codes = sorted(app_api.GONE_CODES)
-    print("forum   year  sampled opened " + " ".join(f"gone_{c}" for c in codes) + "  survival")
-    for (forum, year), c in sorted(cells.items()):
-        gone = [c[f"gone_{code}"] for code in codes]
-        n = c["opened"] + sum(gone)
-        rate = f"{c['opened'] / n:.0%}" if n else "-"
-        cols = " ".join(f"{g:{len(f'gone_{code}')}}" for g, code in zip(gone, codes, strict=True))
-        print(f"{forum:7} {year}  {sum(c.values()):7} {c['opened']:6} {cols}  {rate}")
+        w.writerow(
+            ["forum", "snapshot", "tid", "outcome", "created", "created_year_min",
+             "created_year_max", "floors_on_page1"]
+        )  # fmt: skip
+        for r, outcome, created, floors in results:
+            lo, hi = (created, created) if created else bounds(r.tid, known)
+            y_lo, y_hi = (china_year(t) if t else None for t in (lo, hi))
+            gone = outcome.startswith("gone")
+            by_snapshot[(r.forum, r.year)]["gone" if gone else outcome] += 1
+            year = str(y_lo) if y_lo is not None and y_lo == y_hi else "uncertain"
+            by_created[(r.forum, year)]["gone" if gone else outcome] += 1
+            w.writerow(
+                [r.forum, r.snapshot, r.tid, outcome, china_day(created) if created else "",
+                 y_lo or "", y_hi or "", floors if floors is not None else ""]
+            )  # fmt: skip
+    print_rates("snapshot year", by_snapshot)
+    print_rates("creation year (gone threads: bounded by id)", by_created)
     print(f"run {run.id}; wrote {OUT / 'survival.csv'}")
     return 0
+
+
+def china_year(ts: int) -> int:
+    return datetime.fromtimestamp(ts, CHINA).year
+
+
+def china_day(ts: int) -> str:
+    return datetime.fromtimestamp(ts, CHINA).strftime("%Y-%m-%d")
+
+
+def print_rates(
+    title: str, cells: dict[tuple[str, int], Counter[str]] | dict[tuple[str, str], Counter[str]]
+) -> None:
+    print(f"--- by {title}")
+    print("forum   year       sampled opened gone not_fetched survival")
+    for (forum, year), c in sorted(cells.items(), key=lambda kv: (kv[0][0], str(kv[0][1]))):
+        n = c["opened"] + c["gone"]
+        rate = f"{c['opened'] / n:.0%}" if n else "-"
+        print(
+            f"{forum:7} {year!s:10} {sum(c.values()):7} {c['opened']:6} {c['gone']:4}"
+            f" {c['not_fetched']:11} {rate}"
+        )
 
 
 def main() -> int:

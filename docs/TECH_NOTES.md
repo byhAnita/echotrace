@@ -76,3 +76,13 @@ protobuf form (fields in number order, zero fields left out).
 **What it buys.** A cell's draw depends only on the seed and that cell's threads. A test (`test_a_cell_draw_is_fixed_by_the_seed_and_blind_to_other_cells`) checks it with Hypothesis, and a mutation that shares one generator across cells turns it red.
 
 **What it costs.** The draw relies on Python's `random` staying stable for string seeds across versions (it has since 3.2, but it is not a published format). The frame and the seed are both recorded, so a sample can be rebuilt and compared.
+
+## Dating a deleted thread by the ids around it
+
+**What it is.** A thread that no longer opens has no creation time, but Tieba hands out thread ids in increasing order. So the opened threads with the nearest ids below and above a gone thread bound its creation time (`backend/src/echotrace/sources/tieba/tid_dates.py`). If both bounds fall in the same year, the gone thread is counted in that year; otherwise it goes to an `uncertain` row rather than being guessed.
+
+**What it replaced.** Grouping by the year of the Wayback snapshot that listed the thread. A list page shows threads with *recent replies*, so a 2011 snapshot lists threads created in 2006. Survival by snapshot year mixes creation years, and H2 is about when things were written.
+
+**Why not drop the gone threads.** Survival is opened / (opened + gone) per creation year. Dropping the gone threads from the creation-year table would leave only survivors, so every year would read as 100%.
+
+**What it costs and how it is checked.** It rests on one premise, that ids grow with creation time. `calibration_breaks()` counts the neighbouring opened threads where a later id has an earlier time; the count goes next to the table in `docs/coverage.md`. A property test checks that when the premise holds the true time is always inside the bounds. Where opened threads are sparse the bounds are wide, and those threads end up `uncertain`.
