@@ -42,7 +42,9 @@ HEADERS = {
 # are hot and 6 or more is by last reply; 1 is newest created first in both cases.
 SORT_CREATE, SORT_REPLY = 1, 6
 
-THREAD_GONE = 4  # errorno of pb/page for a thread that is gone ("the thread may have been deleted")
+# errorno values of pb/page for a thread that no longer opens, as measured (docs/SOURCES.md):
+# 4 "the thread may have been deleted", 350008 "this thread has been deleted".
+GONE_CODES = frozenset({4, 350008})
 
 # PbContent.type values whose `text` (field 2) is words someone wrote, from aiotieba's
 # get_posts: 0 plain text, 9 phone number, 18 topic, 27 encyclopedia entry, 40 meme
@@ -200,7 +202,7 @@ def parse_frs(body: bytes) -> FrsPage:
 
 def parse_pb(body: bytes) -> PbPage:
     """PbPageResIdl: data{3 page, 6 post_list, 8 thread}. Raises ApiError with code
-    THREAD_GONE for a deleted thread. Post: 1 id, 3 floor, 4 time, 5 content,
+    one of GONE_CODES for a deleted thread. Post: 1 id, 3 floor, 4 time, 5 content,
     13 sub_post_number, 19 author_id."""
     data = _data(body)
     thread = _thread(message(data, 8))

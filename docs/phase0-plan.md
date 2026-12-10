@@ -71,10 +71,14 @@ before parsing. A refusal or an unexpected error code stops the run.
    (CDX counts from Batch B: 许飞吧 46 + 5, 厉娜吧 21, 超级女声吧 27, so about 100 requests to
    web.archive.org at 3 s or more apart). Parse (snapshot date, tid, title, reply count). The frame is the set of tids,
    grouped by snapshot year.
+   **Done 2026-12-10:** 85 snapshots fetched (0 refused), all parse; frame of 3,342 threads
+   (`wayback_frame.py`, `list_html.py`, `frame.py`; numbers in `docs/SOURCES.md`).
 2. **Survival by id.** Per (forum, snapshot year), open up to **40 tids** (all if fewer, else a seeded
    random sample) with `pb/page` page 1 (up to 30 floors). Record: opened (with `create_time`), "may
    have been deleted" (error 4), or other (stop). Survival per (forum, year) is the measured reachability
    that proposes the H2 threshold. **Cap: 1,200 `pb/page` requests** (about 60 minutes at 3 s).
+   **As run:** 35 a cell, not 40, because 40 gives 1,343 > 1,200 (1,187 threads in 36 cells). Gone =
+   errorno 4 or 350008 (the second was found by the run, which stopped on it as designed; `scripts/phase0/survival.py`).
 3. **List depth, 2016 onward.** Walk the creation-sorted list of each forum to the end (`rn` 100, so about 17
    pages for 许飞吧), plus page 1 of the `is_good` (精品) list and the last page of the reply-sorted list,
    to see whether either reaches before 2016. **Cap: 80 `frs/page` requests.** Comparing the list with

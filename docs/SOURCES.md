@@ -135,6 +135,32 @@ What it means:
 - **Not tested:** replies inside a floor (楼中楼; aiotieba sends a login for those), `is_good`
   (精品) lists, other forums, and rate behaviour beyond 5 requests.
 
+## Batch C runs (2026-12-10)
+
+### Step 1: Wayback list snapshots (measured)
+- Run `data/raw/wayback/list_pages/20261210T025227Z/`: **85 requests, 85 answered, 0 refused**, manifest
+  SHA-256 `b4969e7dcc500a23be82f9171744380dbfc7fcb53da3ea0c6e665ec7e6f5ca39`. Input: the CDX answers saved in
+  Batch B (status 200 only, one per timestamp): 许飞吧 41 (GBK and UTF-8 URL forms), 厉娜吧 18, 超级女声吧 26.
+- **Every capture parses** (`echotrace/sources/tieba/list_html.py`): 33 to 51 rows a page. The page layout changed
+  over time:
+  - 2007–2011: a table, with links to `/f?kz=<tid>`, later `/p/<tid>`;
+  - 2012 on: `li[data-field]` with the tid in JSON;
+  - from 2018 the list sits inside an HTML comment, which lxml drops, so comments are parsed on their own.
+- **The thread lists leave out two kinds of row:**
+  - links outside the list (sidebars, recommendations);
+  - a site-wide notice row (2011-10) that sits in the table with an absolute URL.
+- **Frame:** 3,342 threads, each counted once at its earliest snapshot. Pinned threads are kept but not sampled.
+- **Sample:** 35 unpinned threads per (forum, snapshot year), seeded `echotrace-phase0-step2`. 1,187 threads in
+  36 cells. At the planned 40 a cell the sample is 1,343, over the 1,200 cap, so the cap per cell was lowered
+  evenly to keep every cell.
+
+### Step 2: survival by id (in progress)
+- `pb/page` answers a deleted thread with one of two codes, both measured:
+  - errorno 4, 贴子可能已被删除 ("the thread may have been deleted");
+  - errorno 350008, 该贴已被删除，请浏览其他贴子 ("this thread has been deleted, browse other threads").
+- The run stopped at the first 350008, as designed for an unknown answer, after 20 requests. Both codes now count as
+  *gone* (`app_api.GONE_CODES`), and the code is kept per thread so the two can be told apart later.
+
 ## Decisions (Yuhan, 2026-12-10)
 
 - **D1: Tieba access route = (a), the app API**, as aiotieba uses it: anonymous, with our own user

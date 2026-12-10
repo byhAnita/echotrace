@@ -64,3 +64,15 @@ protobuf form (fields in number order, zero fields left out).
 **Deliberate differences from protobuf, all stricter.** A field read with an unexpected wire type raises `WireError` instead of being kept as unknown and read as its default, so a server-side schema change is loud. Group wire types raise; Tieba sends none.
 
 **What it costs.** The decoder knows no types: `app_api.py` must say which reader (`int32`, `int64`, `uint32`, `string`, `message`) each field needs, and a wrong choice there is only caught if the differential test declares the field with the right type. The test schema is copied by hand from aiotieba's descriptors.
+
+## Seeded sampling, one generator per cell
+
+**What it is.** The step-2 sample draws up to 35 threads from each (forum, snapshot year) cell with `random.Random(f"{seed}:{forum}:{year}")`, over the cell's threads sorted by id (`backend/src/echotrace/sources/tieba/frame.py`). A string seed is hashed by Python into a fixed generator state, so the same frame always gives the same sample.
+
+**What it replaced.** The obvious approach: one `random.seed(42)` and one pass over all cells.
+
+**Why that falls short.** With one shared generator, each cell's draw depends on how many numbers the cells before it used. Adding a forum, dropping a year or changing the order of the input reshuffles every later cell, so two runs of the sample cannot be compared thread by thread. A sample that cannot be reproduced also cannot be pre-registered.
+
+**What it buys.** A cell's draw depends only on the seed and that cell's threads. A test (`test_a_cell_draw_is_fixed_by_the_seed_and_blind_to_other_cells`) checks it with Hypothesis, and a mutation that shares one generator across cells turns it red.
+
+**What it costs.** The draw relies on Python's `random` staying stable for string seeds across versions (it has since 3.2, but it is not a published format). The frame and the seed are both recorded, so a sample can be rebuilt and compared.
