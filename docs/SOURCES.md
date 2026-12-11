@@ -75,6 +75,21 @@ device fingerprint and issues visitor cookies. Our Fetcher stores no cookies and
 anonymous API access is blocked at the first step. This matches why Fanchive used a Baidu mirror for
 厉娜's Weibo.
 
+## weibo.com buildComments (logged in, D4, 2026-12-11)
+
+`https://weibo.com/ajax/statuses/buildComments` is what the post page calls (seen in Yuhan's DevTools on
+weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 decode of `J6IL75duU`).
+- Top-level: `flow` (0 by heat, 1 by time), `id` = post id, `uid`, `fetch_level=0`, `count=20`, `max_id`
+  from the previous page; `max_id` 0 means the end.
+- Replies: `id` = top-level comment id, `fetch_level=1`, `is_mix=1`, same cursor.
+- Each comment: `created_at` ("Mon Jun 15 10:26:24 +0800 2020"), `id`, `rootid`, `text_raw`, `user.id`,
+  `like_counts`, `total_number` (its replies), `max_id` (non-zero: more replies than shown inline),
+  `comments` (inline replies), `source` (IP region, absent on the 2020 sample). Page: `ok`, `data`,
+  `max_id`, `total_number` (230 on the sample post).
+- Per-post caps reported by dataabc/weibo-crawler (about 255 by heat, 500 by time) are **unverified**;
+  the pilot compares both flows on one post against `total_number`.
+- Results: (pilot not yet run).
+
 ## How GitHub Tieba crawlers do it (read, not run)
 
 - **Generic tutorials** answer the 403 with browser headers or UA spoofing, proxies, TLS-fingerprint
@@ -301,3 +316,5 @@ opened threads of step 2 (775) and of step 7's 飞雪吧 sample (357). All runs:
   wall); revisit in Phase 2.
 - **D3: term per year from thread text.** Terms are counted in the text of the sampled threads, not
   in search hits. `/f/search` stays off-limits.
+- **D4 (2026-12-11): Weibo comments by a logged-in crawl** with a cookie from an account Yuhan lends
+  (ban accepted), our own code and user agent, 5 s, budget per run; supersedes D2 for comments. Design-draft 10.1.

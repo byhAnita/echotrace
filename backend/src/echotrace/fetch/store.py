@@ -72,6 +72,10 @@ class RawRun:
     def __len__(self) -> int:
         return len(self._entries)
 
+    def __contains__(self, url: object) -> bool:
+        """Whether this run already holds a response (or a 404) for url."""
+        return url in self._entries
+
     def lookup(self, url: str) -> RawItem | None:
         """The stored response for url, or None if this run has not fetched it.
         A stored 404/410 raises NotFound again, so a resumed run sees what the

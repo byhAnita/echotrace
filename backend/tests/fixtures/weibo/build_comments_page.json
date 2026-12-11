@@ -1,0 +1,96 @@
+{
+ "ok": 1,
+ "filter_group": [
+  {
+   "param": "flow=0",
+   "scheme": "",
+   "title": "\u6309\u70ed\u5ea6",
+   "isDefault": 1
+  },
+  {
+   "param": "flow=1",
+   "scheme": "",
+   "title": "\u6309\u65f6\u95f4",
+   "isDefault": 0
+  }
+ ],
+ "data": [
+  {
+   "created_at": "Mon Jun 15 10:26:24 +0800 2020",
+   "id": 5000000000000001,
+   "idstr": "5000000000000001",
+   "rootid": 5000000000000001,
+   "rootidstr": "5000000000000001",
+   "floor_number": 68,
+   "text": "placeholder comment t0",
+   "text_raw": "placeholder comment t0",
+   "mid": "4516020251243528",
+   "like_counts": 207,
+   "total_number": 6,
+   "max_id": 140218619834757,
+   "comments": [
+    {
+     "created_at": "Mon Jun 15 10:51:29 +0800 2020",
+     "id": 5000000000000002,
+     "idstr": "5000000000000002",
+     "rootid": 5000000000000001,
+     "rootidstr": "5000000000000001",
+     "floor_number": 0,
+     "text": "placeholder comment t0r0",
+     "text_raw": "placeholder comment t0r0",
+     "mid": "4516020251243528",
+     "like_counts": 3,
+     "user": {
+      "id": 9002,
+      "screen_name": "user_t0r0"
+     }
+    }
+   ],
+   "user": {
+    "id": 9001,
+    "screen_name": "user_t0"
+   },
+   "source": "\u6765\u81ea\u4e0a\u6d77"
+  },
+  {
+   "created_at": "Mon Jun 15 10:06:11 +0800 2020",
+   "id": 5000000000000003,
+   "idstr": "5000000000000003",
+   "rootid": 5000000000000003,
+   "rootidstr": "5000000000000003",
+   "floor_number": 21,
+   "text": "placeholder comment t1",
+   "text_raw": "placeholder comment t1",
+   "mid": "4516020251243528",
+   "like_counts": 122,
+   "total_number": 1,
+   "max_id": 0,
+   "comments": [
+    {
+     "created_at": "Mon Jun 15 10:08:35 +0800 2020",
+     "id": 5000000000000004,
+     "idstr": "5000000000000004",
+     "rootid": 5000000000000003,
+     "rootidstr": "5000000000000003",
+     "floor_number": 0,
+     "text": "placeholder comment t1r0",
+     "text_raw": "placeholder comment t1r0",
+     "mid": "4516020251243528",
+     "like_counts": 17,
+     "user": {
+      "id": 9004,
+      "screen_name": "user_t1r0"
+     }
+    }
+   ],
+   "user": {
+    "id": 9003,
+    "screen_name": "user_t1"
+   }
+  }
+ ],
+ "rootComment": [],
+ "total_number": 230,
+ "max_id": 140493499659237,
+ "trendsText": "\u5df2\u52a0\u8f7d\u5168\u90e8\u8bc4\u8bba"
+}

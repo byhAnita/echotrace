@@ -114,3 +114,16 @@ protobuf form (fields in number order, zero fields left out).
   term that is not a string.
 - **Cost:** an exclusion list is never complete; a missed ordinary word is a false hit. The counts per term show
   where to look.
+
+## A borrowed cookie as a per-request header, outside the replay key
+**What.** The Weibo crawl (`echotrace.sources.weibo`) needs a logged-in cookie. It is read from `.env` by the
+script and passed to `ctx.get(..., headers={"Cookie": ...})` on every request. The Fetcher's cookie jar still
+refuses to store or send any cookie, so nothing the server sets (`Set-Cookie`) is kept between requests.
+**Instead of.** The open-source crawlers put the cookie into a session object (or a settings file) and let the
+HTTP library manage it, so the server can refresh and change it during the crawl.
+**Why.** The raw store's replay key is the URL, and the manifest records only URL, status and hashes: a header
+never reaches disk, so the cookie cannot leak into `data/raw/` or a commit, and a resumed run sends exactly what
+the first did. A test writes a run and greps every file for the cookie; it fails if the cookie is moved into the
+URL (mutation-verified). A server-refreshed cookie is not followed: when it expires the run stops with a
+refusal, and Yuhan copies a fresh one.
+**Cost.** Long runs may need a new cookie by hand. The cookie still sits in plain text in `.env` (gitignored).
