@@ -34,7 +34,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 from echotrace.fetch.store import MANIFEST, RawRun, RawStore
-from echotrace.lexicon import Matcher, load
+from echotrace.lexicon import PACK, load
 from echotrace.sources.tieba import app_api
 
 DATA = Path(__file__).resolve().parents[2] / "data"
@@ -116,10 +116,10 @@ def year(ts: int) -> int:
     return datetime.fromtimestamp(ts, CHINA).year
 
 
-def terms_by_year(items: list[Unit], suffix: str) -> None:
-    lexicon = load()
+def terms_by_year(items: list[Unit], suffix: str, lexicon_path: Path) -> None:
+    lexicon = load(lexicon_path)
     terms = lexicon.terms()
-    matcher = Matcher(terms)
+    matcher = lexicon.matcher(terms)
     n_floors: Counter[int] = Counter()
     n_comments: Counter[int] = Counter()
     threads: dict[int, set[int]] = defaultdict(set)
@@ -222,13 +222,14 @@ def main() -> int:
     p = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     p.add_argument("--source", choices=SOURCES, default="survival")
     p.add_argument("--deep", action="store_true", help="add step 8's later pages and comments")
+    p.add_argument("--lexicon", type=Path, default=PACK, help="lexicon pack (default: current)")
     a = p.parse_args()
     suffix = ("" if a.source == "survival" else f"_{a.source}") + ("_deep" if a.deep else "")
     run_ids, items = units(a.source, a.deep)
     OUT.mkdir(parents=True, exist_ok=True)
     n_comments = sum(u.comment for u in items)
     print(f"runs {run_ids}: {len(items) - n_comments} floors, {n_comments} comments")
-    terms_by_year(items, suffix)
+    terms_by_year(items, suffix, a.lexicon)
     authors(items, suffix)
     units_by_forum(items, suffix, forum_of(a.source))
     print(f"wrote {OUT / f'terms_by_year{suffix}.csv'} and {OUT / f'posts_per_author{suffix}.csv'}")

@@ -49,7 +49,7 @@ Evidence grades:
 | 2010 | 厉娜 attends 许飞's birthday and guitar-school event | ? |
 | 2011 | 厉娜 says she received three 律师函 and was told the source was 许飞 | B (厉娜's account) |
 | 2012-07-01 | 厉娜 on 《八零上线》: says an unnamed “very good friend” from the competition days went to the boss and said things about her, which she learned from the company; no name given. Excerpts: `docs/transcripts/balingshangxian-2012.md` | B (air date confirmed by maintainer) |
-| 2012 | Tieba rumor “许飞把06超女集体发卖” | D — **date vs. air date is key (H2)** |
+| 2012 | Tieba rumor “许飞把06超女集体发卖” (a reposted screenshot of unknown source dates such comments to 2012-12-05, after the air date: `docs/leads.md`) | D — **date vs. air date is key (H2)** |
 | 2012 | 许飞–天娱 arbitration; reported ¥3M penalty | A (link TBD) |
 | 2014 | 厉娜's 天娱 contract ends | A (link TBD) |
 | 2020-04-03 | 《王牌对王牌》 06 reunion: 许飞 questions 尚雯婕 on stage | A |
@@ -181,6 +181,7 @@ Stored in `packs/lexicon.yaml`, versioned. Seed terms to be curated in Phase 0:
 - Narrative terms: 告密, 背刺, 插刀, 出卖, 打小报告, 卖队友, 白眼狼, 二五仔, 发卖, 泄密, 私活, 律师函, 雪藏, 对号入座, 好朋友
 - Shows: 八零上线, 王牌对王牌, 后会友期, 乘风破浪, 浪姐, 歌手, 超级女声, 超女
 - Hostility, identity slurs, event cues (added in 0.2.0, 2026-12-11): general insults (`hostility`), slurs about gender expression or sexuality (`identity_slur`, counted, never quoted) and cues for the 5.3 events (`events`). The full list and the frozen crawl-all comparison are in `docs/coverage.md`.
+- Attackers' nicknames and narrative slang (0.3.0, 2026-12-11, from Yuhan's reading of a screenshot dated 2012-12-05, `docs/leads.md`): 丑恢/恢 (许飞), 霉 (厉娜), 卖了, 舅舅党, 贱婢; groups `others_2006` (刘力扬, 0603) and `tianyu` (天娱, 龙丹妮, 谢婷, 小红, 贱婢红). One-character terms carry `exclude` lists. 0.2.0 stays frozen for M1-M6 (`packs/lexicon-0.2.0.yaml`; `docs/coverage.md`, Deviations D1).
 - **Term drift (Phase 0 task, decided 2026-12-10):** slang such as 背刺 may postdate 2012 (unverified). **Result (2026-12-11, `docs/coverage.md`):** in 54,622 units of Tieba text, every narrative and `source_2012` term has 0–5 hits in any period, and 背刺 has none, so drift cannot be estimated from this corpus; the worry stays open. Before the lexicon is frozen, count each narrative term per year over the reachable corpus and record the table in `docs/coverage.md`. Counts come from the text of the sampled threads, not from search hits (D3, decided 2026-12-10): in-forum search is disallowed by robots.txt, and search ranking and page caps would bias the counts. A term that is rare before 2016 must not be the only recall path for early items, or H2 is biased toward “later”.
 - Variant handling: Traditional ↔ Simplified (OpenCC, as in Fanchive), pinyin initials, homophones (谐音), spaced or symbol-split characters.
 
@@ -431,7 +432,7 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 1. Episode identifier and video URL of the 《八零上线》 episode (air date decided: 2012-07-01).
 2. Recruiting annotators from 许飞's fandom; compensation and anonymity.
 3. Whether to include 超级女声吧 and other 超女 forums in Phase 1. Phase 0 data: it carries most `events` cues (尚雯婕 104 units) and lost 30 of 35 sampled threads created before the broadcast (`docs/coverage.md`).
-4. Weibo access approach (anonymous public pages only vs. a logged-in session). Anonymous access is blocked (D2); a logged-in session is a separate decision.
+4. Weibo access approach (anonymous public pages only vs. a logged-in session). Anonymous access is blocked (D2); a logged-in session is a separate decision. **2026-12-11:** Yuhan asked for the comments on 许飞's Weibo around 《王牌对王牌》 2020 and the P图 dispute. Routes: (a) a logged-in crawl: Weibo's terms and Yuhan's account at risk, and Claude does not log in on her behalf; (b) Yuhan saves the comment pages of a few chosen posts from her own browser, and the project parses the saved files offline, as a hand-collected sample with its selection stated; (c) the Baidu mirror Fanchive used: posts only as far as known (unverified for comments), and it is a Baidu host, so not while the Tieba crawl runs. **Recommendation:** (b), for the posts around 2020-04-03 and the P图 dispute, after the Tieba crawl ends; it answers "is the 2012 narrative there" without a crawler.
 5. L4 threshold N and lookback window. N adopted 2026-12-11 (`docs/coverage.md`, Authors); the lookback window stays open: N = the top-10% value of 厉娜吧's author-years in the full Phase 2 crawl (about 11 on the Phase 0 sample, an estimate); sensitivity at the top 5% and 20%.
 6. LLM providers: data-handling terms for third-party user content; whether to use a local model for first pass.
 7. OCR for screenshot posts: Phase 2 or never.
@@ -439,6 +440,7 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 9. Quote length cap (60 chars proposed) and whether to show item date to the day or month.
 10. Speaker attribution in the transcript's key passage (25:18–27:31): maintainer checks it against the video.
 11. H2 answerability threshold: resolved 2026-12-11, adopted as in §3 (survival lower bound ≥ 50% and ≥ 1,000 units in 2011-01-01 to 2012-06-30, per forum).
+12. Rediscovery (raised by Yuhan, 2026-12-11, `docs/leads.md`): was the 《八零上线》 episode little known in 2012, and dug up later, when 许飞 was criticized for her own conduct (《王牌对王牌》 2020, the P图 dispute), mostly on Weibo? Testable as: the share of L3 items (linked to 厉娜's own statements) among L2+ items, per period and venue, and the date of the earliest L3 item vs. the earliest L2 item. Tieba covers 2012 but not 2013-2015; Weibo 2020 needs Q4. **Recommendation:** add it to H4 as a pre-registered sub-question before `prereg-v1`, not as a sixth hypothesis, since it is H4's "bursts" asked about L3 specifically.
 
 ---
 
@@ -499,3 +501,4 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 | 2026-12-11 | Tier 1 approved | The full title-search queue (113 threads, `data/crawl_queue/tier1.txt`), cap 600 requests; the crawl session runs it next |
 | 2026-12-11 | H2 threshold (Q11) | Adopted: per forum, Wilson 95% lower bound of survival ≥ 50% and ≥ 1,000 units read, for threads created 2011-01-01 to 2012-06-30 (§3) |
 | 2026-12-11 | L4 N (Q5) | Adopted: top 10% of 厉娜吧's author-years in the full Phase 2 crawl; sensitivity at top 5% and 20% |
+| 2026-12-11 | Lexicon 0.3.0 | Yuhan's screenshot terms added (5.4); 0.2.0 stays frozen for M1–M6 (`docs/coverage.md`, D1) |

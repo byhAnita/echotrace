@@ -10,13 +10,20 @@
   600); step 4 wrote `docs/coverage.md` from the Batch C data (tables: `scripts/phase0/coverage_tables.py`) and
   updated design-draft 3, 5.4, 6.2, 12 and 14. At that point the crawl was in tier 2 (about 2,200 requests).
 - **Decided 2026-12-11:** Yuhan adopted the H2 threshold (design-draft 14 Q11) and L4 N (Q5) as proposed; both
-  are in the decision log (design-draft 16). Nothing else waits for her except her own tasks below.
+  are in the decision log (design-draft 16).
+- **Lexicon 0.3.0 (2026-12-11):** Yuhan's screenshot terms (丑恢, 恢, 霉, 卖了, 0603, 天娱 staff), with `exclude` lists
+  for one-character terms. 0.2.0 frozen in `packs/lexicon-0.2.0.yaml` for M1-M6 (coverage.md Deviations D1).
+  Leads (the 2012-12-05 screenshot, 不屈不挠粽子吧, the Weibo rediscovery idea, two Douban links): `docs/leads.md`.
+- **Waiting for Yuhan:** design-draft 14 Q4 (Weibo route; recommended: she saves chosen comment pages herself)
+  and Q12 (rediscovery as an H4 sub-question). The date of the P图 dispute.
 - Verified: `uv run pytest` (143 passed), ruff, ruff format, mypy in `backend/`; `echotrace.stats.wilson` tests seen
   RED under 4 mutations; the doc's numbers cross-checked against the script output and `survival.csv`.
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low 2012
   cells are one deletion event; that 尚雯婕 and the duo were contestants in the same year (from memory).
-- Next action: (5) when the crawl session finishes, merge `feat/crawl-all` into `dev`, then add M1-M6, the proxy
-  hand check (100 H units, seed 20261211) and the P2 measurement to `docs/coverage.md`, and finalise go/no-go.
+- Next action: (5) when the crawl session finishes, merge `feat/crawl-all` into `dev`, then add M1-M6 (with
+  `packs/lexicon-0.2.0.yaml`; `thread_text.py --lexicon`), 0.3.0 counts beside them, the proxy hand check (100 H
+  units, seed 20261211) and the P2 measurement to `docs/coverage.md`, and finalise go/no-go. Then the leads'
+  live checks (粽子吧 probe; Douban pages), with Yuhan's go.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's

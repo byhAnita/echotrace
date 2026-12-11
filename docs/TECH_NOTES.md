@@ -98,3 +98,19 @@ protobuf form (fields in number order, zero fields left out).
 - **Tests:** each bound must solve the score equation (k/n - p)^2 = z^2 p (1 - p) / n, which does not depend on how
   the closed form is coded; 4 mutations of the formula and guards all go red.
 - **Cost:** one formula to explain. For large n it matches the simple interval.
+
+## Exclusion lists for one-character nicknames, and a frozen copy of the pre-registered lexicon
+- **What:** lexicon 0.3.0 adds attackers' one-character nicknames: 恢 (许飞) and 霉 (厉娜). As substrings they match
+  恢复 ("recover") and 倒霉 ("bad luck") far more often than the nickname. Each such term now carries an `exclude`
+  list of the ordinary words that contain it; an occurrence inside one of them is masked before matching.
+- **Replaced:** plain substring matching, plus the `context_dependent` flag. The flag keeps a term out of the
+  hostile-term proxy but still counts every 倒霉, so the term's count would mean nothing.
+- **Why not a regex or a word segmenter:** a segmenter (jieba) splits slang and nicknames unpredictably, and a
+  regex per term is harder to review than a word list in the pack. The list is visible, versioned data.
+- **Frozen copy:** M1-M6 were pre-registered on 0.2.0. `packs/lexicon-0.2.0.yaml` is a byte copy of that
+  version, pinned by a SHA-256 test; the tier-1 title search and the M1-M6 run load it explicitly, so editing
+  the current pack cannot move a pre-registered number. Cheaper and clearer than `git show <commit>:` at run time.
+- **Trap met:** a bare `0603` in YAML is the integer 387 (octal), and `str()` hid it. The loader now refuses any
+  term that is not a string.
+- **Cost:** an exclusion list is never complete; a missed ordinary word is a false hit. The counts per term show
+  where to look.

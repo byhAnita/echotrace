@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from echotrace.lexicon import Lexicon, Matcher, load
+from echotrace.lexicon import PACK_0_2_0, Lexicon, load
 from echotrace.tier1 import match_title
 
 LX = Lexicon(
@@ -52,8 +52,8 @@ def test_duo_and_shows_alone_do_not_qualify() -> None:
 
 
 def test_the_shipped_pack_through_a_matcher() -> None:
-    lx = load()
-    matcher = Matcher(lx.terms())
+    lx = load(PACK_0_2_0)  # the rule was frozen and run with 0.2.0
+    matcher = lx.matcher()
     gaomi = "\u544a\u5bc6"  # narrative, unflagged
     hao_pengyou = "\u597d\u670b\u53cb"  # narrative, flagged
     m = match_title(matcher.find(f"xx{gaomi}xx"), lx)

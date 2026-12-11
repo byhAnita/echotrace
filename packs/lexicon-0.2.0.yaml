@@ -1,0 +1,30 @@
+# Seed lexicon (design-draft 5.4). Recall only: a match never labels a post.
+# Matching folds both sides with echotrace.normalize (Traditional -> Simplified,
+# full width -> half width, case). A term of ASCII letters and digits only
+# matches as a whole word; any other term matches as a substring.
+# 0.2.0 (2026-12-11): adds hostility, identity_slur and events, frozen with the
+# comparison in docs/coverage.md before any crawl-all result was read.
+version: 0.2.0
+groups:
+  xufei_alias: [许飞, 飞飞, 小飞, xf, 许老师]
+  lina_alias: [厉娜, 娜娜, ln]
+  # Phrases quoted from the 2012 episode (speaker attribution: unverified, Yuhan checks it
+  # against the video), plus candidate spellings of the show's name.
+  source_2012: [跑到老板面前, 老板面前, 朋友间的背叛, 我上你就下, 无中生有, 远离这样的朋友, 不止一次,
+    八零上线, 八零后上线, 80上线]
+  duo: [飞雪, 飞雪组合]
+  narrative: [告密, 背刺, 插刀, 出卖, 打小报告, 卖队友, 白眼狼, 二五仔, 发卖, 泄密, 私活, 律师函, 雪藏,
+    对号入座, 好朋友]
+  shows: [八零上线, 王牌对王牌, 后会友期, 乘风破浪, 浪姐, 歌手, 超级女声, 超女]
+  # General insults and contempt, aimed at anyone: the hostile-term proxy (docs/coverage.md).
+  hostility: [恶心, 不要脸, 贱人, 犯贱, 婊, 去死, 傻逼, 傻b, sb, 脑残, nc, 滚出, 滚粗, 滚吧, 心机,
+    虚伪, 小人, 恶毒, 白莲花, 绿茶, 人品差, 没人品, 装逼, 炒作, 蹭热度, 吸血, 下作, 讨厌, 丑, 难听,
+    跑调, 假唱, 黑粉, 黑子]
+  # Slurs about gender expression or sexuality (design-draft 5.3 sexuality_rumor, appearance):
+  # counted, never quoted.
+  identity_slur: [不男不女, 人妖, 假小子]
+  # Cues for the disputed events of design-draft 5.3, other than the 2012 narrative.
+  events: [耍大牌, 刷票, 踢馆, 尚雯婕, 既不女也不团, 黄晓明, p图, 修图]
+# Terms whose meaning depends on context: counted, but flagged in every table,
+# and left out of the hostile-term proxy.
+context_dependent: [许老师, 好朋友, 炒作, 讨厌, 丑, 难听, 跑调, 黑粉, 黑子, 心机, 小人, nc, 假小子]

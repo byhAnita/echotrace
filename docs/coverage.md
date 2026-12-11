@@ -283,6 +283,9 @@ Fetcher runs neither (D2, 2026-12-10). Weibo comment depth was not measured. Any
 Phase 2 (design-draft 14, Q4). For H5, the Baidu mirror of 厉娜's Weibo starts on 2018-12-07, and her Sina blog
 covers 2007-2010 (per Fanchive's docs, not measured here).
 
+2026-12-11: Yuhan asked for the comments on 许飞's own Weibo, where she reports hostility around 《王牌对王牌》 (2020)
+and the P图 dispute (`docs/leads.md`). Still blocked anonymously; the routes are in design-draft 14 Q4.
+
 ## Authors (L4 input, measured)
 Units per author, in the text read (author id 0, anonymous or deleted, left out):
 
@@ -342,4 +345,11 @@ The crawl session was in tier 2 when this was written (about 2,200 requests, 0 r
 and the P2 measurement are added here when it finishes, under the rules frozen above.
 
 ## Deviations
-None yet.
+- **D1, 2026-12-11: lexicon 0.3.0.** Yuhan added the nicknames and cues she read in a hostile screenshot dated
+  2012-12-05 (`docs/leads.md`): 丑恢 and 恢 (许飞), 霉 (厉娜), 卖了 and 舅舅党 (narrative), 贱婢 (hostility), 刘力扬 and
+  0603 (`others_2006`), 天娱, 龙丹妮, 谢婷, 小红 and 贱婢红 (`tianyu`). One-character terms carry `exclude` lists
+  (恢复, 倒霉, 小红书 ...). Added before any crawl-all result was read, from a sample outside the corpus.
+  **Effect on the frozen rules: none.** 0.2.0 is kept byte for byte in `packs/lexicon-0.2.0.yaml` (SHA-256
+  b8864ff1..., pinned by a test); M1-M6, the proxy check and the tier-1 rule use it. 0.3.0 counts are shown
+  next to them, labelled exploratory. On the 44,677 units held, the new attack vocabulary has 0 hits
+  (`docs/leads.md`).

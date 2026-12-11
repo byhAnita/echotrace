@@ -29,7 +29,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from echotrace.fetch.store import MANIFEST, RawRun, RawStore
-from echotrace.lexicon import Matcher, load
+from echotrace.lexicon import PACK_0_2_0, load
 from echotrace.sources.base import ParseError
 from echotrace.sources.tieba import app_api, list_html
 from echotrace.tier1 import match_title
@@ -105,8 +105,8 @@ def tier23(store: RawStore) -> set[int]:
 
 def main() -> int:
     store = RawStore(DATA)
-    lx = load()
-    matcher = Matcher(lx.terms())
+    lx = load(PACK_0_2_0)  # the tier-1 queue was drawn and approved with 0.2.0
+    matcher = lx.matcher()
     titles, replies, skipped = held_titles(store)
     excluded = tier23(store)
     rows = []
