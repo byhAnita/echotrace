@@ -98,6 +98,14 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   `total_number` 230 (90%). The 22 missing are probably deleted or hidden comments that the count still
   includes (**unverified**). So the order does not matter for a post of this size, and the dataabc caps
   were not reached. 188 comments are from 2020 and 20 from 2026 (the newest that day); 19 carry an IP region.
+- **robots.txt (checked 2026-12-11, after the pilot; a miss, it should have come first):**
+  `https://weibo.com/robots.txt` has a `User-Agent: *` group with `Disallow: /` (only `/ads.txt` allowed),
+  and named AI agents also get `Disallow: /`. Named search engines get `Disallow:` (nothing), `Crawl-delay: 1`.
+  So our crawler, as an unnamed agent, is disallowed on all of weibo.com, `/ajax/` included. This conflicts
+  with design-draft 10.1 ("honor robots.txt where present") and with how `/f/search` was treated (D3).
+  `s.weibo.com/robots.txt` redirects (302) to `weibo.com/sorry?pagenotfound`. Requests already sent: the two
+  pilot runs (28) plus 3 pages of post IBW3rCxK5 (run `post_4490413019186173_f1`, stopped by hand).
+  **Weibo crawling is paused** until Yuhan decides (D4 open again).
 
 ## How GitHub Tieba crawlers do it (read, not run)
 
@@ -327,3 +335,4 @@ opened threads of step 2 (775) and of step 7's 飞雪吧 sample (357). All runs:
   in search hits. `/f/search` stays off-limits.
 - **D4 (2026-12-11): Weibo comments by a logged-in crawl** with a cookie from an account Yuhan lends
   (ban accepted), our own code and user agent, 5 s, budget per run; supersedes D2 for comments. Design-draft 10.1.
+  **Paused 2026-12-11:** weibo.com robots.txt disallows all paths for `*` (see the weibo.com section).

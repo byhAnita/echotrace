@@ -12,6 +12,8 @@
   (ban accepted). She put it in `.env` as `WEIBO_COOKIE` herself; never print it. Our UA, 5 s, budget per run.
   buildComments needs the page's XHR headers (403 without). Pilot on weibo.com/1232114604/J6IL75duU: 208 of 230
   comments, same in both orders. Results: `docs/SOURCES.md` (weibo.com section).
+- **Weibo crawling is PAUSED (2026-12-11):** weibo.com robots.txt has `User-Agent: *` / `Disallow: /`,
+  which conflicts with design-draft 10.1. Do not crawl until Yuhan decides; options in `docs/SOURCES.md` (D4).
 - **Weibo targets (`docs/leads.md`):** 许飞's posts are follower-only and her 《王牌对王牌》 posts are deleted, so
   the main targets are 营销号 posts about the 2020 events; Yuhan is collecting their links. Then her surviving
   posts, and her posts from when 《后会友期》 started airing.
