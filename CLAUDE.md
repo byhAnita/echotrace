@@ -2,7 +2,7 @@
 
 ## Pick up here — 2026-12-11 (Weibo crawler built and piloted; the Tieba crawl-all session runs in parallel)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
-  up to `7ca4cb6`; the commits after it are not pushed. `main` is not on the remote.
+  up to `8a54da4` (everything). `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests to Baidu. This session (on
   `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. **Weibo is allowed in parallel**
@@ -15,7 +15,7 @@
 - **Weibo is collected by hand now (D5, 2026-12-11):** weibo.com robots.txt has `User-Agent: *` / `Disallow: /`,
   so the crawler is not run. Yuhan exports sanitized HARs into `data/raw/weibo/`; read them with
   `uv run python -I ../scripts/weibo/comments.py har <file>` (from `backend/`). The 热度 list caps at ~17 pages
-  (278 of 11,502 on IBW3rCxK5); the 按时间 list is next.
+  (278 of 11,502 on IBW3rCxK5); the 按时间 list is next (first export, 2026-12-11, was an empty HAR: DevTools must be open and recording before the list loads).
 - **Weibo targets (`docs/leads.md`):** 许飞's posts are follower-only and her 《王牌对王牌》 posts are deleted, so
   the main targets are 营销号 posts about the 2020 events; Yuhan is collecting their links. Then her surviving
   posts, and her posts from when 《后会友期》 started airing.
