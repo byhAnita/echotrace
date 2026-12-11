@@ -6,10 +6,12 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-11 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- State: C1-C3 and T1 done. Tier 1 is DONE (471 of 600 requests). Tier 2: 4,200 of 70,000 used. C4 (15,000
-  requests, tier 2) started 2026-12-11 as a background command; log `D:/EchoTrace-crawl/data/logs/c4.log` (gitignored).
-- Next command when C4 ends (from `D:/EchoTrace-crawl/backend`): `finish --tier 2`, `plan --tier 2`, `summary`, log
-  the chunk here, commit, then C5: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 15000`.
+- State: C1-C4 and T1 done. Tier 1 is DONE (471 of 600 requests). Tier 2: 19,200 of 70,000 used, 18,709 pages
+  and 6 comment floors left. C5 (15,000 requests, tier 2) started 2026-12-11 as a background command; log
+  `D:/EchoTrace-crawl/data/logs/c5.log` (gitignored).
+- Next command when C5 ends (from `D:/EchoTrace-crawl/backend`): `finish --tier 2`, `plan --tier 2`, `summary`, log
+  the chunk here, commit, then C6: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 15000`
+  (about 3,700 left after C5, so C6 should end with TIER DONE), then tier 3.
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
@@ -72,9 +74,17 @@ comments 1,617, of which 6 have comment pages pending; 0 files absent.
 pending 0, 0 files absent. (`pages_held` 449 counts the 9 gone page-1 answers, so it exceeds `pages_total` 440.)
 Spacing: median 3.003 s, min 2.318 s, max 3.379 s, 1,411 s for 471.
 
+## C4: first 15,000 chunk (2026-12-11)
+15,000 requests, 0 refusals, 0 not found, exit 0, 15,000 files on disk, no `refused.jsonl`. The 6 pending comment floors
+were not reached in this chunk (still 6 after). Spacing of `fetched_at`: median 3.002 s,
+mean 3.003 s (45,049 s for 14,999 gaps), min 0.783 s, max 14.332 s; 64 gaps under 2.5 s, 1 over 10 s. A slow
+response followed by a fast one gives a short stamp gap, since starts, not stamps, are spaced; the mean shows the 3 s
+floor held. `plan --tier 2` after: pages held 22,411 of 41,120, missing 18,709; floors pending 6; 0 files absent.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | C2 | 2 | 20261211T035225Z | 200 | 0 | 84431b01360017ee6c8e385fbe442a62bd594b107efd5ef71be011fe299c196a | 200 pages |
 | C3 | 2 | 20261211T040259Z | 4,000 | 0 | 5980b4d46fb03d58dd85913fcc290cdfe492bcb378a29f9d9671ee82607d7ac7 | 4,000 pages |
 | T1 | 1 | 20261211T072409Z | 471 | 0 | 1c07c92038e28f9ed0960b00152a769f94b45913c403d336e507f4aec79f9068 | 440 pages, 22 comment pages, 9 gone; tier done |
+| C4 | 2 | 20261211T074821Z | 15,000 | 0 | 0426d6af4f842f26d3631a93fdf7223e674934141edbf5a235f5cac9c0336a7f | 15,000 pages |
