@@ -6,11 +6,10 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-11 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- State: C1, C2, C3 done (tier 2: 4,200 requests used, 0 refusals). Tier 1 was approved in its file (cap 600), so it
-  runs next as chunk T1 (background, log `D:/EchoTrace-crawl/data/logs/t1.log`, gitignored).
-- Next command when T1 ends (from `D:/EchoTrace-crawl/backend`): `finish --tier 1`, `plan --tier 1`, `summary`, log it
-  here, commit. If T1 exits 4 (cap 600 reached with pages left), stop and wait for Yuhan. Otherwise C4:
-  `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 15000`.
+- State: C1-C3 and T1 done. Tier 1 is DONE (471 of 600 requests). Tier 2: 4,200 of 70,000 used. C4 (15,000
+  requests, tier 2) started 2026-12-11 as a background command; log `D:/EchoTrace-crawl/data/logs/c4.log` (gitignored).
+- Next command when C4 ends (from `D:/EchoTrace-crawl/backend`): `finish --tier 2`, `plan --tier 2`, `summary`, log
+  the chunk here, commit, then C5: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 15000`.
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
@@ -67,8 +66,15 @@ The short gaps have the same cause as in C2 (stamps are taken after the response
 mean shows the 3 s floor held over the run. `plan --tier 2` after: pages held 7,411, missing 33,709; floors with
 comments 1,617, of which 6 have comment pages pending; 0 files absent.
 
+## T1: tier 1 (2026-12-11)
+471 requests (cap 600), 0 refusals, exit 0, "TIER DONE". 440 pages opened, 22 comment pages, 9 threads gone
+(errorno 4 on page 1; allowed, not a refusal). `plan --tier 1` after: 113 threads, 9 gone, pages missing 0, floors
+pending 0, 0 files absent. (`pages_held` 449 counts the 9 gone page-1 answers, so it exceeds `pages_total` 440.)
+Spacing: median 3.003 s, min 2.318 s, max 3.379 s, 1,411 s for 471.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | C2 | 2 | 20261211T035225Z | 200 | 0 | 84431b01360017ee6c8e385fbe442a62bd594b107efd5ef71be011fe299c196a | 200 pages |
 | C3 | 2 | 20261211T040259Z | 4,000 | 0 | 5980b4d46fb03d58dd85913fcc290cdfe492bcb378a29f9d9671ee82607d7ac7 | 4,000 pages |
+| T1 | 1 | 20261211T072409Z | 471 | 0 | 1c07c92038e28f9ed0960b00152a769f94b45913c403d336e507f4aec79f9068 | 440 pages, 22 comment pages, 9 gone; tier done |
