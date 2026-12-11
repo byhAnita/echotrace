@@ -6,9 +6,10 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-11 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- State: C1 done (0 requests). Next: C2, the pilot of 200 requests in tier 2.
-- Next command (from `D:/EchoTrace-crawl/backend`):
-  `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 200`, then `finish --tier 2`, `plan --tier 2`.
+- State: C1 and C2 done. C3 (4,000 requests, tier 2) started 2026-12-11 as a background command; log in
+  `D:/EchoTrace-crawl/data/logs/c3.log` (gitignored).
+- Next command when C3 ends (from `D:/EchoTrace-crawl/backend`): `finish --tier 2`, `plan --tier 2`, `summary`, log
+  the chunk here, commit, then C4: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 15000`.
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
@@ -50,6 +51,13 @@ the 8 new tests in `tests/unit/test_crawl_index.py` mutation-verified (10 mutant
 about 30 s (it parses every held page).
 Not verified: the `run` loop against the live API (C2 does that); whether a background command survives 12 h.
 
+## C2: pilot (2026-12-11)
+200 requests, 0 refusals, 200 pages opened, 0 gone. Spacing of `fetched_at` (taken after each response): median
+3.007 s, min 2.395 s, max 3.242 s, 597 s for 200. The minimum under 3 s is not a breach: `RateLimiter` spaces request
+*starts* (`_last_start`), and a slow response followed by a fast one brings the next stamp closer. A second
+`plan --tier 2` shows the 200 as held (pages held 3,211 -> 3,411, missing 37,909 -> 37,709), 0 files absent.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
+| C2 | 2 | 20261211T035225Z | 200 | 0 | 84431b01360017ee6c8e385fbe442a62bd594b107efd5ef71be011fe299c196a | 200 pages |
