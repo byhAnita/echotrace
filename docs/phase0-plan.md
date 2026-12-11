@@ -134,6 +134,8 @@ pages); 06超女吧 and 飞雪王道吧 have no snapshots (names unverified); �
 not fetched (aiotieba sends a login for them).
 
 ## Batch D — write-up
+Since 2026-12-11 a second session runs the full crawl of the sampled threads (`docs/crawl-all-plan.md`). While it runs, this session makes no requests: Batch D searches titles already held, writes the tier-1 queue, and freezes the term list and the comparison before the crawl results arrive.
+
 `docs/coverage.md` (venue × year table, term-per-year table, Wayback, Weibo, author distribution, go/no-go per H1–H5,
 proposed H2 threshold); design-draft §3/§5.4/§6.2/§12/§14 updated; decision-log rows for anything Yuhan decides;
 CLAUDE.md handoff block. Baidu-mirror port for 厉娜 (H5) is **not** in Phase 0: its feasibility is already known

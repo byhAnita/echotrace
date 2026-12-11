@@ -1,27 +1,20 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-10 (Batch C steps 0-8 done; Batch D, the coverage.md write-up, is next)
-- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public, created
-  with Yuhan's OK on 2026-12-10). Pushed up to f077866 (step 7). The step-8 commit after it is not pushed
-  (each push needs her OK). `main` is not on the remote. Nothing is uncommitted.
-- Batch C live runs, all within budget, 0 refusals (`docs/SOURCES.md`, "Batch C runs"): Wayback 85; `pb/page`
-  survival 1,187; `frs/page` list depth 67; step 7 (CP forums, `feixue.py`): 飞雪王道吧 3 + 2, 飞雪吧 34 + 357;
-  step 8 (`deep.py`): floor-comment probe 10, later pages 2,111, floor comments 1,612. Derived CSVs are in
-  `data/phase0/` (gitignored), regenerated offline by the scripts' `summary` commands and
-  `thread_text.py --source <run key> [--deep]`.
-- Headline results:
-  - pre-2016 threads survive at 50-90% per creation year; the 2016 list floor is a listing cutoff;
-  - 飞雪王道吧 is abandoned since 2006; 飞雪吧 is the CP forum (2,823 listed threads, mostly 2006-2009 and 2026-11 on);
-  - floor comments (楼中楼) open with no login; none is dated before 2012;
-  - with later pages and comments (41,062 units in step 2's threads, 13,560 in 飞雪吧) the narrative terms stay
-    near absent: sampling list-page threads, not reading depth, is what misses the hostility.
-- Verified: `uv run pytest` (127 passed), ruff check and format, mypy, all green in `backend/`. New tests
-  (`floor_body`, `parse_floor`, `later_pages`, `per_cell_for_cap`) were each seen RED under mutation.
-- Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low
-  2012 cells are one deletion event; the 2026 show the 飞雪吧 replies mention.
-- Next action: Batch D in `docs/phase0-plan.md` (`docs/coverage.md`). It needs Yuhan's decision on how to find
-  hostile threads, since sampled list-page threads hold almost none of the terms even read in depth. "Crawl all"
-  is P2 in `docs/PROPOSALS.md`.
+## Pick up here — 2026-12-11 (Batch D next; the crawl-all session runs in parallel)
+- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). Everything up to
+  a437124 (step 8) is pushed; the commit adding `docs/crawl-all-plan.md` is not. `main` is not on the remote.
+- **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
+  `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests. This session (on `dev`) makes no
+  live requests until the crawl ends, and never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`.
+- Batch C results (steps 0-8): `docs/SOURCES.md`. Headline: with later pages and comments (41,062 units in step 2's
+  threads, 13,560 in 飞雪吧) the narrative terms stay near absent.
+- Verified: `uv run pytest` (127 passed), ruff, mypy in `backend/` at a437124.
+- Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low 2012
+  cells are one deletion event.
+- Next action: Batch D. (1) Freeze the term list and the planned comparison in `docs/coverage.md` before any crawl-all
+  results. (2) Search titles already held (lists, Wayback list pages) for the terms, 0 requests. (3) Write the
+  matching thread ids to `data/crawl_queue/tier1.txt` and ask Yuhan to approve tier 1 with a cap (approval line in
+  that file). (4) Write the rest of `docs/coverage.md`. When the crawl ends, merge `feat/crawl-all` into `dev`.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's

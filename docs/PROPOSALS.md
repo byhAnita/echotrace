@@ -17,7 +17,9 @@ hostility toward 许飞 and the disputed events (design draft §5.3) first.
 line up with her own events (§1.3) or with platform-wide changes. If several bursts have no 许飞
 event behind them, the comparison group becomes necessary.
 
-## P2. Crawl every page and every floor comment of the sampled threads (deferred 2026-12-10)
+## P2. Crawl every page and every floor comment of the sampled threads (deferred 2026-12-10; approved 2026-12-11)
+
+**Status:** approved by Yuhan on 2026-12-11 as tiers 1-3, run by a second session. Plan: `docs/crawl-all-plan.md`.
 
 **What:** fetch all pages of every sampled thread, and every floor's comments (楼中楼), instead of
 pages up to 10 plus sampled pages of the longer threads (Batch C step 8).
