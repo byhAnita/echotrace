@@ -11,7 +11,7 @@ and must not be edited after that; changes go under "Deviations" with a date and
   许飞吧 did not (83%).
 - Narrative terms and the 2012 phrases are near absent in 54,622 units of text read so far.
 - Weibo is blocked to anonymous access. 厉娜's own posts cover 2007-2010 and 2018-12 on, not 2012.
-- Go/no-go: H1 go for Tieba only; H2 answerable for 许飞吧 only, under the proposed threshold; H3 no-go for now;
+- Go/no-go: H1 go for Tieba only; H2 answerable for 许飞吧 only, under the adopted threshold; H3 no-go for now;
   H4 go for Tieba 2016-2026 only; H5 go from 2018-12 only.
 
 ## Pre-registered before the crawl-all results (frozen 2026-12-11)
@@ -304,11 +304,11 @@ Units per author, in the text read (author id 0, anonymous or deleted, left out)
   window.
 - These counts come from sampled threads only, so each author's real activity is higher. N must be set on the
   full crawl of 厉娜吧 (Phase 2), not on this sample.
-- **Proposal (Yuhan to decide):** N is the value that puts an author in the top 10% of 厉娜吧's author-years in
+- **Adopted (Yuhan, 2026-12-11):** N is the value that puts an author in the top 10% of 厉娜吧's author-years in
   that crawl; the sensitivity runs use the top 5% and the top 20%. On this sample, the top-10% value is about 11
   (**estimate**).
 
-## H2 threshold (proposal, Yuhan to decide before `prereg-v1`)
+## H2 threshold (adopted by Yuhan, 2026-12-11)
 H2 asks whether the narrative appeared before 2012-07-01. For each forum, H2 is reported as answerable only if
 both hold:
 1. **Survival:** for threads created 2011-01-01 to 2012-06-30, the lower Wilson 95% bound of the share still
@@ -332,7 +332,7 @@ asymmetric deletion). That limit goes into the H2 wording.
 | Question | Decision | Why |
 | --- | --- | --- |
 | H1 Share | **Go, Tieba only** | Text with dated posts opens for 2006-2012 and 2016-2026. 2013-2015 has no frame, and Weibo is blocked, so H1 is a statement about surviving Tieba threads. Narrative cues are so rare that L2+ shares may be too small to estimate; M3 on the crawl-all text decides whether H1 is reported as shares or as counts. |
-| H2 Precedence | **Go for 许飞吧 only** (under the proposed threshold) | 厉娜吧 and 超级女声吧 lost most threads created in the half-year before the broadcast. |
+| H2 Precedence | **Go for 许飞吧 only** (under the adopted threshold) | 厉娜吧 and 超级女声吧 lost most threads created in the half-year before the broadcast. |
 | H3 Origin & spread | **No-go for now** | It needs more than one venue. Only Tieba is reachable, and L2+ items are too few to trace a first appearance. Revisit if Phase 2 opens Weibo or Douban. |
 | H4 Continuity | **Go for Tieba 2016-2026; no-go for 2012-2015** | The creation-sorted list is nearly complete from 2016 (124 of 125 survivors listed in 许飞吧), so it can serve as a full frame. 2013-2015 has none, and the 2020-2025 bursts named in design-draft 3 likely happened on Weibo (**assumption**). |
 | H5 厉娜's later conduct | **Go from 2018-12-07 only** | Her own posts are reachable through the Baidu mirror from 2018-12-07 and the blog for 2007-2010. 2012-2018 has no own-post data. Port in Phase 2. |

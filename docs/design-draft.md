@@ -91,7 +91,7 @@ Secondary: per-reason breakdown of L0 hostility (§5.3), normalized by exposure 
 
 **Priority (decided 2026-12-10):** first, hostility toward 许飞 (H1, H2, H4), broken down by the disputed events in §5.3. A comparison group of other 2006 contestants is deferred: `docs/PROPOSALS.md` P1.
 
-**H2 answerability:** Phase 0 measures how much early Tieba content can still be reached. The coverage threshold below which H2 is reported as “not answerable” is set from that measurement, before `prereg-v1`. **Proposed (2026-12-11, `docs/coverage.md`, awaiting Yuhan's decision):** per forum, the lower Wilson 95% bound of survival for threads created 2011-01-01 to 2012-06-30 is at least 50%, and at least 1,000 units from that window are read. On today's numbers only 许飞吧 passes (厉娜吧 56% [43%, 68%], 超级女声吧 31% [20%, 45%]).
+**H2 answerability:** Phase 0 measures how much early Tieba content can still be reached. The coverage threshold below which H2 is reported as “not answerable” is set from that measurement, before `prereg-v1`. **Adopted (Yuhan, 2026-12-11; `docs/coverage.md`):** per forum, the lower Wilson 95% bound of survival for threads created 2011-01-01 to 2012-06-30 is at least 50%, and at least 1,000 units from that window are read. On today's numbers only 许飞吧 passes (厉娜吧 56% [43%, 68%], 超级女声吧 31% [20%, 45%]).
 
 **Phase 0 go/no-go (provisional, 2026-12-11; `docs/coverage.md`):** H1 go, Tieba only; H2 go for 许飞吧 only; H3 no-go until a second venue is reachable; H4 go for Tieba 2016–2026, no-go for 2012–2015; H5 go from 2018-12-07 only. Final after the crawl-all measures M1–M6.
 
@@ -405,7 +405,7 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 
 | Phase | Goal | Exit criteria |
 |---|---|---|
-| **0 Feasibility** (1–2 wks) | Measure accessible coverage per venue for 2006–2016; Weibo comment depth (dropped 2026-12-10, D2: visitor wall; Phase 2); Wayback hits; early-years Tieba reachability (sets the H2 threshold); seed lexicon + term-per-year table; author activity distribution for L4 threshold | `docs/coverage.md` with numbers; go/no-go per research question. **Status 2026-12-11:** written from Batch C; provisional until the crawl-all measures M1–M6; H2 threshold and L4 N proposed, awaiting decision |
+| **0 Feasibility** (1–2 wks) | Measure accessible coverage per venue for 2006–2016; Weibo comment depth (dropped 2026-12-10, D2: visitor wall; Phase 2); Wayback hits; early-years Tieba reachability (sets the H2 threshold); seed lexicon + term-per-year table; author activity distribution for L4 threshold | `docs/coverage.md` with numbers; go/no-go per research question. **Status 2026-12-11:** written from Batch C; provisional until the crawl-all measures M1–M6; H2 threshold and L4 N adopted 2026-12-11 |
 | **1 Prereg** | Codebook v1 with examples, prereg docs, transcript excerpts | `prereg-v1` tag pushed |
 | **2 Crawl + load** | Tieba + Weibo + Wayback adapters, provenance manifest, `verify` command | Full crawl of Phase 1 sources; manifest published |
 | **3 Label + audit** | Recall, LLM labeling, gold set with cross-camp annotators | κ reported; per-class metrics meet pre-set floor or limitations documented |
@@ -432,13 +432,13 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 2. Recruiting annotators from 许飞's fandom; compensation and anonymity.
 3. Whether to include 超级女声吧 and other 超女 forums in Phase 1. Phase 0 data: it carries most `events` cues (尚雯婕 104 units) and lost 30 of 35 sampled threads created before the broadcast (`docs/coverage.md`).
 4. Weibo access approach (anonymous public pages only vs. a logged-in session). Anonymous access is blocked (D2); a logged-in session is a separate decision.
-5. L4 threshold N and lookback window. Proposed (`docs/coverage.md`, Authors): N = the top-10% value of 厉娜吧's author-years in the full Phase 2 crawl (about 11 on the Phase 0 sample, an estimate); sensitivity at the top 5% and 20%.
+5. L4 threshold N and lookback window. N adopted 2026-12-11 (`docs/coverage.md`, Authors); the lookback window stays open: N = the top-10% value of 厉娜吧's author-years in the full Phase 2 crawl (about 11 on the Phase 0 sample, an estimate); sensitivity at the top 5% and 20%.
 6. LLM providers: data-handling terms for third-party user content; whether to use a local model for first pass.
 7. OCR for screenshot posts: Phase 2 or never.
 8. Season and year of the 《乘风破浪的姐姐》 remark; verify each `reasons` category's anchor event with a dated source.
 9. Quote length cap (60 chars proposed) and whether to show item date to the day or month.
 10. Speaker attribution in the transcript's key passage (25:18–27:31): maintainer checks it against the video.
-11. H2 answerability threshold: the proposal in §3 (survival lower bound ≥ 50% and ≥ 1,000 units in 2011-01-01 to 2012-06-30, per forum).
+11. H2 answerability threshold: resolved 2026-12-11, adopted as in §3 (survival lower bound ≥ 50% and ≥ 1,000 units in 2011-01-01 to 2012-06-30, per forum).
 
 ---
 
@@ -497,3 +497,5 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 | 2026-12-11 | Crawl all (P2) | Approved as tiers 1-3, run by a second session (`docs/crawl-all-plan.md`) |
 | 2026-12-11 | Hostile words | Search for hostile words as well as narrative terms: lexicon 0.2.0 and the comparison are frozen in `docs/coverage.md` before the crawl-all results |
 | 2026-12-11 | Tier 1 approved | The full title-search queue (113 threads, `data/crawl_queue/tier1.txt`), cap 600 requests; the crawl session runs it next |
+| 2026-12-11 | H2 threshold (Q11) | Adopted: per forum, Wilson 95% lower bound of survival ≥ 50% and ≥ 1,000 units read, for threads created 2011-01-01 to 2012-06-30 (§3) |
+| 2026-12-11 | L4 N (Q5) | Adopted: top 10% of 厉娜吧's author-years in the full Phase 2 crawl; sensitivity at top 5% and 20% |

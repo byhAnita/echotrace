@@ -1,16 +1,16 @@
 # EchoTrace (回声溯源)
 
 ## Pick up here — 2026-12-11 (Batch D steps 1-4 done; the crawl-all session runs in parallel)
-- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). Pushed up to
-  a437124 (step 8); 0d4610d, 6d8d610, 9689c1c, 77bfda5 and the step-4 commit are not. `main` is not on the remote.
+- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). All of `dev` is
+  pushed (Yuhan approved, 2026-12-11). `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests. This session (on `dev`) makes no
   live requests until the crawl ends, and never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`.
 - Batch D: step 1 froze lexicon 0.2.0 and M1-M6; step 2 queued 113 tier-1 threads; step 3 Yuhan approved them (cap
   600); step 4 wrote `docs/coverage.md` from the Batch C data (tables: `scripts/phase0/coverage_tables.py`) and
   updated design-draft 3, 5.4, 6.2, 12 and 14. At that point the crawl was in tier 2 (about 2,200 requests).
-- **Waiting for Yuhan:** the H2 threshold proposal (design-draft 14 Q11) and L4 N (Q5), both in `docs/coverage.md`;
-  push of the unpushed commits.
+- **Decided 2026-12-11:** Yuhan adopted the H2 threshold (design-draft 14 Q11) and L4 N (Q5) as proposed; both
+  are in the decision log (design-draft 16). Nothing else waits for her except her own tasks below.
 - Verified: `uv run pytest` (143 passed), ruff, ruff format, mypy in `backend/`; `echotrace.stats.wilson` tests seen
   RED under 4 mutations; the doc's numbers cross-checked against the script output and `survival.csv`.
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low 2012
