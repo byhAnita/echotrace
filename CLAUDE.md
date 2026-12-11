@@ -1,30 +1,30 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-11 (Batch D steps 1-4 done; the crawl-all session runs in parallel)
+## Pick up here — 2026-12-11 (Weibo crawler built and piloted; the Tieba crawl-all session runs in parallel)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
-  up to `f82b669` (Yuhan approved, 2026-12-11); the leads/decisions commit after it is not pushed. `main` is not on the remote.
+  up to `7ca4cb6`; the commits after it are not pushed. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
-  `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests. This session (on `dev`) makes no
-  live requests until the crawl ends, and never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`.
-- Batch D: step 1 froze lexicon 0.2.0 and M1-M6; step 2 queued 113 tier-1 threads; step 3 Yuhan approved them (cap
-  600); step 4 wrote `docs/coverage.md` from the Batch C data (tables: `scripts/phase0/coverage_tables.py`) and
-  updated design-draft 3, 5.4, 6.2, 12 and 14. At that point the crawl was in tier 2 (about 2,200 requests).
-- **Decided 2026-12-11:** Yuhan adopted the H2 threshold (design-draft 14 Q11) and L4 N (Q5) as proposed; both
-  are in the decision log (design-draft 16).
-- **Lexicon 0.3.0 (2026-12-11):** Yuhan's screenshot terms (丑恢, 恢, 霉, 卖了, 0603, 天娱 staff), with `exclude` lists
-  for one-character terms. 0.2.0 frozen in `packs/lexicon-0.2.0.yaml` for M1-M6 (coverage.md Deviations D1).
-  Leads (the 2012-12-05 screenshot, 不屈不挠粽子吧, the Weibo rediscovery idea, two Douban links): `docs/leads.md`.
-- **Decided 2026-12-11:** Q4 = route (b), Yuhan saves Weibo comment pages herself (no logged-in crawler); Q12 = H4a
-  (design-draft 3). P图 posts dated 2015-10-08 and 2020-07-31 (`docs/leads.md`, design-draft 1 timeline).
-- **Waiting for Yuhan:** about 10 more screenshots; the saved Weibo pages (2020-07-31 post first).
-- Verified: `uv run pytest` (143 passed), ruff, ruff format, mypy in `backend/`; `echotrace.stats.wilson` tests seen
-  RED under 4 mutations; the doc's numbers cross-checked against the script output and `survival.csv`.
-- Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low 2012
-  cells are one deletion event; that 尚雯婕 and the duo were contestants in the same year (from memory).
-- Next action: (5) when the crawl session finishes, merge `feat/crawl-all` into `dev`, then add M1-M6 (with
-  `packs/lexicon-0.2.0.yaml`; `thread_text.py --lexicon`), 0.3.0 counts beside them, the proxy hand check (100 H
-  units, seed 20261211) and the P2 measurement to `docs/coverage.md`, and finalise go/no-go. Then the leads'
-  live checks (粽子吧 probe; Douban pages), with Yuhan's go.
+  `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests to Baidu. This session (on
+  `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. **Weibo is allowed in parallel**
+  (Yuhan, 2026-12-11; a different host).
+- **Weibo (D4 in `docs/SOURCES.md`, design-draft 10.1, decided 2026-12-11):** our own crawler,
+  `echotrace.sources.weibo` + `scripts/weibo/comments.py`, logged in with a cookie from an account Yuhan lends
+  (ban accepted). She put it in `.env` as `WEIBO_COOKIE` herself; never print it. Our UA, 5 s, budget per run.
+  buildComments needs the page's XHR headers (403 without). Pilot on weibo.com/1232114604/J6IL75duU: 208 of 230
+  comments, same in both orders. Results: `docs/SOURCES.md` (weibo.com section).
+- **Weibo targets (`docs/leads.md`):** 许飞's posts are follower-only and her 《王牌对王牌》 posts are deleted, so
+  the main targets are 营销号 posts about the 2020 events; Yuhan is collecting their links. Then her surviving
+  posts, and her posts from when 《后会友期》 started airing.
+- Earlier today: Batch D steps 1-4 (lexicon 0.2.0 frozen, `docs/coverage.md`), lexicon 0.3.0, H2 threshold and
+  L4 N adopted, Q12 = H4a; leads in `docs/leads.md`.
+- Verified: `uv run pytest` (173 passed), ruff, ruff format, mypy in `backend/`; the new Weibo guards seen RED
+  under mutation (ok check, host, cursor repeat, budget, replay-free budget, padding, cookie not stored, headers).
+- Not verified: speaker attribution (Yuhan); the video URL; Baidu's and Weibo's terms on automated access; what
+  the 22 uncounted comments of the pilot post are; which of the three XHR headers Weibo needs.
+- Next action: crawl the post links Yuhan sends (`crawl <url> --flow 1`), then read the comments against the
+  lexicon. When the Tieba crawl finishes: merge `feat/crawl-all` into `dev`, add M1-M6 (with
+  `packs/lexicon-0.2.0.yaml`), 0.3.0 counts, the proxy hand check (100 H units, seed 20261211) and the P2
+  measurement to `docs/coverage.md`, and finalise go/no-go.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's

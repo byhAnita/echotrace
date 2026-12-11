@@ -109,6 +109,8 @@ Findings:
 - None of the tools can be used as is: each sends a spoofed browser UA, which our rules forbid.
 
 ### 许飞's own Weibo account, as Yuhan saw it (2026-12-11)
+- Crawled 2026-12-11 (`docs/SOURCES.md`, weibo.com section): her post of 2020-06-15 has 20 comments from 2026,
+  the newest from 2026-12-11, during the 《后会友期》 discussion. Their content is not yet read.
 - Her posts are visible to followers only; Yuhan's account now follows her.
 - The posts around 《王牌对王牌》 (2020) are deleted. The nearest surviving post after them is dated 2020-06-15.
 - Only a few 《乘风破浪的姐姐》 posts remain. At a rough glance, Yuhan saw no hostile comments under them or the 2020 posts.

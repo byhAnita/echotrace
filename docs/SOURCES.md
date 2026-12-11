@@ -92,7 +92,12 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   One diagnostic request that added what the page's script sends (`X-Requested-With: XMLHttpRequest`,
   `Referer` = the post page, `X-XSRF-TOKEN` = the cookie's `XSRF-TOKEN`) got 200 and JSON, still with our user
   agent. Which of the three is needed was not tested. The newest comment on the sample post was from that day.
-- Results: (pilot not yet run).
+- Pilot (measured 2026-12-11, post J6IL75duU = 4516020251243528, dated 2020-06-15): flow 1 run
+  `20261211T113711Z` and flow 0 run `20261211T113930Z`, 14 requests each, both complete (cursor reached 0).
+  Each read 192 top-level comments and 16 replies, 208 in all, the same 208 ids in both orders, against
+  `total_number` 230 (90%). The 22 missing are probably deleted or hidden comments that the count still
+  includes (**unverified**). So the order does not matter for a post of this size, and the dataabc caps
+  were not reached. 188 comments are from 2020 and 20 from 2026 (the newest that day); 19 carry an IP region.
 
 ## How GitHub Tieba crawlers do it (read, not run)
 
