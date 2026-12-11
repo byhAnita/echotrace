@@ -1,8 +1,8 @@
 # EchoTrace (回声溯源)
 
 ## Pick up here — 2026-12-11 (Batch D steps 1-4 done; the crawl-all session runs in parallel)
-- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). All of `dev` is
-  pushed (Yuhan approved, 2026-12-11). `main` is not on the remote.
+- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
+  up to `f82b669` (Yuhan approved, 2026-12-11); the leads/decisions commit after it is not pushed. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests. This session (on `dev`) makes no
   live requests until the crawl ends, and never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`.
@@ -14,8 +14,9 @@
 - **Lexicon 0.3.0 (2026-12-11):** Yuhan's screenshot terms (丑恢, 恢, 霉, 卖了, 0603, 天娱 staff), with `exclude` lists
   for one-character terms. 0.2.0 frozen in `packs/lexicon-0.2.0.yaml` for M1-M6 (coverage.md Deviations D1).
   Leads (the 2012-12-05 screenshot, 不屈不挠粽子吧, the Weibo rediscovery idea, two Douban links): `docs/leads.md`.
-- **Waiting for Yuhan:** design-draft 14 Q4 (Weibo route; recommended: she saves chosen comment pages herself)
-  and Q12 (rediscovery as an H4 sub-question). The date of the P图 dispute.
+- **Decided 2026-12-11:** Q4 = route (b), Yuhan saves Weibo comment pages herself (no logged-in crawler); Q12 = H4a
+  (design-draft 3). P图 posts dated 2015-10-08 and 2020-07-31 (`docs/leads.md`, design-draft 1 timeline).
+- **Waiting for Yuhan:** about 10 more screenshots; the saved Weibo pages (2020-07-31 post first).
 - Verified: `uv run pytest` (143 passed), ruff, ruff format, mypy in `backend/`; `echotrace.stats.wilson` tests seen
   RED under 4 mutations; the doc's numbers cross-checked against the script output and `survival.csv`.
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low 2012

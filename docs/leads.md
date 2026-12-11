@@ -42,7 +42,7 @@ the text above. A matching thread would date the lead; none found would not refu
 
 ## Weibo, around 《王牌对王牌》 (2020) and the P图 event
 Yuhan's account: much of the hostility toward 许飞 came on Weibo, around 《王牌对王牌》 (2020-04-03) and a P图 (photo
-editing) dispute (date not yet recorded). Some comments then used 背刺 and words tied to 厉娜. Her reading: 许飞 was
+editing) dispute (dated below). Some comments then used 背刺 and words tied to 厉娜. Her reading: 许飞 was
 first criticized for her own conduct in those events, and some attackers then dug up the 2012 rumor and the
 《八零上线》 episode. On this reading the episode was not widely known in 2012.
 
@@ -52,6 +52,37 @@ screenshot above, if genuine, shows a "sold out" narrative already in 2012-12, t
 **Weibo access (2026-12-11):** not possible now. Anonymous m.weibo.cn redirects to the Sina Visitor System (D2), and
 getting past it would mean running its fingerprint script or reusing a login, which this project does not do. The
 main session is also offline until the crawl ends. Routes and a recommendation: design-draft 14 Q4.
+
+**Decided 2026-12-11:** Yuhan adopted Q4 route (b), saved pages, and Q12 as an H4 sub-question.
+
+### The P图 dispute: two posts, dated
+From a reposted screenshot Yuhan sent (2026-12-11), checked against press reports found by web search the same day:
+- **2015-10-08, 11:01** (the screenshot's caption: the day of 黄晓明 and Angelababy's wedding): a 许飞 post with an
+  edited photo of the wedding, her face on the bride. Source: the reposted screenshot only; no original found.
+- **2020-07-31, 19:10:** a post promoting 《中餐厅》's premiere that night (22:00), again with the wedding photo edited.
+  Within about three hours she replaced the image with a drawing reading "图不重要 看字" and posted an apology that
+  names 黄晓明 but not Angelababy, which press reports picked up as the point of criticism. Reported by
+  [163.com](https://www.163.com/dy/article/FJ223OI7054885U5.html),
+  [163.com](https://www.163.com/dy/article/FJ3VFQCL0517LQL7.html) and
+  [seehua](https://news.seehua.com/post/586820/) (the dates are consistent; the original posts are not checked).
+- Yuhan remembered the second post as coming during 黄/杨 divorce rumours; the reports date it to the 《中餐厅》
+  premiere. The divorce announcement itself was later (2022, from memory, **unverified**).
+- Sina pages from 2026-11 re-tell both P图 posts during the 《后会友期》 discussion (e.g.
+  [k.sina.com.cn](https://k.sina.com.cn/article_7879923375_1d5ae16af068021gsc.html?from=ent)), so the episode was
+  itself "dug up" again in 2026.
+
+So 2020 holds three candidate burst anchors for H4: 《王牌对王牌》 (2020-04-03), 《乘风破浪的姐姐》 season 1 (2020,
+dates to check, design-draft 14 Q8) and the P图 post (2020-07-31). For Q12, the posts to save first are the
+2020-07-31 post and its apology, then the posts around 2020-04-03.
+
+### Weibo crawler tools (web search, 2026-12-11)
+Open-source Weibo comment crawlers exist (for example
+[UyeYwb/WeiboCrawler](https://github.com/UyeYwb/WeiboCrawler),
+[ww-rm/weibo-rmdt](https://www.github.com/ww-rm/weibo-rmdt/blob/main/wbcmt.py),
+[co1al/weibo-crawler](https://github.com/co1al/weibo-crawler)). From their descriptions, all of them take a
+logged-in cookie (`SUB`) from the user's browser, so they are route (a): a crawler acting with Yuhan's account.
+Their code is not read or run. Paid scraping services (Apify actors) exist too; they run on someone else's accounts
+and are not considered. Route (b) stays the plan.
 
 ## Fan posts on Douban
 Yuhan gave two Douban group topics (ids 506954302 and 507048750), written by 许飞's fans, which tie hostile events

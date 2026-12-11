@@ -52,7 +52,9 @@ Evidence grades:
 | 2012 | Tieba rumor “许飞把06超女集体发卖” (a reposted screenshot of unknown source dates such comments to 2012-12-05, after the air date: `docs/leads.md`) | D — **date vs. air date is key (H2)** |
 | 2012 | 许飞–天娱 arbitration; reported ¥3M penalty | A (link TBD) |
 | 2014 | 厉娜's 天娱 contract ends | A (link TBD) |
+| 2015-10-08 | 许飞 posts a wedding photo of 黄晓明 and Angelababy with her own face edited in (P图), on their wedding day | C (reposted screenshot; `docs/leads.md`) |
 | 2020-04-03 | 《王牌对王牌》 06 reunion: 许飞 questions 尚雯婕 on stage | A |
+| 2020-07-31 | 许飞 repeats the P图 to promote 《中餐厅》, replaces it and apologises within about three hours | A (press reports; `docs/leads.md`) |
 | 2026 (≈Oct) | 《后会友期》: direct confrontation; 许飞 denies deliberate betrayal, later says she may have mentioned it in passing; 厉娜 acknowledges her attribution rests on what the company told her | A/B |
 
 **Rule:** the timeline is never used as a label input or as evidence in the analysis.
@@ -92,6 +94,8 @@ Secondary: per-reason breakdown of L0 hostility (§5.3), normalized by exposure 
 **Priority (decided 2026-12-10):** first, hostility toward 许飞 (H1, H2, H4), broken down by the disputed events in §5.3. A comparison group of other 2006 contestants is deferred: `docs/PROPOSALS.md` P1.
 
 **H2 answerability:** Phase 0 measures how much early Tieba content can still be reached. The coverage threshold below which H2 is reported as “not answerable” is set from that measurement, before `prereg-v1`. **Adopted (Yuhan, 2026-12-11; `docs/coverage.md`):** per forum, the lower Wilson 95% bound of survival for threads created 2011-01-01 to 2012-06-30 is at least 50%, and at least 1,000 units from that window are read. On today's numbers only 许飞吧 passes (厉娜吧 56% [43%, 68%], 超级女声吧 31% [20%, 45%]).
+
+**H4a Rediscovery (adopted 2026-12-11, Q12):** is the link to 厉娜's own statements (L3) present from 2012, or does it appear later, in bursts around events where 许飞 was criticized for her own conduct (《王牌对王牌》 2020-04-03, the P图 post 2020-07-31)? Measured per period and venue as the share of L3 among L2+ items, and the date of the earliest L3 item vs. the earliest L2 item. Weibo enters only as the saved-page sample of Q4, reported with its selection stated.
 
 **Phase 0 go/no-go (provisional, 2026-12-11; `docs/coverage.md`):** H1 go, Tieba only; H2 go for 许飞吧 only; H3 no-go until a second venue is reachable; H4 go for Tieba 2016–2026, no-go for 2012–2015; H5 go from 2018-12-07 only. Final after the crawl-all measures M1–M6.
 
@@ -432,7 +436,7 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 1. Episode identifier and video URL of the 《八零上线》 episode (air date decided: 2012-07-01).
 2. Recruiting annotators from 许飞's fandom; compensation and anonymity.
 3. Whether to include 超级女声吧 and other 超女 forums in Phase 1. Phase 0 data: it carries most `events` cues (尚雯婕 104 units) and lost 30 of 35 sampled threads created before the broadcast (`docs/coverage.md`).
-4. Weibo access approach (anonymous public pages only vs. a logged-in session). Anonymous access is blocked (D2); a logged-in session is a separate decision. **2026-12-11:** Yuhan asked for the comments on 许飞's Weibo around 《王牌对王牌》 2020 and the P图 dispute. Routes: (a) a logged-in crawl: Weibo's terms and Yuhan's account at risk, and Claude does not log in on her behalf; (b) Yuhan saves the comment pages of a few chosen posts from her own browser, and the project parses the saved files offline, as a hand-collected sample with its selection stated; (c) the Baidu mirror Fanchive used: posts only as far as known (unverified for comments), and it is a Baidu host, so not while the Tieba crawl runs. **Recommendation:** (b), for the posts around 2020-04-03 and the P图 dispute, after the Tieba crawl ends; it answers "is the 2012 narrative there" without a crawler.
+4. Weibo access approach (anonymous public pages only vs. a logged-in session). Anonymous access is blocked (D2); a logged-in session is a separate decision. **2026-12-11:** Yuhan asked for the comments on 许飞's Weibo around 《王牌对王牌》 2020 and the P图 dispute. Routes: (a) a logged-in crawl: Weibo's terms and Yuhan's account at risk, and Claude does not log in on her behalf; (b) Yuhan saves the comment pages of a few chosen posts from her own browser, and the project parses the saved files offline, as a hand-collected sample with its selection stated; (c) the Baidu mirror Fanchive used: posts only as far as known (unverified for comments), and it is a Baidu host, so not while the Tieba crawl runs. **Resolved 2026-12-11:** route (b) adopted. Posts first: 2020-07-31 (P图) and its apology, then around 2020-04-03. Open-source Weibo crawlers all need a logged-in cookie, so they are route (a) (`docs/leads.md`).
 5. L4 threshold N and lookback window. N adopted 2026-12-11 (`docs/coverage.md`, Authors); the lookback window stays open: N = the top-10% value of 厉娜吧's author-years in the full Phase 2 crawl (about 11 on the Phase 0 sample, an estimate); sensitivity at the top 5% and 20%.
 6. LLM providers: data-handling terms for third-party user content; whether to use a local model for first pass.
 7. OCR for screenshot posts: Phase 2 or never.
@@ -440,7 +444,7 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 9. Quote length cap (60 chars proposed) and whether to show item date to the day or month.
 10. Speaker attribution in the transcript's key passage (25:18–27:31): maintainer checks it against the video.
 11. H2 answerability threshold: resolved 2026-12-11, adopted as in §3 (survival lower bound ≥ 50% and ≥ 1,000 units in 2011-01-01 to 2012-06-30, per forum).
-12. Rediscovery (raised by Yuhan, 2026-12-11, `docs/leads.md`): was the 《八零上线》 episode little known in 2012, and dug up later, when 许飞 was criticized for her own conduct (《王牌对王牌》 2020, the P图 dispute), mostly on Weibo? Testable as: the share of L3 items (linked to 厉娜's own statements) among L2+ items, per period and venue, and the date of the earliest L3 item vs. the earliest L2 item. Tieba covers 2012 but not 2013-2015; Weibo 2020 needs Q4. **Recommendation:** add it to H4 as a pre-registered sub-question before `prereg-v1`, not as a sixth hypothesis, since it is H4's "bursts" asked about L3 specifically.
+12. Rediscovery (raised by Yuhan, 2026-12-11, `docs/leads.md`): was the 《八零上线》 episode little known in 2012, and dug up later, when 许飞 was criticized for her own conduct (《王牌对王牌》 2020, the P图 dispute), mostly on Weibo? Testable as: the share of L3 items (linked to 厉娜's own statements) among L2+ items, per period and venue, and the date of the earliest L3 item vs. the earliest L2 item. Tieba covers 2012 but not 2013-2015; Weibo 2020 needs Q4. **Resolved 2026-12-11:** adopted as H4a (§3).
 
 ---
 
@@ -502,3 +506,5 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 | 2026-12-11 | H2 threshold (Q11) | Adopted: per forum, Wilson 95% lower bound of survival ≥ 50% and ≥ 1,000 units read, for threads created 2011-01-01 to 2012-06-30 (§3) |
 | 2026-12-11 | L4 N (Q5) | Adopted: top 10% of 厉娜吧's author-years in the full Phase 2 crawl; sensitivity at top 5% and 20% |
 | 2026-12-11 | Lexicon 0.3.0 | Yuhan's screenshot terms added (5.4); 0.2.0 stays frozen for M1–M6 (`docs/coverage.md`, D1) |
+| 2026-12-11 | Weibo route (Q4) | (b): Yuhan saves comment pages of chosen 许飞 posts in her own browser; parsed offline; no logged-in crawler |
+| 2026-12-11 | Rediscovery (Q12) | Adopted as H4a, a pre-registered sub-question of H4 (§3) |
