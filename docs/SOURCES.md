@@ -128,6 +128,13 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   `buildComments` in the Network filter box, the HAR is 22 MB and holds only the 232 buildComments entries; the
   comments parsed from it (id, likes, text) are identical to the full 267 MB export, ending on the same page
   (9 comments, next `max_id` 0). Export filtered from now on.
+- **Hashtag search pages (s.weibo.com, read from Yuhan's HARs of #许飞回应超女重聚尴尬#, 2026-12-11):** the list is
+  server-rendered HTML, one full page load per page (`/weibo?q=...&nodup=1&page=N` for 综合, `/hot?q=...&xsort=hot
+  &page=N` for 热门), so a HAR keeps only the last page unless Preserve log is on. Each post is a
+  `div.card-wrap[mid]`; author in `a.name`, time in `div.from a`, and repost / comment / like counts in
+  `div.card-act li`. The first exports held only 综合 page 44 (3 posts, the oldest, including IBW3rCxK5 with
+  11,502 comments; the other two have 70 and 50) and 热门 page 6 (1 post). So 综合 has 44 pages and 热门 6
+  (measured as the last page reached; whether 44 is the whole hashtag or a search cap is **unverified**).
 
 ## How GitHub Tieba crawlers do it (read, not run)
 
