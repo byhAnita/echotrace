@@ -1,4 +1,6 @@
-"""Weibo post comments through weibo.com's own JSON endpoint (design-draft 10.1, D4 in docs/SOURCES.md).
+"""Weibo post comments through weibo.com's own JSON endpoint.
+
+Design-draft 10.1; decision D4 in docs/SOURCES.md.
 
 The endpoint is the one the weibo.com page itself calls when a post is opened:
 ajax/statuses/buildComments. One call returns up to `count` comments and a `max_id`
