@@ -115,9 +115,15 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   list gave 17 pages, the last one empty with `trendsText` 已加载全部评论 ("all loaded"), so **the hot list stops
   at 278 top-level comments, 2.4% of the count**: a server cap, not the page or the scrolling (the "load more"
   button does nothing after it). 79 inline replies came with them; the 278 hold 2,005 replies by the server's
-  count, 33 of them with more behind 共xxx条回复. Dates: 260 top-level from 2020-04, 1 from 2026-12. The 按时间 list
-  is a separate stream with its own cap (about 500 per the dataabc crawler, **unverified**). So Weibo gives a
-  sample of the most-liked and the newest comments per post, never a census of a large post.
+  count, 33 of them with more behind 共xxx条回复. Dates: 260 top-level from 2020-04, 1 from 2026-12.
+- **The 按时间 list reaches the end (measured, same post, `...-time.har`, 2026-12-11):** 232 pages (flow 1, 20 per
+  page), the last with next `max_id` 0; 4,172 rows, **4,160 distinct top-level comments** (one cursor was
+  requested twice), 268 inline replies, 2,210 replies by the server's count (45 with more behind 共xxx条回复).
+  Dates 2020-04-05 to 2026-12-10, 4,068 of them in 2020-04-05..07. **All 278 hot comments are in it** (hot-only 0),
+  and the time list holds 99.2% of all likes (68,396 vs 67,827 in hot). So the hot list is a strict subset: one
+  按时间 HAR scrolled to the end is the export per post; the hot HAR adds nothing. (The dataabc "about 500" cap
+  was wrong here.) 4,160 + 2,210 = 6,370 of `total_number` 11,502; what the other ~5,100 are (folded, deleted,
+  or counted differently) is **unverified**. The time-sorted HAR is 267 MB, mostly images.
 
 ## How GitHub Tieba crawlers do it (read, not run)
 

@@ -15,7 +15,7 @@
 - **Weibo is collected by hand now (D5, 2026-12-11):** weibo.com robots.txt has `User-Agent: *` / `Disallow: /`,
   so the crawler is not run. Yuhan exports sanitized HARs into `data/raw/weibo/`; read them with
   `uv run python -I ../scripts/weibo/comments.py har <file>` (from `backend/`). The 热度 list caps at ~17 pages
-  (278 of 11,502 on IBW3rCxK5); the 按时间 list is next (first export, 2026-12-11, was an empty HAR: DevTools must be open and recording before the list loads).
+  (278 of 11,502 on IBW3rCxK5), but the 按时间 list runs to the end (4,160 top-level, a superset of hot): one time-sorted HAR per post. DevTools must be open and recording before the list loads (first export was empty).
 - **Weibo targets (`docs/leads.md`):** 许飞's posts are follower-only and her 《王牌对王牌》 posts are deleted, so
   the main targets are 营销号 posts about the 2020 events; Yuhan is collecting their links. Then her surviving
   posts, and her posts from when 《后会友期》 started airing.
@@ -25,8 +25,8 @@
   under mutation (ok check, host, cursor repeat, budget, replay-free budget, padding, cookie not stored, headers; HAR import: cookie refusal x3, host, status,
   kind, base64, raw_path).
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's and Weibo's terms on automated access; what
-  the 22 uncounted comments of the pilot post are; which of the three XHR headers Weibo needs; the 按时间 cap.
-- Next action: when Yuhan sends the 按时间 HAR of IBW3rCxK5 (and HARs of other hashtag posts), run `har` on each,
+  the 22 uncounted comments of the pilot post are; which of the three XHR headers Weibo needs; what the ~5,100 comments missing from both lists of IBW3rCxK5 are.
+- Next action: when Yuhan sends time-sorted HARs of other hashtag posts, run `har` on each,
   then read the comments against the lexicon and pick the reply threads worth expanding. When the Tieba crawl finishes: merge `feat/crawl-all` into `dev`, add M1-M6 (with
   `packs/lexicon-0.2.0.yaml`), 0.3.0 counts, the proxy hand check (100 H units, seed 20261211) and the P2
   measurement to `docs/coverage.md`, and finalise go/no-go.
