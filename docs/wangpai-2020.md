@@ -8,6 +8,7 @@ Times are Beijing time (UTC+8). "Source" says where each entry comes from; nothi
 
 | When | Event | Source | Status |
 |---|---|---|---|
+| 2020-03 | Recording. 尚雯婕 is the main guest; 厉娜, 许飞, 唐笑 and 韩真真 are brought on stage as a surprise for her. On stage 许飞 says the words that start the dispute; 厉娜 tries to ease the moment (Yuhan's account; a transcript of the episode is being sought) | 许飞's post ("3月录制"); Yuhan | **unverified** until the transcript |
 | 2020-04-03 | Episode airs. 许飞 questions 尚雯婕 on stage; first wave of dispute, with support split between the two (Yuhan's account) | design-draft 2; Yuhan | air date known; the "split" reading is Yuhan's, **unverified** |
 | 2020-04-05, before 17:59 | 许飞 posts a long statement on her Weibo (since deleted). It names 尚雯婕 and also **厉娜** (point 5: "厉娜台上说，尚雯婕微博私信回复过她...") | screenshot `data/raw/weibo/wangpai/2020-04-05-Xufei-weibo.jpg` (a 新浪娱乐 repost image showing "5分钟前"); the earliest hashtag post, 17:59, says "许飞刚发微博" | text seen; exact time **unverified** (before 17:59) |
 | 2020-04-05 evening | 尚雯婕's studio posts a statement | Yuhan | time **unverified**, no copy yet |
@@ -44,30 +45,47 @@ Three hashtags, 综合 tab, every page exported by Yuhan with Preserve log (`dat
   #尚雯婕# with a time range, or the show's own post).
 - Posting is concentrated: of the 596 posts, 65 fall in 04-05 18:00-18:59 and 183 on 04-05 overall.
 - **Near-identical posts**: within 04-05 18:43-19:21, 14 posts contain "碰瓷尚雯婕" and 6 contain "大型迷惑行为",
-  from different accounts; the ones with reposts each show 82-105. Measured on the first 80 characters of each post.
-  What this is (coordinated posting or copying) is **not established**; recorded because it affects any
-  volume count and the L4 author analysis.
-- Two posts say their authors' comments under 许飞's post were being swallowed ("一直被吞评").
+  from different accounts; the one## Analysis (proposal, for discussion)
+**Goal (Yuhan, 2026-12-11).** Of the hostility 许飞 received in this event, how much links to 厉娜, and through which
+of three channels:
 
-## Analysis (proposal, for discussion)
-Yuhan's question: within this event, how much of the hostility toward 许飞 links to 厉娜, and how much of that uses
-the 2012 narrative, dug out again. This is H4a on one event, using the existing coding (design-draft 5.2):
+| Channel | What the comment ties 许飞 to | Can appear from | Anchor text (what the cues are checked against) |
+|---|---|---|---|
+| **S, stage 2020** | 厉娜's part on stage: easing the moment after 许飞's words | 04-03 (airing) | the episode transcript (being sought) |
+| **I, interview 2020** | 厉娜's press interview ("你个人的想法不代表我们") | the interview's publication | the interview text (Yuhan's transcription; the WeChat article) |
+| **N, 2012 narrative** | the old 背刺 / 告密 / 出卖 story, with or without 厉娜's name | any time | `docs/transcripts/balingshangxian-2012.md` and lexicon `source_2012` |
 
-- **L0**: hostile to 许飞, no 厉娜 and no betrayal narrative (情商, 碰瓷, 劳务费, the stage moment).
-- **L1**: names 厉娜 without the narrative. In this event, 厉娜 is a **participant**: 许飞's own post names her,
-  and 厉娜 later gave an interview. So L1 here mostly reflects 2020, not 2012. Proposed sub-code:
-  L1a (厉娜 in her 2020 role: stage, interview) vs L1b (厉娜 as the 2012 relation, without the narrative words).
-- **L2/L3**: the betrayal narrative (告密, 背刺, 出卖 ...), and L3 when it is attributed to 厉娜's own statements
-  (the 2012 episode or a later one; the 2020 interview counts as "later" only if it is cited for the narrative).
+Plus **L0**: hostile to 许飞 with no link to 厉娜. A comment can carry several channels ("当年背刺厉娜，现在厉娜还替她
+圆场" is N and S), so channels are multi-label and the shares do not sum to 100%.
 
-Per phase, split at the timeline's events (phase A: airing to 许飞's post; B: to 尚雯婕's studio statement; C: to
-韩真真's post; D: to the interviews; E: after), report the hostile share and the L1a / L1b / L2 / L3 shares,
-with counts, by comment time. Plus: the earliest L2 and earliest L3 comment, and whether they come before or after
-厉娜's interview, because that orders "dug out spontaneously" against "prompted by the interview".
+Mapping onto design-draft 5.2: S and I are sub-codes of L1 (L1-S, L1-I); N is L2, and L3 when the narrative is
+attributed to 厉娜's own statements (2012 episode, or the 2020 interview if it is cited for the narrative).
+许飞's own post also names 厉娜 (point 5, about 厉娜's words on stage), so a comment echoing that passage codes S.
 
-Limits to state with any result:
+**Measures.** Per phase (A airing to 许飞's post; B to 尚雯婕's studio statement; C to 韩真真's post; D to the
+interviews; E after), by comment time:
+1. hostile comments toward 许飞 (count, distinct authors, likes), and the share of each channel among them;
+2. each channel's rate normalized by all comments in the same hours, so a burst of volume is not read as a shift;
+3. the earliest S, I and N comment, and N before vs after the interview: whether the 2012 story was raised on
+   its own or after 厉娜 spoke;
+4. the same counts weighted by likes, since top comments are what readers saw.
+
+**Validity checks built in.** An I-coded comment dated before the interview's publication is a coding error; the
+rate of such errors measures the cue list. The lexicon finds candidates (recall); a seeded hand-coded sample of
+hostile comments measures precision per channel; reported counts carry both.
+
+**Order of work.**
+1. Yuhan: the episode transcript; times of 尚雯婕's studio statement and 韩真真's manager's post; interview dates.
+2. Cue lists per channel, each checked against its anchor text; phases fixed with exact times; frozen before the
+   40 HARs are read (Yuhan and Claude have already seen some comments; stated).
+3. Yuhan exports the 40 HARs; `har` on each; lexicon pass; hand-coded sample; tables.
+
+**Limits to state with any result.**
+- A channel is counted only when the comment says it. A commenter moved by the 2012 story who does not mention it
+  codes L0, so each channel's share is a lower bound.
+- Co-occurrence in time is not cause: N after the interview may have been prompted by it or by the same news cycle.
 - Survivorship: deleted comments (by authors, by 许飞 on her posts, by Weibo; "被吞评") are missing, and the missing
   share is unknown (11,502 shown vs 6,370 readable on IBW3rCxK5).
-- The sample is the comments under 营销号 posts in three hashtags, not Weibo; phase A is missing from it.
-- A comment's phase is its posting time, but the post it answers fixes what it is reacting to; report both.
+- The sample is comments under 营销号 posts in three hashtags, not Weibo. Phase A, where S should be strongest, is
+  not in it: needs #王牌对王牌# or #尚雯婕# with a time range, or the show's own post.
 - Near-identical posts and repeated comments inflate volume; count distinct authors as well as items.
