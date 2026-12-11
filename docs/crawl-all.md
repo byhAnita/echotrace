@@ -1,0 +1,55 @@
+# Crawl-all: results, approvals, chunk log
+
+Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure helpers:
+`backend/src/echotrace/sources/tieba/crawl_index.py`.
+
+## Pick up here — 2026-12-11 (crawl session)
+- Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
+  0d4610d). Nothing pushed; pushing and merging need Yuhan.
+- State: C1 done (0 requests). Next: C2, the pilot of 200 requests in tier 2.
+- Next command (from `D:/EchoTrace-crawl/backend`):
+  `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 200`, then `finish --tier 2`, `plan --tier 2`.
+- If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
+  what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
+
+## Approvals
+- 2026-12-11, Yuhan (paste-in instruction): tier 2, cap 70,000 requests; tier 3, cap 45,000 requests; the worktree.
+- Tier 1: not approved. It is approved only by the first line of `D:/EchoTrace/data/crawl_queue/tier1.txt`.
+
+## C1: dry plan (0 requests, 2026-12-11)
+Measured from the held files (`plan --tier 2`, `plan --tier 3`):
+
+| | Tier 2 | Tier 3 |
+| --- | --- | --- |
+| Threads | 1,130 (775 + 357 - 2 giants) | 2: 159646669 (12,890 pages), 720545719 (12,429 pages) |
+| Gone (held page answered errorno 4/350008) | 0 | 0 |
+| Pages in total (page 1's `total_page`) | 41,120 | 25,319 |
+| Pages held | 3,211 | 32 |
+| **Pages missing** | **37,909** | **25,287** |
+| Floors with comments, in held pages | 1,611 | 0 |
+| Comment pages held | 1,612 | 0 |
+| Floors with comment pages pending | 0 | 0 |
+| Cap | 70,000 | 45,000 |
+
+Comment pages beyond these are unknown until the pages are read. At step 8's ratio (about 0.5 comment page per page,
+an estimate, not a measurement) tier 2 needs about 37,909 + 19,000 = 57,000 requests and tier 3 about 25,287 + 12,700
+= 38,000. Both are under their caps, so the plan goes on.
+
+Definitions used by the script:
+- Tier 2 and 3 threads are the opened threads of the finished `survival` and `feixueba_threads` runs (page 1 parsed;
+  gone ones dropped). The giants are the two largest `total_page` in `survival`, derived, not hard-coded.
+- A thread's page count is frozen at page 1's `total_page` as held (fetched 2026-12-10). Floors posted later, beyond
+  that page, are out of scope.
+- A floor's comment pages are walked from page 1; a page follows when `total_page > pn` or the page is full (30).
+- The have-index reads every manifest under `data/raw/tieba_app/` and checks that each listed file is on disk
+  (0 absent at C1). A held page that answers "gone" marks the thread gone.
+- `run` stops at the chunk cap, or at the tier cap (exit 4), or on any refusal (exit 3, `refused.jsonl`).
+
+Verified at C1: `uv run pytest` 135 passed; ruff check and format; `mypy` (package) and `mypy --strict` on the script;
+the 8 new tests in `tests/unit/test_crawl_index.py` mutation-verified (10 mutants, all red). `plan --tier 2` takes
+about 30 s (it parses every held page).
+Not verified: the `run` loop against the live API (C2 does that); whether a background command survives 12 h.
+
+## Chunk log
+| Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
