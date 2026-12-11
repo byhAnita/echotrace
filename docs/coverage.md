@@ -1,9 +1,18 @@
 # Phase 0 coverage (EchoTrace)
 
-Status: being written (Batch D). This file will hold the venue × year table, the term-per-year table, Wayback,
-Weibo, the author distribution, a go/no-go for each of H1–H5, and the proposed H2 threshold
-(`docs/phase0-plan.md`, Batch D). The first section was committed before any crawl-all result was read, and
-must not be edited after that; changes go under "Deviations" with a date and a reason.
+Status (2026-12-11): Batch D step 4 written from the Batch C data. The crawl-all measures M1-M6 are added when
+the crawl session finishes (tiers 1-3). The first section was committed before any crawl-all result was read,
+and must not be edited after that; changes go under "Deviations" with a date and a reason.
+
+**In short:**
+- Old Tieba threads still open by id: 53-93% per creation year for 2006-2011, in all three forums. Before 2016
+  they are no longer in any thread list, and 2013-2015 has no sampling frame at all.
+- In the year before the 2012 broadcast, 厉娜吧 and 超级女声吧 lost most sampled threads (21% and 14% open);
+  许飞吧 did not (83%).
+- Narrative terms and the 2012 phrases are near absent in 54,622 units of text read so far.
+- Weibo is blocked to anonymous access. 厉娜's own posts cover 2007-2010 and 2018-12 on, not 2012.
+- Go/no-go: H1 go for Tieba only; H2 answerable for 许飞吧 only, under the proposed threshold; H3 no-go for now;
+  H4 go for Tieba 2016-2026 only; H5 go from 2018-12 only.
 
 ## Pre-registered before the crawl-all results (frozen 2026-12-11)
 
@@ -108,7 +117,7 @@ forum it was seen in.
 | 飞雪王道吧 | 2 | 0 | 0 | 0 | 0 |
 | **All** | 8,380 | 134 | 21 | **113** | 15 |
 
-- Queue: `data/crawl_queue/tier1.txt` (113 tids, no approval line yet); without hostile-only matches:
+- Queue: `data/crawl_queue/tier1.txt` (113 tids; Yuhan's approval line added 2026-12-11, cap 600); without hostile-only matches:
   `tier1_narrow.txt` (98). Per-tid terms: `data/phase0/tier1_titles.csv` (gitignored, no titles copied).
 - What matched (queued threads; a thread can carry several terms):
   - 许飞吧: 踢馆 2, p图 1, and one title naming both 许飞 and 厉娜. No narrative or `source_2012` term.
@@ -120,6 +129,217 @@ forum it was seen in.
 - Size: about 196 pages for the whole queue (**estimate**: largest reply count any list showed, 30 floors a
   page; old Wayback counts can be stale), plus about 0.5 comment pages per page (step 8's ratio), so roughly
   300 requests, about 15 minutes at 3 s.
+
+## Coverage per venue and year (Batch C, measured)
+Tables printed by `scripts/phase0/coverage_tables.py` (0 requests) from the derived CSVs of `survival.py summary`
+and `thread_text.py --deep` (both sources). Runs and manifest SHA-256 values: `docs/SOURCES.md`, steps 2, 7 and 8.
+Intervals are Wilson 95% (`echotrace.stats.wilson`).
+
+### Survival by creation year (step 2)
+Sampling frame: threads listed on dated Wayback snapshots of each forum's front page (3,342 threads; 35 sampled per
+forum and snapshot year). Each cell is opened/sampled. A gone thread's year is bounded by the ids of its opened
+neighbours; when the bounds span two years, it is counted under "uncertain".
+
+| Creation year | 许飞吧 | 厉娜吧 | 超级女声吧 |
+| --- | --- | --- | --- |
+| 2004 | – | – | 1/1 = 100% [21%, 100%] |
+| 2005 | – | – | 21/25 = 84% [65%, 94%] |
+| 2006 | 9/11 = 82% [52%, 95%] | 14/15 = 93% [70%, 99%] | 27/37 = 73% [57%, 85%] |
+| 2007 | 9/11 = 82% [52%, 95%] | 43/56 = 77% [64%, 86%] | 25/36 = 69% [53%, 82%] |
+| 2008 | 20/37 = 54% [38%, 69%] | 25/32 = 78% [61%, 89%] | 20/36 = 56% [40%, 70%] |
+| 2009 | 29/36 = 81% [65%, 90%] | 35/41 = 85% [72%, 93%] | 19/24 = 79% [60%, 91%] |
+| 2010 | 27/35 = 77% [61%, 88%] | 30/33 = 91% [76%, 97%] | 17/32 = 53% [36%, 69%] |
+| 2011 | 28/34 = 82% [66%, 92%] | 28/35 = 80% [64%, 90%] | 11/16 = 69% [44%, 86%] |
+| 2012 | 30/36 = 83% [68%, 92%] | 5/24 = 21% [9%, 40%] | 5/35 = 14% [6%, 29%] |
+| 2013-2015 | 5/5 = 100% [57%, 100%] | 1/2 = 50% [9%, 91%] | 2/2 = 100% [34%, 100%] |
+| 2016 | 12/37 = 32% [20%, 49%] | 25/33 = 76% [59%, 87%] | 25/48 = 52% [38%, 66%] |
+| 2017 | 18/27 = 67% [48%, 81%] | 21/26 = 81% [62%, 91%] | 1/1 = 100% [21%, 100%] |
+| 2018 | 21/27 = 78% [59%, 89%] | 7/7 = 100% [65%, 100%] | 1/2 = 50% [9%, 91%] |
+| 2019 | 24/32 = 75% [58%, 87%] | 22/24 = 92% [74%, 98%] | 2/3 = 67% [21%, 94%] |
+| 2020 | 23/31 = 74% [57%, 86%] | 13/13 = 100% [77%, 100%] | 3/3 = 100% [44%, 100%] |
+| 2021 | 7/12 = 58% [32%, 81%] | 4/4 = 100% [51%, 100%] | 5/11 = 45% [21%, 72%] |
+| 2022 | 2/16 = 12% [3%, 36%] | 2/2 = 100% [34%, 100%] | 3/5 = 60% [23%, 88%] |
+| 2023 | 7/21 = 33% [17%, 55%] | 1/14 = 7% [1%, 31%] | 4/10 = 40% [17%, 69%] |
+| 2024 | 9/10 = 90% [60%, 98%] | 20/35 = 57% [41%, 72%] | 5/8 = 62% [31%, 86%] |
+| 2025 | 2/2 = 100% [34%, 100%] | – | – |
+| uncertain | 0/17 | 0/4 | 0/15 |
+
+How to read it:
+- Survival is measured against threads that once reached a forum's front page, not against all threads. It is
+  an upper bound for threads that never got replies (**assumption**, not measured).
+- **The year before the broadcast.** The 2012 cells of 厉娜吧 and 超级女声吧 are threads created before the
+  2012-07-01 broadcast: they come from the snapshots of 2012-06-05 and 2012-04-19. 许飞吧's 2012 cell draws on
+  the snapshots of 2012-01-20, 2012-05-05 and 2012-07-18, and 23 of its 30 opened threads were created before
+  2012-07-01.
+  - 2011 and 2012 together: 许飞吧 58/70 = 83% [72%, 90%]; 厉娜吧 33/59 = 56% [43%, 68%]; 超级女声吧
+    16/51 = 31% [20%, 45%].
+  - Each low 2012 cell is one snapshot, so it may be one deletion event rather than a yearly rate
+    (**unverified**).
+- **2013-2015 has no frame.** No Wayback snapshot exists for those years, and the creation-sorted list stops at
+  2016-03 (许飞吧) or 2016-08 (厉娜吧). The 9 threads in that row were found by chance, not sampled.
+- 飞雪吧 is not in this table. Its sample came from today's lists, which hold only surviving threads, so its
+  survival cannot be measured. Its lists hold 10 threads dated 2011-2012 (by list date, which can be later than
+  the real creation date).
+
+### Text read per venue and period (step 8)
+Units (floors and floor comments) by the unit's own year in China time; in brackets, the threads with a unit in
+that period. Pages 1-10 of every opened thread plus spread later pages, and all comments of those floors.
+
+| Period | 许飞吧 | 厉娜吧 | 超级女声吧 | 飞雪吧 |
+| --- | --- | --- | --- | --- |
+| 2004-2011 | 6,647 (156) | 13,439 (216) | 7,294 (204) | 12,578 (351) |
+| 2012 | 1,267 (41) | 308 (16) | 63 (10) | 39 (4) |
+| 2013-2019 | 7,443 (144) | 1,382 (122) | 1,637 (45) | 99 (21) |
+| 2020-2025 | 1,172 (95) | 98 (61) | 249 (84) | 320 (49) |
+| 2026 | 41 (17) | 20 (7) | 2 (1) | 524 (81) |
+
+Totals: step 2's threads 41,062 units (6,040 authors), 飞雪吧 13,560 (1,953 authors). In 2012, the year of the
+broadcast, 厉娜吧 and 超级女声吧 together give 371 units.
+
+## Term per year (design-draft 5.4, measured)
+Units containing each term, lexicon 0.2.0, same text as above. Only terms with at least one hit are shown.
+2012 is its own column because it holds both pre- and post-broadcast days. Per-year values:
+`data/phase0/terms_by_year_deep.csv` and `terms_by_year_feixueba_threads_deep.csv` (gitignored).
+
+These are term counts (M1), not hostility: the hand check of the hostile-term proxy ("Check on the proxy",
+above) has not been made. `identity_slur` terms are shown only as a group total.
+
+**Step 2's threads (set A so far):**
+
+| Term (group) | 2004-2011 | 2012 | 2013-2019 | 2020-2025 | 2026 | all |
+| --- | --- | --- | --- | --- | --- | --- |
+| (units) | 27,380 | 1,638 | 10,462 | 1,519 | 63 | 41,062 |
+| 无中生有 (source_2012) | 1 | 0 | 2 | 0 | 0 | 3 |
+| 不止一次 (source_2012) | 1 | 0 | 0 | 0 | 0 | 1 |
+| 80上线 (source_2012) | 0 | 1 | 0 | 0 | 0 | 1 |
+| 告密 (narrative) | 0 | 0 | 1 | 0 | 0 | 1 |
+| 出卖 (narrative) | 1 | 0 | 0 | 0 | 0 | 1 |
+| 雪藏 (narrative) | 1 | 0 | 4 | 0 | 0 | 5 |
+| 对号入座 (narrative) | 1 | 0 | 0 | 1 | 0 | 2 |
+| 好朋友 (narrative, flagged) | 16 | 1 | 5 | 0 | 0 | 22 |
+| 恶心 (hostility) | 45 | 0 | 2 | 0 | 0 | 47 |
+| 不要脸 (hostility) | 27 | 0 | 3 | 0 | 0 | 30 |
+| 去死 (hostility) | 21 | 0 | 0 | 0 | 0 | 21 |
+| 脑残 (hostility) | 7 | 0 | 18 | 0 | 0 | 25 |
+| sb (hostility) | 18 | 0 | 4 | 0 | 0 | 22 |
+| 白莲花 (hostility) | 0 | 0 | 21 | 0 | 0 | 21 |
+| 虚伪 (hostility) | 15 | 0 | 1 | 0 | 0 | 16 |
+| other unflagged `hostility` terms (13) | 25 | 0 | 15 | 1 | 0 | 41 |
+| 讨厌 (hostility, flagged) | 135 | 2 | 16 | 0 | 0 | 153 |
+| 丑 (hostility, flagged) | 59 | 3 | 4 | 4 | 0 | 70 |
+| 尚雯婕 (events) | 95 | 0 | 7 | 2 | 0 | 104 |
+| 踢馆 (events) | 0 | 0 | 5 | 0 | 0 | 5 |
+| **narrative, unflagged, sum** | 3 | 0 | 5 | 1 | 0 | 9 |
+| **source_2012, sum** | 2 | 1 | 2 | 0 | 0 | 5 |
+| **events, sum** | 97 | 0 | 12 | 3 | 0 | 112 |
+| **hostility, unflagged, sum** | 158 | 0 | 64 | 1 | 0 | 223 |
+| **identity_slur, sum** | 28 | 0 | 3 | 8 | 0 | 39 |
+
+**飞雪吧 (set B so far):**
+
+| Term (group) | 2004-2011 | 2012 | 2013-2019 | 2020-2025 | 2026 | all |
+| --- | --- | --- | --- | --- | --- | --- |
+| (units) | 12,578 | 39 | 99 | 320 | 524 | 13,560 |
+| 不止一次 (source_2012) | 3 | 0 | 0 | 0 | 0 | 3 |
+| 八零上线 (source_2012) | 0 | 0 | 0 | 0 | 1 | 1 |
+| 告密 (narrative) | 0 | 0 | 0 | 0 | 3 | 3 |
+| 出卖 (narrative) | 5 | 0 | 0 | 0 | 1 | 6 |
+| 雪藏 (narrative) | 0 | 0 | 0 | 0 | 1 | 1 |
+| 对号入座 (narrative) | 1 | 0 | 0 | 0 | 0 | 1 |
+| **narrative, unflagged, sum** | 6 | 0 | 0 | 0 | 5 | 11 |
+| **source_2012, sum** | 3 | 0 | 0 | 0 | 1 | 4 |
+| **events, sum** | 20 | 0 | 0 | 0 | 0 | 20 |
+| **hostility, unflagged, sum** | 40 | 0 | 0 | 1 | 1 | 42 |
+| **identity_slur, sum** | 0 | 0 | 0 | 0 | 0 | 0 |
+
+A group sum adds term hits, so a unit with two terms of one group counts twice. The full rows, including every
+flagged term, are printed by the script.
+
+What the table says about term drift:
+- **Drift cannot be estimated from this text.** Every narrative and `source_2012` term has 0 to 5 hits in any
+  period. 背刺, 插刀, 打小报告, 卖队友, 白眼狼, 律师函 and 私活 have none at all. A term-per-year curve needs
+  more hits than that.
+- So the 5.4 worry (a term that is rare before 2016 being the only recall path for early items) cannot be checked
+  on Tieba front-page threads. It stays open, and the tier-1 title search (set C) is the place it can still
+  show up.
+- The general hostile terms do appear, mostly in 2004-2011, when the most text was read. 尚雯婕 (an `events`
+  cue) is the most frequent cue of all; that is expected, since she was a fellow 2006 contestant (from memory, **unverified**) and is
+  discussed for many reasons.
+- Before 2012, set A has 5 cue-L2 term hits in 27,380 units (出卖, 雪藏, 对号入座, 无中生有, 不止一次, once
+  each), and 飞雪吧 has 9 (出卖 5, 对号入座 1, 不止一次 3). All are everyday words. Whether any of them refers to
+  许飞 and 厉娜 is read by hand under M5 and the proxy check; until then they count as term hits, not as early
+  narrative.
+
+## Wayback (measured, Batch B and step 1)
+- **List pages:** 85 dated snapshots of the three forums' front pages, 2007-2012 and 2016-2024, all parsed; none in
+  2013-2015. They are the sampling frame for 2006-2012 (3,342 threads).
+- **Thread pages:** 0 of 3 sampled 2012 threads have a capture (n = 3, indicative only). Wayback is not a source
+  of thread text, only of dated thread ids.
+- 飞雪王道吧 and 06超女吧 have no capture (the second name is **unverified**).
+
+## Weibo (blocked)
+Anonymous access to m.weibo.cn redirects to the Sina Visitor System, which needs JavaScript and cookies; the
+Fetcher runs neither (D2, 2026-12-10). Weibo comment depth was not measured. Any Weibo route needs a decision in
+Phase 2 (design-draft 14, Q4). For H5, the Baidu mirror of 厉娜's Weibo starts on 2018-12-07, and her Sina blog
+covers 2007-2010 (per Fanchive's docs, not measured here).
+
+## Authors (L4 input, measured)
+Units per author, in the text read (author id 0, anonymous or deleted, left out):
+
+| Units by one author | step 2's threads | 飞雪吧 |
+| --- | --- | --- |
+| 1 | 3,706 | 1,007 |
+| 2 | 848 | 286 |
+| 3-5 | 678 | 288 |
+| 6-10 | 347 | 148 |
+| 11-50 | 347 | 190 |
+| 51 or more | 114 | 34 |
+| **authors** | 6,040 | 1,953 |
+
+- The top 10 authors wrote 15.3% of step 2's units and 20.7% of 飞雪吧's; the top 1% of authors wrote 38.7% and
+  26.9%. Every headline number must be given per author as well as per unit (design-draft 4).
+- **For the L4 rule (design-draft 5.2), 厉娜吧 per (author, calendar year):** 2,602 author-years. Of these, 1,502 wrote 1 unit,
+  366 wrote 2, 354 wrote 3-5, 154 wrote 6-10, 177 wrote 11-50 and 49 wrote 51 or more. So 226 (8.7%) wrote at
+  least 11 units in a year, and 380 (14.6%) at least 6. A calendar year stands in for the rule's 12-month
+  window.
+- These counts come from sampled threads only, so each author's real activity is higher. N must be set on the
+  full crawl of 厉娜吧 (Phase 2), not on this sample.
+- **Proposal (Yuhan to decide):** N is the value that puts an author in the top 10% of 厉娜吧's author-years in
+  that crawl; the sensitivity runs use the top 5% and the top 20%. On this sample, the top-10% value is about 11
+  (**estimate**).
+
+## H2 threshold (proposal, Yuhan to decide before `prereg-v1`)
+H2 asks whether the narrative appeared before 2012-07-01. For each forum, H2 is reported as answerable only if
+both hold:
+1. **Survival:** for threads created 2011-01-01 to 2012-06-30, the lower Wilson 95% bound of the share still
+   opening by id is at least 50%;
+2. **Depth:** at least 1,000 units dated in that window have been read (in set A).
+
+Otherwise H2 is reported as "not answerable" for that forum. When it is answerable and nothing is found, the result
+is worded as an upper bound on the rate in the surviving text (3/n), with the survival next to it, never as
+"absent".
+
+Against today's numbers (2011 and 2012 creation years, as the closest cells):
+- 许飞吧: survival 83% [72%, 90%], passes; depth is checked on set A after the crawl.
+- 厉娜吧: 56% [43%, 68%], fails;
+- 超级女声吧: 31% [20%, 45%], fails.
+- 飞雪吧: survival cannot be measured, so it is not answerable under this rule.
+
+So H2 can only be answered for 许飞吧, the forum least likely to keep hostility toward 许飞 (design-draft 6.2,
+asymmetric deletion). That limit goes into the H2 wording.
+
+## Go/no-go per research question (provisional until M1-M6)
+| Question | Decision | Why |
+| --- | --- | --- |
+| H1 Share | **Go, Tieba only** | Text with dated posts opens for 2006-2012 and 2016-2026. 2013-2015 has no frame, and Weibo is blocked, so H1 is a statement about surviving Tieba threads. Narrative cues are so rare that L2+ shares may be too small to estimate; M3 on the crawl-all text decides whether H1 is reported as shares or as counts. |
+| H2 Precedence | **Go for 许飞吧 only** (under the proposed threshold) | 厉娜吧 and 超级女声吧 lost most threads created in the half-year before the broadcast. |
+| H3 Origin & spread | **No-go for now** | It needs more than one venue. Only Tieba is reachable, and L2+ items are too few to trace a first appearance. Revisit if Phase 2 opens Weibo or Douban. |
+| H4 Continuity | **Go for Tieba 2016-2026; no-go for 2012-2015** | The creation-sorted list is nearly complete from 2016 (124 of 125 survivors listed in 许飞吧), so it can serve as a full frame. 2013-2015 has none, and the 2020-2025 bursts named in design-draft 3 likely happened on Weibo (**assumption**). |
+| H5 厉娜's later conduct | **Go from 2018-12-07 only** | Her own posts are reachable through the Baidu mirror from 2018-12-07 and the blog for 2007-2010. 2012-2018 has no own-post data. Port in Phase 2. |
+
+## Crawl-all measures (M1-M6): pending
+The crawl session was in tier 2 when this was written (about 2,200 requests, 0 refusals). M1-M6, the proxy check
+and the P2 measurement are added here when it finishes, under the rules frozen above.
 
 ## Deviations
 None yet.

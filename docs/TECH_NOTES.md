@@ -86,3 +86,15 @@ protobuf form (fields in number order, zero fields left out).
 **Why not drop the gone threads.** Survival is opened / (opened + gone) per creation year. Dropping the gone threads from the creation-year table would leave only survivors, so every year would read as 100%.
 
 **What it costs and how it is checked.** It rests on one premise, that ids grow with creation time. `calibration_breaks()` counts the neighbouring opened threads where a later id has an earlier time; the count goes next to the table in `docs/coverage.md`. A property test checks that when the premise holds the true time is always inside the bounds. Where opened threads are sparse the bounds are wide, and those threads end up `uncertain`.
+
+## Wilson intervals, and a threshold on the lower bound
+- **What:** every survival share in `docs/coverage.md` carries a Wilson 95% interval (`echotrace/stats.py`), and
+  the proposed H2 rule asks that the interval's *lower* bound reach 50%.
+- **Replaced:** a bare percentage, or the textbook p ± 1.96·sqrt(p(1-p)/n) interval.
+- **Why that fell short:** the survival cells hold 2 to 56 threads. The textbook interval has width 0 at 0/n or
+  n/n and leaves [0, 1] near the edges; a bare percentage lets a 5-thread cell at 100% look as solid as a
+  56-thread one.
+- **What it bought:** a cell of 5/5 has a lower bound of 57%, so a small cell cannot pass the threshold on luck.
+- **Tests:** each bound must solve the score equation (k/n - p)^2 = z^2 p (1 - p) / n, which does not depend on how
+  the closed form is coded; 4 mutations of the formula and guards all go red.
+- **Cost:** one formula to explain. For large n it matches the simple interval.

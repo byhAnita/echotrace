@@ -137,6 +137,7 @@ not fetched (aiotieba sends a login for them).
 Since 2026-12-11 a second session runs the full crawl of the sampled threads (`docs/crawl-all-plan.md`). While it runs, this session makes no requests: Batch D searches titles already held, writes the tier-1 queue, and freezes the term list and the comparison before the crawl results arrive.
 **Step 1 done 2026-12-11:** lexicon 0.2.0 (adds `hostility`, `identity_slur`, `events`) and the measures M1-M6 are frozen in `docs/coverage.md`, "Pre-registered before the crawl-all results".
 **Step 2 done 2026-12-11:** title search, 0 requests: 113 threads queued in `data/crawl_queue/tier1.txt` (98 without hostile-only matches); counts in `docs/coverage.md`. **Approved by Yuhan 2026-12-11: the full queue, cap 600 requests** (approval line written into `tier1.txt`).
+**Step 4 done 2026-12-11:** `docs/coverage.md` written from the Batch C data (`scripts/phase0/coverage_tables.py`, 0 requests): survival and text per forum and period, term per year, Wayback, Weibo, authors, the H2 threshold and L4 N proposals, and a provisional go/no-go per H1–H5. M1–M6 are added when the crawl ends.
 
 `docs/coverage.md` (venue × year table, term-per-year table, Wayback, Weibo, author distribution, go/no-go per H1–H5,
 proposed H2 threshold); design-draft §3/§5.4/§6.2/§12/§14 updated; decision-log rows for anything Yuhan decides;

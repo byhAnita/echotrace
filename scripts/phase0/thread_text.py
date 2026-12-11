@@ -11,6 +11,11 @@ and comments inside floors (deep_comments). Other sources than the default, and
   (UTC+8), not its thread's. Floors and comments are each counted once (by id).
 - Step 5 (L4 input): how many units each author wrote in that same set, as a
   distribution only. No author id is written anywhere.
+- Batch D (venue x year table): per forum and year, the units, threads and
+  distinct authors (units_by_forum*.csv). A step-2 thread's forum is the one in
+  data/phase0/survival.csv (survival.py summary); a step-7 thread's is its source.
+  For the L4 rule (design-draft 5.2), author_years_by_forum*.csv: per forum, how
+  many (author, calendar year) pairs wrote 1, 2, 3-5, ... units there that year.
 
 Run from backend/:
     uv run python -I ../scripts/phase0/thread_text.py [--source KEY] [--deep]
@@ -173,6 +178,45 @@ def authors(items: list[Unit], suffix: str) -> None:
         print(f"top 10 authors {share10:.1%} of posts; top 1% of authors {share1:.1%}")
 
 
+def forum_of(source: str) -> dict[int, str] | str:
+    """Forum key per tid for step 2 (from survival.csv), or the one forum of a step-7 source."""
+    if source != "survival":
+        return "feixue" if source == "feixue_threads" else "feixueba"
+    with (OUT / "survival.csv").open(encoding="utf-8", newline="") as f:
+        return {int(r["tid"]): r["forum"] for r in csv.DictReader(f)}
+
+
+def units_by_forum(items: list[Unit], suffix: str, forums: dict[int, str] | str) -> None:
+    n_floors: Counter[tuple[str, int]] = Counter()
+    n_comments: Counter[tuple[str, int]] = Counter()
+    threads: dict[tuple[str, int], set[int]] = defaultdict(set)
+    people: dict[tuple[str, int], set[int]] = defaultdict(set)
+    per_author_year: Counter[tuple[str, int, int]] = Counter()
+    for u in items:
+        key = (forums if isinstance(forums, str) else forums[u.tid], year(u.time))
+        (n_comments if u.comment else n_floors)[key] += 1
+        threads[key].add(u.tid)
+        if u.author_id:
+            people[key].add(u.author_id)
+            per_author_year[(*key, u.author_id)] += 1
+    with (OUT / f"units_by_forum{suffix}.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["forum", "year", "floors", "comments", "threads", "authors"])
+        for key in sorted(threads):
+            w.writerow([*key, n_floors[key], n_comments[key], len(threads[key]), len(people[key])])
+    dist: Counter[tuple[str, str]] = Counter()
+    for (forum, _, _), n in per_author_year.items():
+        lo, hi = next((lo, hi) for lo, hi in BUCKETS if n >= lo and (hi is None or n <= hi))
+        dist[(forum, f"{lo}" if lo == hi else f"{lo}-{hi or ''}")] += 1
+    with (OUT / f"author_years_by_forum{suffix}.csv").open("w", encoding="utf-8", newline="") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["forum", "units_in_year", "author_years"])
+        for forum in sorted({k[0] for k in dist}):
+            for lo, hi in BUCKETS:
+                b = f"{lo}" if lo == hi else f"{lo}-{hi or ''}"
+                w.writerow([forum, b, dist[(forum, b)]])
+
+
 def main() -> int:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")  # type: ignore[union-attr]
     p = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
@@ -186,6 +230,7 @@ def main() -> int:
     print(f"runs {run_ids}: {len(items) - n_comments} floors, {n_comments} comments")
     terms_by_year(items, suffix)
     authors(items, suffix)
+    units_by_forum(items, suffix, forum_of(a.source))
     print(f"wrote {OUT / f'terms_by_year{suffix}.csv'} and {OUT / f'posts_per_author{suffix}.csv'}")
     return 0
 
