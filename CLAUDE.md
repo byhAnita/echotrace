@@ -2,7 +2,7 @@
 
 ## Pick up here — 2026-12-11 (Weibo crawler built and piloted; the Tieba crawl-all session runs in parallel)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
-  up to `b9191bf`. `main` is not on the remote.
+  up to `d11187c`. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests to Baidu. This session (on
   `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. **Weibo is allowed in parallel**
