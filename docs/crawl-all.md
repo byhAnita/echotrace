@@ -6,16 +6,19 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-11 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- State: C1 and C2 done. C3 (4,000 requests, tier 2) started 2026-12-11 as a background command; log in
-  `D:/EchoTrace-crawl/data/logs/c3.log` (gitignored).
-- Next command when C3 ends (from `D:/EchoTrace-crawl/backend`): `finish --tier 2`, `plan --tier 2`, `summary`, log
-  the chunk here, commit, then C4: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 15000`.
+- State: C1, C2, C3 done (tier 2: 4,200 requests used, 0 refusals). Tier 1 was approved in its file (cap 600), so it
+  runs next as chunk T1 (background, log `D:/EchoTrace-crawl/data/logs/t1.log`, gitignored).
+- Next command when T1 ends (from `D:/EchoTrace-crawl/backend`): `finish --tier 1`, `plan --tier 1`, `summary`, log it
+  here, commit. If T1 exits 4 (cap 600 reached with pages left), stop and wait for Yuhan. Otherwise C4:
+  `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 15000`.
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
 ## Approvals
 - 2026-12-11, Yuhan (paste-in instruction): tier 2, cap 70,000 requests; tier 3, cap 45,000 requests; the worktree.
-- Tier 1: not approved. It is approved only by the first line of `D:/EchoTrace/data/crawl_queue/tier1.txt`.
+- Tier 1: approved only by the first line of `D:/EchoTrace/data/crawl_queue/tier1.txt`. Seen after C3: the line
+  `# approved 2026-12-11 cap 600`, 113 thread ids (written on `dev`, commit 77bfda5 "tier 1 approved, full queue,
+  cap 600"). Dry plan: 113 threads, page 1 missing for all 113, so the page total is unknown until page 1 is read.
 
 ## C1: dry plan (0 requests, 2026-12-11)
 Measured from the held files (`plan --tier 2`, `plan --tier 3`):
@@ -57,7 +60,15 @@ Not verified: the `run` loop against the live API (C2 does that); whether a back
 *starts* (`_last_start`), and a slow response followed by a fast one brings the next stamp closer. A second
 `plan --tier 2` shows the 200 as held (pages held 3,211 -> 3,411, missing 37,909 -> 37,709), 0 files absent.
 
+## C3: first real chunk (2026-12-11)
+4,000 requests, 0 refusals, 0 not found, exit 0, 4,000 files on disk, no `refused.jsonl`. Spacing of `fetched_at`:
+median 3.003 s, mean 3.003 s (12,009 s for 3,999 gaps), min 2.002 s, max 3.994 s; 14 gaps under 2.5 s, none over 10 s.
+The short gaps have the same cause as in C2 (stamps are taken after the response; the limiter spaces starts), and the
+mean shows the 3 s floor held over the run. `plan --tier 2` after: pages held 7,411, missing 33,709; floors with
+comments 1,617, of which 6 have comment pages pending; 0 files absent.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | C2 | 2 | 20261211T035225Z | 200 | 0 | 84431b01360017ee6c8e385fbe442a62bd594b107efd5ef71be011fe299c196a | 200 pages |
+| C3 | 2 | 20261211T040259Z | 4,000 | 0 | 5980b4d46fb03d58dd85913fcc290cdfe492bcb378a29f9d9671ee82607d7ac7 | 4,000 pages |
