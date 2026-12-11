@@ -1,20 +1,20 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-11 (Batch D next; the crawl-all session runs in parallel)
-- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). Everything up to
-  a437124 (step 8) is pushed; the commit adding `docs/crawl-all-plan.md` is not. `main` is not on the remote.
+## Pick up here — 2026-12-11 (Batch D steps 1-2 done; the crawl-all session runs in parallel)
+- Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). Pushed up to
+  a437124 (step 8); 0d4610d (crawl-all plan), 6d8d610 (step 1) and the step-2 commit are not. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests. This session (on `dev`) makes no
   live requests until the crawl ends, and never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`.
-- Batch C results (steps 0-8): `docs/SOURCES.md`. Headline: with later pages and comments (41,062 units in step 2's
-  threads, 13,560 in 飞雪吧) the narrative terms stay near absent.
-- Verified: `uv run pytest` (127 passed), ruff, mypy in `backend/` at a437124.
+- Batch D: step 1 froze lexicon 0.2.0 and the measures M1-M6 in `docs/coverage.md`. Step 2 (title search, 0 requests,
+  `scripts/phase0/title_search.py`) queued 113 threads in `data/crawl_queue/tier1.txt` (98 in `tier1_narrow.txt`),
+  about 300 requests (estimate). No approval line yet.
+- Verified: `uv run pytest` (133 passed), ruff, mypy in `backend/`; the tier-1 rule's tests seen RED under 4 mutations.
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low 2012
   cells are one deletion event.
-- Next action: Batch D. (1) Freeze the term list and the planned comparison in `docs/coverage.md` before any crawl-all
-  results. (2) Search titles already held (lists, Wayback list pages) for the terms, 0 requests. (3) Write the
-  matching thread ids to `data/crawl_queue/tier1.txt` and ask Yuhan to approve tier 1 with a cap (approval line in
-  that file). (4) Write the rest of `docs/coverage.md`. When the crawl ends, merge `feat/crawl-all` into `dev`.
+- Next action: (3) Yuhan approves tier 1 (full or narrow) with a cap; write `# approved <date> cap <K>` as the first
+  line of `tier1.txt` (narrow: copy `tier1_narrow.txt` over it first). (4) Write the rest of `docs/coverage.md` and the
+  design-draft sections. When the crawl ends, merge `feat/crawl-all` into `dev`.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's

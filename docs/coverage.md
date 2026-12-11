@@ -94,5 +94,32 @@ Fixed before the search is run:
 - **Queue:** matching threads that are not in tier 2 or 3, sorted by thread id. A match that comes only from
   `hostility` or `identity_slur` is marked as such, so that Yuhan can approve the narrower queue alone.
 
+## Tier 1: the title search, result (step 2, 2026-12-11)
+Measured, 0 requests: `scripts/phase0/title_search.py`, lexicon 0.2.0, rule `echotrace.tier1.match_title`.
+Titles from the runs named above; every page parsed. A tid seen in several lists counts once, under the first
+forum it was seen in.
+
+| Forum | Titles held | Match | Already tier 2/3 | Queued | of which hostile-only |
+| --- | --- | --- | --- | --- | --- |
+| 许飞吧 | 2,308 | 4 | 0 | 4 | 0 |
+| 厉娜吧 | 2,027 | 11 | 2 | 9 | 7 |
+| 超级女声吧 | 1,220 | 49 | 14 | 35 | 8 |
+| 飞雪吧 | 2,823 | 70 | 5 | 65 | 0 |
+| 飞雪王道吧 | 2 | 0 | 0 | 0 | 0 |
+| **All** | 8,380 | 134 | 21 | **113** | 15 |
+
+- Queue: `data/crawl_queue/tier1.txt` (113 tids, no approval line yet); without hostile-only matches:
+  `tier1_narrow.txt` (98). Per-tid terms: `data/phase0/tier1_titles.csv` (gitignored, no titles copied).
+- What matched (queued threads; a thread can carry several terms):
+  - 许飞吧: 踢馆 2, p图 1, and one title naming both 许飞 and 厉娜. No narrative or `source_2012` term.
+  - 厉娜吧: 白莲花 4, 滚吧 3, 雪藏 1, and one alias pair.
+  - 超级女声吧: 尚雯婕 21, 厉娜 5 and 许飞 5 (pairs), 耍大牌 1, 黄晓明 1, p图 2, and 8 threads with a hostile or slur term.
+  - 飞雪吧: almost all are alias pairs (厉娜 51, 许飞 50, 飞飞 10, 娜娜 9), as expected in the duo's own
+    forum; narrative terms 发卖 1, 雪藏 1, 对号入座 1.
+- Narrative or `source_2012` terms in queued titles: 4 threads (3 in 飞雪吧, 1 in 厉娜吧), none in 许飞吧.
+- Size: about 196 pages for the whole queue (**estimate**: largest reply count any list showed, 30 floors a
+  page; old Wayback counts can be stale), plus about 0.5 comment pages per page (step 8's ratio), so roughly
+  300 requests, about 15 minutes at 3 s.
+
 ## Deviations
 None yet.
