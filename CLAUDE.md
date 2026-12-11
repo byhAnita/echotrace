@@ -26,8 +26,10 @@
   kind, base64, raw_path).
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's and Weibo's terms on automated access; what
   the 22 uncounted comments of the pilot post are; which of the three XHR headers Weibo needs; what the ~5,100 comments missing from both lists of IBW3rCxK5 are.
-- Next action: when Yuhan sends time-sorted HARs of other hashtag posts, run `har` on each,
-  then read the comments against the lexicon and pick the reply threads worth expanding. When the Tieba crawl finishes: merge `feat/crawl-all` into `dev`, add M1-M6 (with
+- **王牌 2020 (`docs/wangpai-2020.md`):** 3 hashtag censuses (596 posts); rule >= 20 comments gives 40 posts, folders
+  and checklist in `data/raw/weibo/` (`wangpai-posts.md`). Timeline and an analysis proposal (L1a/L1b split, phases)
+  are under discussion with Yuhan, not pre-registered. Hashtag 3 likely hit a 50-page cap.
+- Next action: settle the analysis design with Yuhan; as she exports post HARs, run `har` on each. When the Tieba crawl finishes: merge `feat/crawl-all` into `dev`, add M1-M6 (with
   `packs/lexicon-0.2.0.yaml`), 0.3.0 counts, the proxy hand check (100 H units, seed 20261211) and the P2
   measurement to `docs/coverage.md`, and finalise go/no-go.
 

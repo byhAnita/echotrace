@@ -124,6 +124,8 @@ Findings:
 ### Hashtags of the 2020 《王牌对王牌》 events (Yuhan, 2026-12-11)
 - #许飞回应超女重聚#: https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%9B%9E%E5%BA%94%E8%B6%85%E5%A5%B3%E9%87%8D%E8%81%9A%23
 - #许飞喊话尚雯婕#: https://s.weibo.com/weibo?q=%23%E8%AE%B8%E9%A3%9E%E5%96%8A%E8%AF%9D%E5%B0%9A%E9%9B%AF%E5%A9%95%23
+- #许飞回应超女重聚尴尬# (Yuhan's hashtag 1). Censuses of these three, the timeline and the analysis draft:
+  `docs/wangpai-2020.md`. Further hashtags seen in post texts: #韩真真发文力挺尚雯婕#, #厉娜回忆超女重聚细节#.
 - A very hot 营销号 post within them: https://weibo.com/1642591402/IBW3rCxK5 (id 4490413019186173).
   Crawl started and stopped after 3 pages on 2026-12-11, when weibo.com robots.txt was found to disallow all
   crawling (`docs/SOURCES.md`, weibo.com section).
