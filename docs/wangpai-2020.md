@@ -5,25 +5,19 @@ a proposal under discussion with Yuhan, not pre-registered yet. It applies H4a (
 
 ## Timeline
 Times are Beijing time (UTC+8). "Source" says where each entry comes from; nothing here is inferred from comments.
+Anchor excerpts and screenshot names: `docs/transcripts/wangpai-2020.md`.
 
 | When | Event | Source | Status |
 |---|---|---|---|
-| 2020-03 | Recording. 尚雯婕 is the main guest; 厉娜, 许飞, 唐笑 and 韩真真 are brought on stage as a surprise for her. On stage 许飞 says the words that start the dispute; 厉娜 tries to ease the moment (Yuhan's account; a transcript of the episode is being sought) | 许飞's post ("3月录制"); Yuhan | **unverified** until the transcript |
-| 2020-04-03 | Episode airs. 许飞 questions 尚雯婕 on stage; first wave of dispute, with support split between the two (Yuhan's account) | design-draft 2; Yuhan | air date known; the "split" reading is Yuhan's, **unverified** |
-| 2020-04-05, before 17:59 | 许飞 posts a long statement on her Weibo (since deleted). It names 尚雯婕 and also **厉娜** (point 5: "厉娜台上说，尚雯婕微博私信回复过她...") | screenshot `data/raw/weibo/wangpai/2020-04-05-Xufei-weibo.jpg` (a 新浪娱乐 repost image showing "5分钟前"); the earliest hashtag post, 17:59, says "许飞刚发微博" | text seen; exact time **unverified** (before 17:59) |
-| 2020-04-05 evening | 尚雯婕's studio posts a statement | Yuhan | time **unverified**, no copy yet |
-| 2020-04-06 10:56 | 韩真真 posts; at the time of the screenshot it shows 750 reposts, 2,480 comments, 4.8万 likes | screenshots `.../2020-04-06-Hanzhenzhen-weibo-1.jpg`, `.../2020-040-6-Hanzhenzhen-weibo-2.jpg` and `-3.jpg` | seen |
-| 2020-04-06 | 韩真真's manager posts a reply | Yuhan | time **unverified** |
-| after 2020-04-06 | Press interviews with 唐笑, 厉娜 and 韩真真 (WeChat articles below); a hashtag #厉娜回忆超女重聚细节# exists | Yuhan's links; the hashtag appears in a 2020-05-07 post's text | interview dates **unverified** |
-
-Interview links (not fetched): 唐笑 https://mp.weixin.qq.com/s/cwWKgVQGiJ8ydvTUWUA1uw, 厉娜
-https://mp.weixin.qq.com/s/LaFkpj_F-nCo2U8MTk6x8w, 韩真真 https://mp.weixin.qq.com/s/_9hn9fcVnNwwxhseENShPA.
-
-厉娜's interview, as transcribed by Yuhan from the video (2026-12-11): backstage the four were chatting; just before
-the screen opened, "she" (unnamed in the transcript) said something about what she would do on stage, which 厉娜 took
-as a joke; 厉娜 then says "你不可以代替我们来发言 ... 你个人的想法不代表我们". The transcript does not name 许飞;
-who "she" is comes from context. Full transcript: Yuhan's message of 2026-12-11, to be copied into
-`docs/transcripts/` with the video's source once found.
+| 2020-03 | Recording. 尚雯婕 is the main guest; 厉娜, 许飞, 唐笑, 韩真真 come on stage as a surprise | 许飞's post ("3月录制"); episode | seen |
+| 2020-04-03 | Episode airs. 许飞 asks 尚雯婕 why she never replies; **厉娜 speaks for 尚雯婕** ("我一定要替雯婕说一句话"); 沈腾 and 贾玲 step in. First wave, support split (Yuhan's reading) | Yuhan's transcript of the official clip | aired text seen; "split" **unverified** |
+| 2020-04-05, before 17:59 | 许飞's long post (since deleted); point 5 describes a **cut** passage where 厉娜 said 尚雯婕 had replied to her | screenshot; earliest hashtag post 17:59 says "许飞刚发微博" | text seen; time **unverified** |
+| 2020-04-05 23:23 | 艾梦萌 (not on stage) replies: "没有不合" | screenshot | seen |
+| 2020-04-06 10:56 | 韩真真's post (public) | https://weibo.com/detail/4490666480990767 | seen |
+| 2020-04-06 | **厉娜 likes 韩真真's post**; 韩真真 likes 诸琴暨's hostile post (17:10) and 诸琴暨's repost of hers | Yuhan; screenshots for 韩真真's likes | 厉娜's like **unverified** (no screenshot) |
+| 2020-04 (day unknown) | 孔潇一 (尚雯婕's producer) posts | screenshot ("今天 05:41") | day **unverified** |
+| none found | Any statement by 尚雯婕 or her studio; any post by 韩真真's manager | Yuhan's search across platforms | absent as far as searched |
+| 2020-05-06..09 | 腾讯娱乐 interviews: 韩真真 05-06, **厉娜 05-07**, 刘力扬 05-08, 唐笑 05-09 (唐笑 mentions "许飞和厉娜的矛盾"). Hashtag #厉娜回忆超女重聚细节# seen in a 05-07 post | article dates | seen |
 
 ## The Weibo sample (measured 2026-12-11)
 Three hashtags, 综合 tab, every page exported by Yuhan with Preserve log (`data/raw/weibo/wangpai-hashtag{1,2,3}/`):
@@ -51,8 +45,9 @@ of three channels:
 
 | Channel | What the comment ties 许飞 to | Can appear from | Anchor text (what the cues are checked against) |
 |---|---|---|---|
-| **S, stage 2020** | 厉娜's part on stage: easing the moment after 许飞's words | 04-03 (airing) | the episode transcript (being sought) |
-| **I, interview 2020** | 厉娜's press interview ("你个人的想法不代表我们") | the interview's publication | the interview text (Yuhan's transcription; the WeChat article) |
+| **S, stage 2020** | 厉娜's part on stage: speaking for 尚雯婕 after 许飞's question (aired), and the cut passage 许飞 describes | 04-03 (airing) | the episode transcript (being sought) |
+| **K, like 2020** | 厉娜's like on 韩真真's post | 04-06 | the like itself (to be confirmed) |
+| **I, interview 2020** | 厉娜's interview ("你不可以替代我们来发言", the 老CP remark); sub-code I-other for the other three, esp. 唐笑's "许飞和厉娜的矛盾" | 05-06 (05-07 for 厉娜's own) | the four articles |
 | **N, 2012 narrative** | the old 背刺 / 告密 / 出卖 story, with or without 厉娜's name | any time | `docs/transcripts/balingshangxian-2012.md` and lexicon `source_2012` |
 
 Plus **L0**: hostile to 许飞 with no link to 厉娜. A comment can carry several channels ("当年背刺厉娜，现在厉娜还替她
@@ -62,8 +57,10 @@ Mapping onto design-draft 5.2: S and I are sub-codes of L1 (L1-S, L1-I); N is L2
 attributed to 厉娜's own statements (2012 episode, or the 2020 interview if it is cited for the narrative).
 许飞's own post also names 厉娜 (point 5, about 厉娜's words on stage), so a comment echoing that passage codes S.
 
-**Measures.** Per phase (A airing to 许飞's post; B to 尚雯婕's studio statement; C to 韩真真's post; D to the
-interviews; E after), by comment time:
+**Measures.** Per phase (A 04-03 airing to 许飞's post; B to 韩真真's post 04-06 10:56; C to the first interview 05-06; D
+05-06..05-12, the interview week; E after), by comment time. 尚雯婕 never made a statement, so it is not a boundary.
+The interviews come a month after the event, when comments under the April posts are few: the I channel is
+measured mainly in posts about the interviews (hashtag #厉娜回忆超女重聚细节# and similar), not in the 40 posts.
 1. hostile comments toward 许飞 (count, distinct authors, likes), and the share of each channel among them;
 2. each channel's rate normalized by all comments in the same hours, so a burst of volume is not read as a shift;
 3. the earliest S, I and N comment, and N before vs after the interview: whether the 2012 story was raised on
@@ -75,7 +72,10 @@ rate of such errors measures the cue list. The lexicon finds candidates (recall)
 hostile comments measures precision per channel; reported counts carry both.
 
 **Order of work.**
-1. Yuhan: the episode transcript; times of 尚雯婕's studio statement and 韩真真's manager's post; interview dates.
+1. Done 2026-12-11: episode transcript, interview dates, the statements that were never made. Still open: a
+   screenshot of 厉娜's like; the first-wave sample (Yuhan agreed, 2026-12-11): s.weibo.com advanced search for
+   许飞 尚雯婕 with a time range 04-03 00:00 to 04-05 18:00, split into ranges short enough to stay under 50 pages;
+   the 综合 census of #厉娜回忆超女重聚细节# for the interview week.
 2. Cue lists per channel, each checked against its anchor text; phases fixed with exact times; frozen before the
    40 HARs are read (Yuhan and Claude have already seen some comments; stated).
 3. Yuhan exports the 40 HARs; `har` on each; lexicon pass; hand-coded sample; tables.
