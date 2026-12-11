@@ -124,6 +124,10 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   按时间 HAR scrolled to the end is the export per post; the hot HAR adds nothing. (The dataabc "about 500" cap
   was wrong here.) 4,160 + 2,210 = 6,370 of `total_number` 11,502; what the other ~5,100 are (folded, deleted,
   or counted differently) is **unverified**. The time-sorted HAR is 267 MB, mostly images.
+- **Filtered export is enough (measured, same post, `...-buildComments.har`, 2026-12-11):** exported with
+  `buildComments` in the Network filter box, the HAR is 22 MB and holds only the 232 buildComments entries; the
+  comments parsed from it (id, likes, text) are identical to the full 267 MB export, ending on the same page
+  (9 comments, next `max_id` 0). Export filtered from now on.
 
 ## How GitHub Tieba crawlers do it (read, not run)
 
