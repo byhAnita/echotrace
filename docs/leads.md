@@ -108,6 +108,17 @@ Findings:
   IP region since 2022, `max_id` paging). Route (b) pages load the same JSON, so the offline parser can follow them.
 - None of the tools can be used as is: each sends a spoofed browser UA, which our rules forbid.
 
+### 许飞's own Weibo account, as Yuhan saw it (2026-12-11)
+- Her posts are visible to followers only; Yuhan's account now follows her.
+- The posts around 《王牌对王牌》 (2020) are deleted. The nearest surviving post after them is dated 2020-06-15.
+- Only a few 《乘风破浪的姐姐》 posts remain. At a rough glance, Yuhan saw no hostile comments under them or the 2020 posts.
+- Bias to keep in mind: an account owner can delete posts and comments, so few hostile comments under her own posts is not
+  evidence of few hostile comments overall.
+- Where the hostility was, per fans' screenshots: under 营销号 (marketing and media accounts) posts that reported the
+  2020 《王牌对王牌》 events. The screenshots claim that commenters then dug up the 2012 《八零上线》 "betray" remark
+  (fans' wording, not checked). Yuhan will look for links to those posts. They are the main Weibo crawl targets,
+  with 许飞's surviving posts as a second set, and her posts from the time 《后会友期》 started airing as a third.
+
 ## Fan posts on Douban
 Yuhan gave two Douban group topics (ids 506954302 and 507048750), written by 许飞's fans, which tie hostile events
 to 厉娜. Partisan by her own description; useful for dates and venues, not as evidence. Not read yet: the main
