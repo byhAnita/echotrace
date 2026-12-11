@@ -88,6 +88,10 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   `max_id`, `total_number` (230 on the sample post).
 - Per-post caps reported by dataabc/weibo-crawler (about 255 by heat, 500 by time) are **unverified**;
   the pilot compares both flows on one post against `total_number`.
+- Headers (measured 2026-12-11): with the cookie and our user agent alone, the first request got HTTP 403.
+  One diagnostic request that added what the page's script sends (`X-Requested-With: XMLHttpRequest`,
+  `Referer` = the post page, `X-XSRF-TOKEN` = the cookie's `XSRF-TOKEN`) got 200 and JSON, still with our user
+  agent. Which of the three is needed was not tested. The newest comment on the sample post was from that day.
 - Results: (pilot not yet run).
 
 ## How GitHub Tieba crawlers do it (read, not run)

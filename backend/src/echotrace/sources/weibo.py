@@ -173,6 +173,23 @@ def _comment(row: Mapping[str, object]) -> Comment:
     )
 
 
+def request_headers(cookie: str, ref: PostRef) -> dict[str, str]:
+    """What the post page's own script sends with buildComments, besides its user agent.
+    Without these the endpoint answered 403 with the same cookie (2026-12-11, docs/SOURCES.md);
+    the XSRF token is the cookie's own XSRF-TOKEN value."""
+    headers = {
+        "Cookie": cookie,
+        "Accept": "application/json, text/plain, */*",
+        "X-Requested-With": "XMLHttpRequest",
+        "Referer": f"https://{HOST}/{ref.uid}/{ref.post_id}",
+    }
+    for part in cookie.split(";"):
+        name, _, value = part.strip().partition("=")
+        if name == "XSRF-TOKEN" and value:
+            headers["X-XSRF-TOKEN"] = value
+    return headers
+
+
 class OverBudget(RuntimeError):
     """The run reached its request cap before the post was complete."""
 
@@ -201,7 +218,7 @@ def crawl_post(
     that has more replies than it shows inline, within the caps. `budget` caps the
     requests this run fetches (replays are free). Raises Refused, ParseError,
     FetchError or OverBudget; the saved responses stay and a rerun resumes."""
-    headers = {"Cookie": cookie, "Accept": "application/json"}
+    headers = request_headers(cookie, ref)
     result = PostCrawl()
 
     def fetch(url: str, kind: str, name: str) -> Page:

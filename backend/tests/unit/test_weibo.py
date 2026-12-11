@@ -25,6 +25,7 @@ from echotrace.sources.weibo import (
     mid_to_id,
     parse_page,
     parse_post_url,
+    request_headers,
 )
 
 FIXTURE = Path(__file__).parents[1] / "fixtures" / "weibo" / "build_comments_page.json"
@@ -110,6 +111,15 @@ def test_parse_page_rejects_an_ok_page_without_comments() -> None:
 # --- crawl ---
 
 
+def test_request_headers_carry_the_page_xhr_headers_and_the_cookie_xsrf_token() -> None:
+    headers = request_headers(COOKIE, REF)
+    assert headers["X-Requested-With"] == "XMLHttpRequest"
+    assert headers["X-XSRF-TOKEN"] == "abc"
+    assert headers["Referer"] == "https://weibo.com/1232114604/4516020251243528"
+    assert "User-Agent" not in headers  # the Fetcher's own agent is sent
+    assert "X-XSRF-TOKEN" not in request_headers("SUB=x", REF)
+
+
 def _comment(cid: int, *, more: bool) -> dict[str, Any]:
     return {
         "created_at": "Mon Jun 15 10:26:24 +0800 2020",
@@ -169,6 +179,7 @@ def test_crawl_post_follows_both_cursors_and_sends_cookie_and_our_agent(
     for request in seen:
         assert request.headers["Cookie"] == COOKIE
         assert request.headers["User-Agent"] == USER_AGENT
+        assert request.headers["X-XSRF-TOKEN"] == "abc"
     top = [parse_qs(urlsplit(str(r.url)).query) for r in seen if r.url.params["fetch_level"] == "0"]
     assert [q["flow"] for q in top] == [["1"], ["1"]]
 
