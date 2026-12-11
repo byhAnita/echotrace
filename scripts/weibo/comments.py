@@ -8,6 +8,11 @@ that stopped resumes from its saved responses when started again.
 Run from backend/:
     uv run python -I ../scripts/weibo/comments.py crawl <post url> [--flow 0|1] [--budget N]
     uv run python -I ../scripts/weibo/comments.py summary <post url> [--flow 0|1]
+    uv run python -I ../scripts/weibo/comments.py har <file under data/raw/>.har
+
+har reads a HAR that Yuhan exported (sanitized, no cookies) from her browser after
+scrolling a post's comments: option A, chosen 2026-12-11 because weibo.com's
+robots.txt disallows crawling. It sends nothing.
 
 flow 0 is the page's "by heat" order, flow 1 "by time". One run per (post, flow):
 data/raw/weibo/post_<id>_f<flow>/<run id>/.
@@ -16,23 +21,28 @@ data/raw/weibo/post_<id>_f<flow>/<run id>/.
 from __future__ import annotations
 
 import argparse
+import json
 import logging
 import sys
 from collections import Counter
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
 
 from echotrace.fetch.context import CrawlContext
 from echotrace.fetch.http import Fetcher, FetchError
 from echotrace.fetch.limiter import RateLimiter
 from echotrace.fetch.store import RawRun, RawStore
-from echotrace.sources.base import ParseError
+from echotrace.sources.base import ParseError, RawItem
 from echotrace.sources.weibo import (
     FLOW_HOT,
     FLOW_TIME,
     OverBudget,
     PostRef,
+    UnsanitizedHar,
     crawl_post,
+    har_items,
     parse_page,
     parse_post_url,
 )
@@ -98,14 +108,39 @@ def summary(ref: PostRef, flow: int) -> int:
     if not runs:
         sys.exit(f"no run in {base}")
     run = RawRun(DATA / "raw", runs[-1])
+    state = "finished" if run.finished else "UNFINISHED"
+    print(f"run {run.id} ({state}): {len(run)} responses")
+    tally(run.responses())
+    return 0
+
+
+def har(path: Path) -> int:
+    """Summarise the comment pages in a HAR exported (sanitized) from the browser."""
+    path = path.resolve()
+    raw = DATA / "raw"
+    if not path.is_relative_to(raw):
+        sys.exit(f"keep HAR files under {raw}: they are untrusted downloads")
+    try:
+        got = har_items(json.loads(path.read_bytes()), path.relative_to(raw).as_posix())
+    except UnsanitizedHar as exc:
+        sys.exit(f"STOP: {exc}")
+    print(f"{path.name}: {len(got.items)} comment responses, {got.skipped} skipped (not 200)")
+    tally(got.items)
+    return 0
+
+
+def tally(items: Iterable[RawItem]) -> None:
     top: dict[int, datetime] = {}
     replies: dict[int, datetime] = {}
-    reported: int | None = None
+    reported: dict[str, int | None] = {}
+    empty_pages = 0
     regions = 0
-    for item in run.responses():
+    for item in items:
         page = parse_page(item)
-        if item.kind == "comments" and reported is None:
-            reported = page.total_number
+        empty_pages += not page.comments
+        if item.kind == "comments":
+            post = parse_qs(urlsplit(item.url).query).get("id", ["?"])[0]
+            reported.setdefault(post, page.total_number)
         for c in page.comments:
             if item.kind == "comments":
                 top[c.id] = c.created_at
@@ -114,30 +149,31 @@ def summary(ref: PostRef, flow: int) -> int:
                     replies[r.id] = r.created_at
             else:
                 replies[c.id] = c.created_at
-    state = "finished" if run.finished else "UNFINISHED"
-    print(f"run {run.id} ({state}): {len(run)} responses")
     print(
         f"top-level comments {len(top)}, replies {len(replies)}, together {len(top) + len(replies)}"
     )
-    print(f"total_number on page 1: {reported if reported is not None else '-'}")
+    for post, total in sorted(reported.items()):
+        print(f"post {post}: total_number on its first page {total if total is not None else '-'}")
+    print(f"pages with no comments: {empty_pages}")
     print(f"top-level comments with an IP region: {regions}")
     dates = sorted([*top.values(), *replies.values()])
     if dates:
         print(f"first {dates[0].isoformat()}, last {dates[-1].isoformat()}")
         years = Counter(d.year for d in dates)
         print("per year: " + ", ".join(f"{y}: {n}" for y, n in sorted(years.items())))
-    return 0
 
 
 def main() -> int:
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     logging.getLogger("httpx").setLevel(logging.WARNING)
     parser = argparse.ArgumentParser()
-    parser.add_argument("command", choices=("crawl", "summary"))
-    parser.add_argument("url", help="https://weibo.com/<uid>/<code>")
+    parser.add_argument("command", choices=("crawl", "summary", "har"))
+    parser.add_argument("url", help="https://weibo.com/<uid>/<code>, or for har a .har file")
     parser.add_argument("--flow", type=int, choices=(FLOW_HOT, FLOW_TIME), default=FLOW_TIME)
     parser.add_argument("--budget", type=int, default=DEFAULT_BUDGET)
     args = parser.parse_args()
+    if args.command == "har":
+        return har(Path(args.url))
     ref = parse_post_url(args.url)
     if args.command == "crawl":
         return crawl(ref, args.flow, args.budget)

@@ -127,3 +127,18 @@ the first did. A test writes a run and greps every file for the cookie; it fails
 URL (mutation-verified). A server-refreshed cookie is not followed: when it expires the run stops with a
 refusal, and Yuhan copies a fresh one.
 **Cost.** Long runs may need a new cookie by hand. The cookie still sits in plain text in `.env` (gitignored).
+
+## Sanitized HAR export as the collection format for Weibo
+**What.** Yuhan scrolls a post's comments in her own browser with DevTools open and saves the network log with
+"Export HAR (sanitized)". `echotrace.sources.weibo.har_items` pulls the buildComments responses out of it as the
+same `RawItem`s a crawl run yields, so the one parser (`parse_page`) and summary serve both routes.
+**Instead of.** (1) Our logged-in crawler: weibo.com's robots.txt disallows every path for unnamed crawlers, and
+the project honours robots.txt. (2) "Copy response" per request in DevTools: one paste per page, easy to miss or
+duplicate a page. (3) Saving the rendered HTML: the comments are drawn by script, and the HTML loses ids,
+timestamps and reply counts.
+**Why.** A HAR holds every response the page received, with its URL (so the cursor and sort order are known)
+and the time it was fetched. The sanitized export drops cookies; the importer still refuses any file with a
+Cookie, Set-Cookie or Authorization header or a cookie list, before reading anything (four tests,
+mutation-verified). Nothing is sent from the project.
+**Cost.** Human time per post, and a large file (37 MB for 17 comment pages, most of it other page traffic).
+Weibo's per-sort cap applies exactly as it would to a crawler.

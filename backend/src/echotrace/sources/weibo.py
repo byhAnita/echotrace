@@ -16,11 +16,12 @@ Field names were read from a response Yuhan saved from her browser (2026-12-11).
 
 from __future__ import annotations
 
+import base64
 import json
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from datetime import datetime
-from urllib.parse import urlencode, urlsplit
+from urllib.parse import parse_qs, urlencode, urlsplit
 
 from echotrace.fetch.context import CrawlContext
 from echotrace.sources.base import ParseError, RawItem, Refused
@@ -268,3 +269,73 @@ def _crawl_replies(
         seen.add(page.max_id)
         max_id = page.max_id
     result.capped_threads += 1
+
+
+# --- Responses Yuhan saves from her browser (option A, 2026-12-11) ---------------
+
+_SECRET_HEADERS = frozenset({"cookie", "set-cookie", "authorization"})
+
+
+class UnsanitizedHar(ValueError):
+    """The HAR still holds a cookie: it must not be read, copied or kept."""
+
+
+@dataclass(frozen=True)
+class HarImport:
+    items: tuple[RawItem, ...]  # buildComments responses, in the order the browser made them
+    skipped: int  # buildComments entries that were not a 200 with a body
+
+
+def har_items(har: object, source: str) -> HarImport:
+    """The buildComments responses in a HAR file exported from the browser's DevTools.
+
+    Only a sanitized export is accepted ("Export HAR (sanitized)" leaves cookies out):
+    any cookie anywhere in the file raises UnsanitizedHar before anything is read.
+    `source` is the HAR's path relative to data/raw/; each item points into it.
+    Kind is "comments" for top-level pages (fetch_level 0), "replies" otherwise,
+    as in a crawl run, so the same parser and summary apply.
+    """
+    if not isinstance(har, Mapping):
+        raise ParseError(f"{source}: not a HAR object")
+    log = har.get("log")
+    entries = log.get("entries") if isinstance(log, Mapping) else None
+    if not isinstance(entries, list):
+        raise ParseError(f"{source}: no log.entries")
+    for n, entry in enumerate(entries):
+        for side in ("request", "response"):
+            part = entry.get(side) if isinstance(entry, Mapping) else None
+            if not isinstance(part, Mapping):
+                raise ParseError(f"{source}: entry {n} has no {side}")
+            headers = part.get("headers") or []
+            names = {str(h.get("name", "")).lower() for h in headers if isinstance(h, Mapping)}
+            if names & _SECRET_HEADERS or part.get("cookies"):
+                raise UnsanitizedHar(
+                    f"{source}: entry {n} carries a cookie; "
+                    "export again with 'Export HAR (sanitized)'"
+                )
+    items: list[RawItem] = []
+    skipped = 0
+    for n, entry in enumerate(entries):
+        url = str(entry["request"].get("url", ""))
+        parts = urlsplit(url)
+        if f"{parts.scheme}://{parts.hostname}{parts.path}" != BUILD_COMMENTS:
+            continue
+        response = entry["response"]
+        content = response.get("content") or {}
+        text = content.get("text")
+        if response.get("status") != 200 or not isinstance(text, str):
+            skipped += 1
+            continue
+        body = base64.b64decode(text) if content.get("encoding") == "base64" else text.encode()
+        level = parse_qs(parts.query).get("fetch_level", ["0"])[0]
+        items.append(
+            RawItem(
+                url=url,
+                kind="comments" if level == "0" else "replies",
+                body=body,
+                content_type=content.get("mimeType"),
+                fetched_at=datetime.fromisoformat(str(entry["startedDateTime"])),
+                raw_path=f"{source}#entry{n}",
+            )
+        )
+    return HarImport(tuple(items), skipped)

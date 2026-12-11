@@ -12,19 +12,22 @@
   (ban accepted). She put it in `.env` as `WEIBO_COOKIE` herself; never print it. Our UA, 5 s, budget per run.
   buildComments needs the page's XHR headers (403 without). Pilot on weibo.com/1232114604/J6IL75duU: 208 of 230
   comments, same in both orders. Results: `docs/SOURCES.md` (weibo.com section).
-- **Weibo crawling is PAUSED (2026-12-11):** weibo.com robots.txt has `User-Agent: *` / `Disallow: /`,
-  which conflicts with design-draft 10.1. Do not crawl until Yuhan decides; options in `docs/SOURCES.md` (D4).
+- **Weibo is collected by hand now (D5, 2026-12-11):** weibo.com robots.txt has `User-Agent: *` / `Disallow: /`,
+  so the crawler is not run. Yuhan exports sanitized HARs into `data/raw/weibo/`; read them with
+  `uv run python -I ../scripts/weibo/comments.py har <file>` (from `backend/`). The 热度 list caps at ~17 pages
+  (278 of 11,502 on IBW3rCxK5); the 按时间 list is next.
 - **Weibo targets (`docs/leads.md`):** 许飞's posts are follower-only and her 《王牌对王牌》 posts are deleted, so
   the main targets are 营销号 posts about the 2020 events; Yuhan is collecting their links. Then her surviving
   posts, and her posts from when 《后会友期》 started airing.
 - Earlier today: Batch D steps 1-4 (lexicon 0.2.0 frozen, `docs/coverage.md`), lexicon 0.3.0, H2 threshold and
   L4 N adopted, Q12 = H4a; leads in `docs/leads.md`.
-- Verified: `uv run pytest` (173 passed), ruff, ruff format, mypy in `backend/`; the new Weibo guards seen RED
-  under mutation (ok check, host, cursor repeat, budget, replay-free budget, padding, cookie not stored, headers).
+- Verified: `uv run pytest` (178 passed), ruff, ruff format, mypy in `backend/`; the new Weibo guards seen RED
+  under mutation (ok check, host, cursor repeat, budget, replay-free budget, padding, cookie not stored, headers; HAR import: cookie refusal x3, host, status,
+  kind, base64, raw_path).
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's and Weibo's terms on automated access; what
-  the 22 uncounted comments of the pilot post are; which of the three XHR headers Weibo needs.
-- Next action: crawl the post links Yuhan sends (`crawl <url> --flow 1`), then read the comments against the
-  lexicon. When the Tieba crawl finishes: merge `feat/crawl-all` into `dev`, add M1-M6 (with
+  the 22 uncounted comments of the pilot post are; which of the three XHR headers Weibo needs; the 按时间 cap.
+- Next action: when Yuhan sends the 按时间 HAR of IBW3rCxK5 (and HARs of other hashtag posts), run `har` on each,
+  then read the comments against the lexicon and pick the reply threads worth expanding. When the Tieba crawl finishes: merge `feat/crawl-all` into `dev`, add M1-M6 (with
   `packs/lexicon-0.2.0.yaml`), 0.3.0 counts, the proxy hand check (100 H units, seed 20261211) and the P2
   measurement to `docs/coverage.md`, and finalise go/no-go.
 

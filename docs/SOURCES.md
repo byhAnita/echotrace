@@ -107,6 +107,18 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   pilot runs (28) plus 3 pages of post IBW3rCxK5 (run `post_4490413019186173_f1`, stopped by hand).
   **Weibo crawling is paused** until Yuhan decides (D4 open again).
 
+- **Option A, Yuhan's browser (decided 2026-12-11 after the robots.txt finding):** she scrolls a post's
+  comments with DevTools open and exports "Export HAR (sanitized)" into `data/raw/weibo/`; `scripts/weibo/comments.py
+  har <file>` reads the buildComments responses out of it (`echotrace.sources.weibo.har_items`), refusing any HAR
+  that still holds a cookie. Nothing is sent. Measured on `weibo1642591402-IBW3rCxK5.har` (post IBW3rCxK5 =
+  4490413019186173, a 营销号 post of 2020-04, `total_number` 11,502): no cookie in the file; the 热度 (flow 0)
+  list gave 17 pages, the last one empty with `trendsText` 已加载全部评论 ("all loaded"), so **the hot list stops
+  at 278 top-level comments, 2.4% of the count**: a server cap, not the page or the scrolling (the "load more"
+  button does nothing after it). 79 inline replies came with them; the 278 hold 2,005 replies by the server's
+  count, 33 of them with more behind 共xxx条回复. Dates: 260 top-level from 2020-04, 1 from 2026-12. The 按时间 list
+  is a separate stream with its own cap (about 500 per the dataabc crawler, **unverified**). So Weibo gives a
+  sample of the most-liked and the newest comments per post, never a census of a large post.
+
 ## How GitHub Tieba crawlers do it (read, not run)
 
 - **Generic tutorials** answer the 403 with browser headers or UA spoofing, proxies, TLS-fingerprint
@@ -336,3 +348,6 @@ opened threads of step 2 (775) and of step 7's 飞雪吧 sample (357). All runs:
 - **D4 (2026-12-11): Weibo comments by a logged-in crawl** with a cookie from an account Yuhan lends
   (ban accepted), our own code and user agent, 5 s, budget per run; supersedes D2 for comments. Design-draft 10.1.
   **Paused 2026-12-11:** weibo.com robots.txt disallows all paths for `*` (see the weibo.com section).
+- **D5 (2026-12-11): Weibo comments from HAR files Yuhan exports from her browser** (option A), parsed
+  offline; the crawler stays in the repo but is not run. A logged-in crawl that overrides robots.txt (option B)
+  is the fallback if A proves too slow, and needs Yuhan's decision again.

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import base64
 import json
 from collections.abc import Callable
 from datetime import UTC, datetime, timedelta, timezone
@@ -20,11 +21,14 @@ from echotrace.sources.weibo import (
     FLOW_TIME,
     OverBudget,
     PostRef,
+    UnsanitizedHar,
     comments_url,
     crawl_post,
+    har_items,
     mid_to_id,
     parse_page,
     parse_post_url,
+    replies_url,
     request_headers,
 )
 
@@ -256,3 +260,60 @@ def test_parse_page_rejects_a_response_from_another_host() -> None:
     url = "https://m.weibo.cn/comments/hotflow?id=1"
     with pytest.raises(ParseError, match="not a weibo.com response"):
         parse_page(_item(FIXTURE.read_bytes(), url))
+
+
+# --- HAR import -------------------------------------------------------------------
+
+
+def _entry(url: str, body: bytes, *, b64: bool = False, status: int = 200) -> dict[str, Any]:
+    text = base64.b64encode(body).decode() if b64 else body.decode()
+    content: dict[str, Any] = {"mimeType": "application/json", "text": text}
+    if b64:
+        content["encoding"] = "base64"
+    return {
+        "startedDateTime": "2026-12-11T12:16:05.262Z",
+        "request": {"url": url, "headers": [{"name": "accept", "value": "*/*"}], "cookies": []},
+        "response": {"status": status, "headers": [], "cookies": [], "content": content},
+    }
+
+
+def _har(*entries: dict[str, Any]) -> dict[str, Any]:
+    return {"log": {"entries": list(entries)}}
+
+
+def test_har_keeps_only_build_comments_and_decodes_both_encodings() -> None:
+    body = FIXTURE.read_bytes()
+    top = comments_url(REF, flow=0, max_id=0)
+    replies = replies_url(REF, 5, max_id=0)
+    har = _har(
+        _entry("https://weibo.com/ajax/statuses/show?id=1", b"{}"),
+        _entry(top, body, b64=True),
+        _entry("https://weibo.com.example.org/ajax/statuses/buildComments?id=1", body),
+        _entry("https://s.weibo.com/ajax/statuses/buildComments?id=1", body),
+        _entry(replies, body),
+        _entry(top, b"", status=0),
+    )
+    got = har_items(har, "weibo/x.har")
+    assert [i.url for i in got.items] == [top, replies]
+    assert [i.kind for i in got.items] == ["comments", "replies"]
+    assert got.skipped == 1
+    assert got.items[0].body == body == got.items[1].body
+    assert got.items[1].raw_path == "weibo/x.har#entry4"
+    assert len(parse_page(got.items[0]).comments) == 2
+
+
+@pytest.mark.parametrize(
+    ("side", "field", "value"),
+    [
+        ("request", "headers", [{"name": "Cookie", "value": "SUB=x"}]),
+        ("response", "headers", [{"name": "set-cookie", "value": "SUB=x"}]),
+        ("request", "cookies", [{"name": "SUB", "value": "x"}]),
+        ("response", "cookies", [{"name": "SUB", "value": "x"}]),
+    ],
+)
+def test_har_with_a_cookie_is_refused(side: str, field: str, value: object) -> None:
+    clean = _entry("https://weibo.com/ajax/log/rum", b"{}")
+    dirty = _entry("https://weibo.com/ajax/log/rum", b"{}")
+    dirty[side][field] = value
+    with pytest.raises(UnsanitizedHar):
+        har_items(_har(clean, dirty), "weibo/x.har")
