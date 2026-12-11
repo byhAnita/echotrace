@@ -493,3 +493,4 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 | 2026-12-10 | Term per year (D3) | Counted in the text of sampled threads, not in search hits; `/f/search` stays off-limits (5.4) |
 | 2026-12-11 | Crawl all (P2) | Approved as tiers 1-3, run by a second session (`docs/crawl-all-plan.md`) |
 | 2026-12-11 | Hostile words | Search for hostile words as well as narrative terms: lexicon 0.2.0 and the comparison are frozen in `docs/coverage.md` before the crawl-all results |
+| 2026-12-11 | Tier 1 approved | The full title-search queue (113 threads, `data/crawl_queue/tier1.txt`), cap 600 requests; the crawl session runs it next |

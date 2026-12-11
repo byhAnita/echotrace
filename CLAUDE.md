@@ -8,12 +8,13 @@
   live requests until the crawl ends, and never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`.
 - Batch D: step 1 froze lexicon 0.2.0 and the measures M1-M6 in `docs/coverage.md`. Step 2 (title search, 0 requests,
   `scripts/phase0/title_search.py`) queued 113 threads in `data/crawl_queue/tier1.txt` (98 in `tier1_narrow.txt`),
-  about 300 requests (estimate). No approval line yet.
+  about 300 requests (estimate).
 - Verified: `uv run pytest` (133 passed), ruff, mypy in `backend/`; the tier-1 rule's tests seen RED under 4 mutations.
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's ToS on automated access; whether the low 2012
   cells are one deletion event.
-- Next action: (3) Yuhan approves tier 1 (full or narrow) with a cap; write `# approved <date> cap <K>` as the first
-  line of `tier1.txt` (narrow: copy `tier1_narrow.txt` over it first). (4) Write the rest of `docs/coverage.md` and the
+- Tier 1 approved by Yuhan 2026-12-11: full queue, cap 600; the approval line is in `tier1.txt`, so the crawl
+  session runs it at its next chunk boundary.
+- Next action: (4) Write the rest of `docs/coverage.md` and the
   design-draft sections. When the crawl ends, merge `feat/crawl-all` into `dev`.
 
 ## What this project is
