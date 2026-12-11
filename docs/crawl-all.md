@@ -6,12 +6,17 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-11 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- State: C1-C4 and T1 done. Tier 1 is DONE (471 of 600 requests). Tier 2: 19,200 of 70,000 used, 18,709 pages
-  and 6 comment floors left. C5 (15,000 requests, tier 2) started 2026-12-11 as a background command; log
-  `D:/EchoTrace-crawl/data/logs/c5.log` (gitignored).
-- Next command when C5 ends (from `D:/EchoTrace-crawl/backend`): `finish --tier 2`, `plan --tier 2`, `summary`, log
-  the chunk here, commit, then C6: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 15000`
-  (about 3,700 left after C5, so C6 should end with TIER DONE), then tier 3.
+- **STOPPED, waiting for Yuhan (2026-12-11).** C5 (tier 2) stopped itself after 1,792 requests on a refusal:
+  `pb/page` for thread 305556560 page 12 answered HTTP 200 with errorno 1989002 ("加载数据失败", load failed).
+  Not 4 or 350008, so this is on the plan's stop list; not retried. Run `20261211T202209Z` is left open (not
+  finished). Tier 1 DONE (471 of 600). Tier 2: 20,992 of 70,000 used.
+- Known defect found at the stop: the refused response was saved as `pb_305556560_pn12.bin` and listed in the
+  manifest, so the have-index counts that page as held, and `plan --tier 2` now crashes parsing it (ApiError
+  1989002). The have-index and the files disagree on what is usable: also on the stop list. Proposed fix (not
+  made): keep a page whose stored body parses as an ApiError out of `Held`, with a regression test, then `plan`.
+- Decisions for Yuhan: (1) is 1989002 a transient server error (retry later) or a soft block (stop the crawl)?
+  (2) approve the have-index fix above? Then: fix, `plan --tier 2`, `finish --tier 2`, C6 at 4,000 requests (the
+  plan's drop-back for a chunk ended early): `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 4000`.
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
@@ -81,6 +86,13 @@ mean 3.003 s (45,049 s for 14,999 gaps), min 0.783 s, max 14.332 s; 64 gaps unde
 response followed by a fast one gives a short stamp gap, since starts, not stamps, are spaced; the mean shows the 3 s
 floor held. `plan --tier 2` after: pages held 22,411 of 41,120, missing 18,709; floors pending 6; 0 files absent.
 
+## C5: stopped on a refusal (2026-12-11)
+1,792 requests, exit 3 (refusal), 1,792 files on disk, 1,792 manifest lines, `refused.jsonl` 1 line. The last request,
+`pb/page` thread 305556560 page 12 at 21:51:50 UTC (about 1 h 30 min into the run), answered HTTP 200 with errorno
+1989002 ("加载数据失败"). The 1,791 requests before it were pages with no error. Spacing of `fetched_at`: median 3.004 s,
+mean 3.004 s, min 2.107 s, max 4.038 s; 4 gaps under 2.5 s, 0 over 10 s. `plan --tier 2` crashes on the stored
+refused page (see Pick up here); `summary`: tier 2 has 4 runs, 20,992 requests, 1 refusal.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -88,3 +100,4 @@ floor held. `plan --tier 2` after: pages held 22,411 of 41,120, missing 18,709; 
 | C3 | 2 | 20261211T040259Z | 4,000 | 0 | 5980b4d46fb03d58dd85913fcc290cdfe492bcb378a29f9d9671ee82607d7ac7 | 4,000 pages |
 | T1 | 1 | 20261211T072409Z | 471 | 0 | 1c07c92038e28f9ed0960b00152a769f94b45913c403d336e507f4aec79f9068 | 440 pages, 22 comment pages, 9 gone; tier done |
 | C4 | 2 | 20261211T074821Z | 15,000 | 0 | 0426d6af4f842f26d3631a93fdf7223e674934141edbf5a235f5cac9c0336a7f | 15,000 pages |
+| C5 | 2 | 20261211T202209Z | 1,792 | 1 | - (run left open) | stopped: errorno 1989002 on pb 305556560 pn12 |
