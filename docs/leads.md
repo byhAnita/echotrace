@@ -81,8 +81,32 @@ Open-source Weibo comment crawlers exist (for example
 [ww-rm/weibo-rmdt](https://www.github.com/ww-rm/weibo-rmdt/blob/main/wbcmt.py),
 [co1al/weibo-crawler](https://github.com/co1al/weibo-crawler)). From their descriptions, all of them take a
 logged-in cookie (`SUB`) from the user's browser, so they are route (a): a crawler acting with Yuhan's account.
-Their code is not read or run. Paid scraping services (Apify actors) exist too; they run on someone else's accounts
+Their code was read later the same day (next section). Paid scraping services (Apify actors) exist too; they run on someone else's accounts
 and are not considered. Route (b) stays the plan.
+
+### Weibo crawler tools: code read (2026-12-11)
+Yuhan asked whether a crawler could replace saving pages by hand. Code read from GitHub (cloned into scratch, never
+run; no request went to Weibo).
+
+| Repo | Last push | Comment endpoint | Cookie | Defaults that break our rules |
+| --- | --- | --- | --- | --- |
+| [dataabc/weibo-crawler](https://github.com/dataabc/weibo-crawler) | 2026-11-06 | `m.weibo.cn/comments/hotflow` (+ `hotFlowChild` for replies, `api/comments/show` as fallback) | optional | spoofed Chrome/Edge UA and `sec-ch-ua` headers; `verify=False` |
+| [nghuyong/WeiboSpider](https://github.com/nghuyong/WeiboSpider) (MIT) | 2026-06-30 | `weibo.com/ajax/statuses/buildComments`, `max_id` paging, `fetch_level=1` for replies | required (whole browser cookie) | spoofed Firefox UA; `ROBOTSTXT_OBEY = False`; 16 concurrent at 1 s; proxy hook |
+| [UyeYwb/WeiboCrawler](https://github.com/UyeYwb/WeiboCrawler) | 2019-09-24 | `m.weibo.cn/api/comments/show` | asked for on 404 | spoofed UA; scraped proxy pool to dodge blocks; SQL built by string formatting |
+| [co1al/weibo-crawler](https://github.com/co1al/weibo-crawler) | 2012-02-29 | - | - | dead (2012 API) |
+| [ww-rm/weibo-rmdt](https://github.com/ww-rm/weibo-rmdt) | 2021-05-18 | - | - | a rumour-detection dataset project, not a crawler to reuse |
+
+Findings:
+- **Per-post caps** (dataabc's own note, `util/comment/comment_fetch.py`; **unverified** by us): the hot stream
+  stops at about 16 pages / 255 top-level comments, the latest stream at about 50 pages / 500; without a cookie
+  about 50 comments. A crawler, with or without Yuhan's cookie, does not get every comment of a big post.
+- **Anonymous access does not work from here:** our 2026-12-10 recon saw m.weibo.cn redirect to the Sina Visitor
+  System. Scripting that check is a bot-check bypass (off-limits).
+- **With Yuhan's cookie** every tool acts as her logged-in account: a global red line (acting on her behalf, logging
+  in), a ban risk to her own account, and a likely breach of Weibo's user agreement (**unverified**; not read).
+- **What is reusable:** the endpoints and field names (`created_at`, `text_raw`, `user`, `like_counts`, `source` =
+  IP region since 2022, `max_id` paging). Route (b) pages load the same JSON, so the offline parser can follow them.
+- None of the tools can be used as is: each sends a spoofed browser UA, which our rules forbid.
 
 ## Fan posts on Douban
 Yuhan gave two Douban group topics (ids 506954302 and 507048750), written by 许飞's fans, which tie hostile events
