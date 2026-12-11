@@ -36,7 +36,9 @@ Passages about the event (the articles' other sections are about careers and are
 - 艾梦萌 (06 contestant, not on stage), reply dated 4-5 23:23: "她只是不和我们来往聚会罢了，没有不合". `2020-04-05-aimengmeng-reply.jpg`
 - 韩真真, 2020-04-06 10:56, still public: https://weibo.com/detail/4490666480990767 (750 reposts, 2,480 comments, 4.8万 likes in the screenshot).
 - 诸琴暨 (verified account), 4-6 17:10, #韩真真发文力挺尚雯婕#: a post hostile to 许飞 ending "做人，不能太许飞了！"; the screenshot's header says 韩真真 liked it ("她1小时前赞过的微博"). `2020-04-06-zhuqinji-weibo.jpg`
-- 诸琴暨, a repost of 韩真真's post ("连最大气的谭维维都看不下去了……这个第六名了吧"), shown under 韩真真's likes ("她的赞"). `2020-04-06-zhuqinji-forward-of-hanzhenzhen.jpg`
+- 诸琴暨, a repost of 韩真真's post ("不得不说，许飞为了炒作，真是不择手段……连最大气的谭维维都看不下去了……这个第六名了吧"), shown on a "她的赞" page. Yuhan (2026-12-11): this page is **厉娜's** likes, taken from her homepage. The screenshot itself does not show whose page it is, and what it shows liked is 诸琴暨's repost (2 reposts, 37 comments, 205 likes), with 韩真真's post quoted inside it. `2020-04-06-zhuqinji-forward-of-hanzhenzhen.jpg`
 - 孔潇一 (尚雯婕's producer, per Yuhan), dated "今天 05:41" (the day is not shown): "据我所知尚除了工作就是工作，无社交……难看！". `2020-04-xx-kongxiaoyi-weibo.jpg`
-- 厉娜 liked 韩真真's post (Yuhan's account; no screenshot yet).
+- 厉娜's like: **confirmed** (Yuhan, 2026-12-11), from the "她的赞" screenshot above plus several 营销号 posts that
+  reported "厉娜 liked 韩真真's post". Open: whether 厉娜 liked 韩真真's original post, 诸琴暨's repost, or both. The
+  screenshot shows only the repost, which also attacks 许飞 in its own words.
 - Not found by Yuhan's search across platforms: any statement by 尚雯婕 or her studio, and any post by 韩真真's manager.

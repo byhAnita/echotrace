@@ -2,7 +2,7 @@
 
 ## Pick up here — 2026-12-11 (Weibo crawler built and piloted; the Tieba crawl-all session runs in parallel)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
-  up to `d11187c`. `main` is not on the remote.
+  up to `e37b624`. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests to Baidu. This session (on
   `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. **Weibo is allowed in parallel**
@@ -29,6 +29,7 @@
 - **王牌 2020 (`docs/wangpai-2020.md`):** 3 hashtag censuses (596 posts); rule >= 20 comments gives 40 posts, folders
   and checklist in `data/raw/weibo/` (`wangpai-posts.md`). Timeline and an analysis proposal (L1a/L1b split, phases)
   are under discussion with Yuhan, not pre-registered. Hashtag 3 likely hit a 50-page cap.
+- Weibo app API (`api.weibo.cn`) checked 2026-12-11: it needs a signed request ("校验参数不存在"), not pursued; D5 stands (`docs/SOURCES.md`).
 - Next action: settle the analysis design with Yuhan; as she exports post HARs, run `har` on each. When the Tieba crawl finishes: merge `feat/crawl-all` into `dev`, add M1-M6 (with
   `packs/lexicon-0.2.0.yaml`), 0.3.0 counts, the proxy hand check (100 H units, seed 20261211) and the P2
   measurement to `docs/coverage.md`, and finalise go/no-go.

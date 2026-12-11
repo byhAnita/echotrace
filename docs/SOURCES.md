@@ -107,6 +107,22 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   pilot runs (28) plus 3 pages of post IBW3rCxK5 (run `post_4490413019186173_f1`, stopped by hand).
   **Weibo crawling is paused** until Yuhan decides (D4 open again).
 
+- **Other Weibo hosts (checked 2026-12-11, Yuhan asked whether an app API works the way the Tieba one did).**
+  Saved in `data/raw/spike/weibo-app/20261211T204904Z/`. Six requests in all, from our user agent with no cookie:
+  - robots.txt: `m.weibo.cn` and `weibo.cn` both have `User-agent: *` / `Disallow: /`. `open.weibo.com` redirects to
+    weibo.com. `api.weibo.com` answered 502. `api.weibo.cn` (the Android client's API) answered 404, so it has no
+    robots.txt and robots.txt does not restrict it.
+  - One request to `api.weibo.cn/2/comments/build_comments` for 韩真真's post 4490666480990767, with `c=android` and
+    no login: HTTP 200 `{"errno":-200,"errmsg":"校验参数不存在"}` ("the check parameter is missing").
+  - So the app API answers only signed requests. From public write-ups, **unverified**: the signature `s` is made
+    with a secret built into the app, and the session token `gsid` comes from a login. Tieba's app API needed neither
+    (see the Tieba section).
+  - Not pursued: getting past the check would mean taking the secret out of the app and posing as the official
+    client, or logging in. That conflicts with design-draft 10.1 (our own user agent, no login or check bypass).
+    The official open API (`api.weibo.com/2/comments/...`) needs an approved developer app and an OAuth token. Its
+    reach over other people's posts has been cut back since about 2015 (**unverified**, from memory). Not
+    requested. **D5 (Yuhan's browser HARs) stands.**
+
 - **Option A, Yuhan's browser (decided 2026-12-11 after the robots.txt finding):** she scrolls a post's
   comments with DevTools open and exports "Export HAR (sanitized)" into `data/raw/weibo/`; `scripts/weibo/comments.py
   har <file>` reads the buildComments responses out of it (`echotrace.sources.weibo.har_items`), refusing any HAR

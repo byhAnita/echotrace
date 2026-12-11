@@ -14,7 +14,7 @@ Anchor excerpts and screenshot names: `docs/transcripts/wangpai-2020.md`.
 | 2020-04-05, before 17:59 | 许飞's long post (since deleted); point 5 describes a **cut** passage where 厉娜 said 尚雯婕 had replied to her | screenshot; earliest hashtag post 17:59 says "许飞刚发微博" | text seen; time **unverified** |
 | 2020-04-05 23:23 | 艾梦萌 (not on stage) replies: "没有不合" | screenshot | seen |
 | 2020-04-06 10:56 | 韩真真's post (public) | https://weibo.com/detail/4490666480990767 | seen |
-| 2020-04-06 | **厉娜 likes 韩真真's post**; 韩真真 likes 诸琴暨's hostile post (17:10) and 诸琴暨's repost of hers | Yuhan; screenshots for 韩真真's likes | 厉娜's like **unverified** (no screenshot) |
+| 2020-04-06 | **厉娜 likes 韩真真's post** (or 诸琴暨's repost of it, which attacks 许飞); 韩真真 likes 诸琴暨's hostile post (17:10) | Yuhan; screenshots; 营销号 reports | 厉娜's like **confirmed** (Yuhan, 2026-12-11; see the transcripts file). Which post she liked is open: the screenshot shows 诸琴暨's repost |
 | 2020-04 (day unknown) | 孔潇一 (尚雯婕's producer) posts | screenshot ("今天 05:41") | day **unverified** |
 | none found | Any statement by 尚雯婕 or her studio; any post by 韩真真's manager | Yuhan's search across platforms | absent as far as searched |
 | 2020-05-06..09 | 腾讯娱乐 interviews: 韩真真 05-06, **厉娜 05-07**, 刘力扬 05-08, 唐笑 05-09 (唐笑 mentions "许飞和厉娜的矛盾"). Hashtag #厉娜回忆超女重聚细节# seen in a 05-07 post | article dates | seen |
@@ -46,7 +46,7 @@ of three channels:
 | Channel | What the comment ties 许飞 to | Can appear from | Anchor text (what the cues are checked against) |
 |---|---|---|---|
 | **S, stage 2020** | 厉娜's part on stage: speaking for 尚雯婕 after 许飞's question (aired), and the cut passage 许飞 describes | 04-03 (airing) | the episode transcript (being sought) |
-| **K, like 2020** | 厉娜's like on 韩真真's post | 04-06 | the like itself (to be confirmed) |
+| **K, like 2020** | 厉娜's like on 韩真真's post | 04-06 | the like itself (confirmed; original post or 诸琴暨's repost still open) |
 | **I, interview 2020** | 厉娜's interview ("你不可以替代我们来发言", the 老CP remark); sub-code I-other for the other three, esp. 唐笑's "许飞和厉娜的矛盾" | 05-06 (05-07 for 厉娜's own) | the four articles |
 | **N, 2012 narrative** | the old 背刺 / 告密 / 出卖 story, with or without 厉娜's name | any time | `docs/transcripts/balingshangxian-2012.md` and lexicon `source_2012` |
 
@@ -72,8 +72,8 @@ rate of such errors measures the cue list. The lexicon finds candidates (recall)
 hostile comments measures precision per channel; reported counts carry both.
 
 **Order of work.**
-1. Done 2026-12-11: episode transcript, interview dates, the statements that were never made. Still open: a
-   screenshot of 厉娜's like; the first-wave sample (Yuhan agreed, 2026-12-11): s.weibo.com advanced search for
+1. Done 2026-12-11: episode transcript, interview dates, the statements that were never made. 厉娜's like
+   confirmed (Yuhan, 2026-12-11). Still open (Yuhan is doing them): the first-wave sample (Yuhan agreed, 2026-12-11): s.weibo.com advanced search for
    许飞 尚雯婕 with a time range 04-03 00:00 to 04-05 18:00, split into ranges short enough to stay under 50 pages;
    the 综合 census of #厉娜回忆超女重聚细节# for the interview week.
 2. Cue lists per channel, each checked against its anchor text; phases fixed with exact times; frozen before the
