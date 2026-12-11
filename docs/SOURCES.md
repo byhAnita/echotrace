@@ -135,6 +135,13 @@ weibo.com/1232114604/J6IL75duU, whose numeric id 4516020251243528 is the base62 
   `div.card-act li`. The first exports held only 综合 page 44 (3 posts, the oldest, including IBW3rCxK5 with
   11,502 comments; the other two have 70 and 50) and 热门 page 6 (1 post). So 综合 has 44 pages and 热门 6
   (measured as the last page reached; whether 44 is the whole hashtag or a search cap is **unverified**).
+- **Hashtag 1 census (measured, `wangpai-hashtag1-comprehensive.har` re-exported with Preserve log, 2026-12-11):**
+  all 44 综合 pages, 216 distinct posts, 14,461 comments by the cards' counts. Heavily concentrated: IBW3rCxK5 holds
+  79.5%, the top 2 88.3%, top 7 (>= 100 comments) 96.1%, top 10 (>= 50) 97.3%, top 15 (>= 20) 98.4%; 143 posts
+  have 0 comments. 144 of the 216 posts are from 2020-04-05..06; the newest is 2021-08. The posts' own text is in
+  the search HTML, so the 216 posts are already captured; only their comments need per-post HARs. Two posts say
+  their author's comments under 许飞's post were being swallowed ("一直被吞评"), a lead on the ~5,100 missing
+  comments of IBW3rCxK5 (**unverified**). Selection rule: pending Yuhan's decision.
 
 ## How GitHub Tieba crawlers do it (read, not run)
 
