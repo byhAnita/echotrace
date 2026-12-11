@@ -18,6 +18,7 @@ def test_the_shipped_pack_has_every_group_design_draft_5_4_names() -> None:
     lx = load()  # packs/lexicon.yaml, the file the analysis reads
     assert set(lx.groups) == {
         "xufei_alias", "lina_alias", "source_2012", "duo", "narrative", "shows",
+        "hostility", "identity_slur", "events",
     }  # fmt: skip
     assert XUFEI in lx.groups["xufei_alias"]
     assert lx.context_dependent and lx.context_dependent <= set(lx.terms())

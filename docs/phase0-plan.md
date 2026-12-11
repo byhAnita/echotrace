@@ -135,6 +135,7 @@ not fetched (aiotieba sends a login for them).
 
 ## Batch D — write-up
 Since 2026-12-11 a second session runs the full crawl of the sampled threads (`docs/crawl-all-plan.md`). While it runs, this session makes no requests: Batch D searches titles already held, writes the tier-1 queue, and freezes the term list and the comparison before the crawl results arrive.
+**Step 1 done 2026-12-11:** lexicon 0.2.0 (adds `hostility`, `identity_slur`, `events`) and the measures M1-M6 are frozen in `docs/coverage.md`, "Pre-registered before the crawl-all results".
 
 `docs/coverage.md` (venue × year table, term-per-year table, Wayback, Weibo, author distribution, go/no-go per H1–H5,
 proposed H2 threshold); design-draft §3/§5.4/§6.2/§12/§14 updated; decision-log rows for anything Yuhan decides;

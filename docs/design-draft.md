@@ -178,6 +178,7 @@ Stored in `packs/lexicon.yaml`, versioned. Seed terms to be curated in Phase 0:
 - CP / duo: 飞雪, 飞雪组合
 - Narrative terms: 告密, 背刺, 插刀, 出卖, 打小报告, 卖队友, 白眼狼, 二五仔, 发卖, 泄密, 私活, 律师函, 雪藏, 对号入座, 好朋友
 - Shows: 八零上线, 王牌对王牌, 后会友期, 乘风破浪, 浪姐, 歌手, 超级女声, 超女
+- Hostility, identity slurs, event cues (added in 0.2.0, 2026-12-11): general insults (`hostility`), slurs about gender expression or sexuality (`identity_slur`, counted, never quoted) and cues for the 5.3 events (`events`). The full list and the frozen crawl-all comparison are in `docs/coverage.md`.
 - **Term drift (Phase 0 task, decided 2026-12-10):** slang such as 背刺 may postdate 2012 (unverified). Before the lexicon is frozen, count each narrative term per year over the reachable corpus and record the table in `docs/coverage.md`. Counts come from the text of the sampled threads, not from search hits (D3, decided 2026-12-10): in-forum search is disallowed by robots.txt, and search ranking and page caps would bias the counts. A term that is rare before 2016 must not be the only recall path for early items, or H2 is biased toward “later”.
 - Variant handling: Traditional ↔ Simplified (OpenCC, as in Fanchive), pinyin initials, homophones (谐音), spaced or symbol-split characters.
 
@@ -490,3 +491,5 @@ Every chart: release version, coverage strip, CI, and a “what this does NOT sh
 | 2026-12-10 | Tieba route (D1) | The app API on `tiebac.baidu.com`, anonymous, with our own user agent, declaring the Android client type (10.1); Wayback snapshots as a dated cross-check and the early-years sampling frame |
 | 2026-12-10 | Weibo (D2) | Dropped from Phase 0, recorded as blocked (visitor wall); revisit in Phase 2 |
 | 2026-12-10 | Term per year (D3) | Counted in the text of sampled threads, not in search hits; `/f/search` stays off-limits (5.4) |
+| 2026-12-11 | Crawl all (P2) | Approved as tiers 1-3, run by a second session (`docs/crawl-all-plan.md`) |
+| 2026-12-11 | Hostile words | Search for hostile words as well as narrative terms: lexicon 0.2.0 and the comparison are frozen in `docs/coverage.md` before the crawl-all results |
