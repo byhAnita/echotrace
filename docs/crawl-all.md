@@ -6,18 +6,21 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **Running: C6 (tier 2, 4,000 requests, background).** Resumed after Yuhan's decisions (2026-12-12): (1) errorno
-  1989002 may be retried; (2) the have-index fix is approved. Chunks are 4,000 from here (the plan's drop-back
-  after C5 ended early).
-- Tier 1 DONE (471 of 600). Tier 2: 20,992 of 70,000 used before C6; `plan` before C6: 16,918 pages missing,
-  6 floors pending, 1 stored refusal (pb 305556560 pn12, fetched again by C6).
+- **STOPPED after C6 (2026-12-12): errorno 1989002 again; waiting for Yuhan.** Yuhan's 2026-12-12 approval
+  covered retrying the C5 refusal once; a second refusal is a stop under the plan ("approval for one instance is
+  not approval for the next"). C7 is NOT started.
+- Tier 1 DONE (471 of 600). Tier 2: 21,745 of 70,000 used (5 runs, 2 refusals). The C5 page (pb 305556560 pn12)
+  was fetched again by C6 and is good. Stored refusal now: pb 305556560 pn766 (fetched again by the next run).
+- Decision for Yuhan: (a) may 1989002 be retried every time it appears (it looks like a transient "load failed",
+  not a block: 752 good pages of the same thread came after the C5 one), or only with a fresh approval each time?
+  (b) should the crawler pause (e.g. some minutes) before retrying, which would be a script change?
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
   a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
   filter disabled. `plan` prints the count as "stored refusals". Cost: `plan` reads every pb/floor file twice
   (38.6 s for tier 2 on 2026-12-12).
-- Next: at C6's end, `summary`, update this doc, commit, then C7:
-  `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 4000` (from `backend/`).
+- Next, after Yuhan's answer: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 4000`
+  (from `backend/`); the have-index already skips the refused body.
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
@@ -98,6 +101,13 @@ Resolved 2026-12-12. Yuhan: 1989002 may be retried, and the have-index fix is ap
 in the Pick up block. After the fix, `plan --tier 2` ran (1 stored refusal, 16,918 pages missing) and
 `finish --tier 2` closed run `20261211T202209Z` (manifest sha256 in the chunk log). Chunks drop back to 4,000.
 
+## C6: stopped on a refusal again (2026-12-12)
+753 requests (run `20261212T013016Z`, 01:30:17 to 02:07:55 UTC, about 38 min), exit 3, 753 manifest lines,
+`refused.jsonl` 1 line. All 753 were `pb/page` of thread 305556560: page 12 (the C5 refusal, now a good page),
+pages 13 to 765 good, then page 766 answered errorno 1989002 ("加载数据失败"). Spacing of `fetched_at`: median
+3.001 s, mean 3.003 s, min 2.289 s, max 3.750 s; 6 gaps under 2.5 s, 0 over 10 s. `summary`: tier 2 has 5 runs,
+21,745 requests, 2 refusals. `finish --tier 2` closed the run (sha in the chunk log). Stopped for Yuhan.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -106,3 +116,4 @@ in the Pick up block. After the fix, `plan --tier 2` ran (1 stored refusal, 16,9
 | T1 | 1 | 20261211T072409Z | 471 | 0 | 1c07c92038e28f9ed0960b00152a769f94b45913c403d336e507f4aec79f9068 | 440 pages, 22 comment pages, 9 gone; tier done |
 | C4 | 2 | 20261211T074821Z | 15,000 | 0 | 0426d6af4f842f26d3631a93fdf7223e674934141edbf5a235f5cac9c0336a7f | 15,000 pages |
 | C5 | 2 | 20261211T202209Z | 1,792 | 1 | 6fd6556a9e88902d5c7e7d29f1555107b7bdcaa21b71a12e7c53c642513b1430 | stopped: errorno 1989002 on pb 305556560 pn12 |
+| C6 | 2 | 20261212T013016Z | 753 | 1 | 4f60c4fee7d8f48595eea53ae5c165bcea13089bcd7c5dc0dc333f2274b45a69 | stopped: errorno 1989002 on pb 305556560 pn766 |
