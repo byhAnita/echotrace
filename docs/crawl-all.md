@@ -6,11 +6,12 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **Running: C12 (tier 3, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
+- **Running: C13 (tier 3, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
   time", workflow, waits, script change and test all approved). See "Retry of errorno 1989002" below.
 - Tier 1 DONE (471 of 600). Tier 2 DONE after C11: 39,509 of 70,000 used (11 runs, 2 refusals, 1 retried); `plan`:
   41,120 of 41,120 pages, 3,208 floors with comments, 0 pending, 0 manifest files absent. Tier 3 before C12: 32 of
-  25,319 pages held, 25,287 missing (giants 159646669 with 12,890 pages and 720545719 with 12,429), cap 45,000.
+  25,319 pages held, 25,287 missing (giants 159646669 with 12,890 pages and 720545719 with 12,429), cap 45,000. Tier 3 after C12: 4,000 of 45,000 used (1 run, 0 refusals); left 21,287 pages,
+  0 floors with comments pending.
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
   a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
@@ -151,6 +152,10 @@ no retry. `plan --tier 2` agrees with the files on disk: 41,120 pages held, 0 mi
 0 pending, 0 manifest files absent, 3 stored refusals (fetched again; good copies held). Tier 2 total: 39,509 of
 70,000.
 
+## C12: tier 3 starts (2026-12-12)
+4,000 requests in one run (`20261212T175202Z`), exit 0: 4,000 good pages, 0 not found, no retry. Left: 21,287
+pages, 0 floors with comments pending (no floor in these 4,000 pages reported comments).
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -166,3 +171,4 @@ no retry. `plan --tier 2` agrees with the files on disk: 41,120 pages held, 0 mi
 | C9 | 2 | 20261212T093129Z | 4,000 | 0 | c6b8cd6af5edbe7e2ccc3270c9d2b708eb260dcbdffc766196ecbfd3a0fc2528 | 4,000 pages |
 | C10 | 2 | 20261212T125343Z | 4,000 | 0 | 94d50e77d7c08bac359118e2c64ecde21a036b6b5d215d4704626e9f00118060 | 4,000 pages |
 | C11 | 2 | 20261212T162036Z | 1,764 | 0 | 5346ee689c23497a06937755e22f7f17762c5bbe0d666145af12a6c4742a592f | 167 pages, 1,597 comment pages; tier done |
+| C12 | 3 | 20261212T175202Z | 4,000 | 0 | 13b472618602b975edb4860d486994cb70568db19ff88b05cc811471cd65726d | 4,000 pages |
