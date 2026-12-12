@@ -53,6 +53,13 @@ Passages about the event (the articles' other sections are about careers and are
     `2020-04-05-wuliqi-weibo-like.jpg`, `-likes.JPG`
   - "NikiWu吴立琪" shares the same 娱小梦 post into 厉娜's fan group "娜就是光芒。" (542 members at the time of the
     screenshot); a member replies "06都开始安利我娜娜了". `2020-04-05-wuliqi-weibo-lina-weibofansgroup.JPG`
+  - her profile's 微博 tab shows 呱呱每日冲浪's post of 20-4-5 (475 reposts, 648 comments, 1,752 likes): "即使被别人诋毁伤害，
+    还在粉丝群里劝粉丝不要说别人的@厉娜！真的让人暴风哭泣！（粉丝投稿）", with a crop of the fan group "娜就是光芒。(515)":
+    a member "可能是为了热搜炒作吧 当年初三小不懂 后来就没关注XF了"; 厉娜 "我们不说别人了 乖", "每个人都有自己的生存方式 和咱不一样
+    不代表对与错"; time label "43分钟前". A red caption over the screenshot, "厉娜经纪人吴立琪点赞营销号通稿'厉娜群里劝粉丝别说别人'",
+    is the screenshot maker's and covers the place where a "赞过" header would be; the like and its date are
+    **unverified**. The post is in none of our hashtag censuses. `2020-04-wuliqi-likes.jpg`
+    (from https://m.douban.com/group/topic/508358701, the same 豆瓣 topic as the fan-group crop below; Yuhan, 2026-12-12)
   - 2020-04-06 00:01, she comments 😂😂😂 under a user's post of 2020-4-5 19:19, "#厉娜#真的好漂亮，许飞站在边上就像个洗脚婢"
     (4 likes, 8 comments). `2020-04-06-wuliqi-reply.jpg`. The user is a private person; not named here.
 - **厉娜 in the fan group** "娜就是光芒。" (512-515 members; dated 04-05 by Yuhan's source, the screenshots show no date):
@@ -89,7 +96,9 @@ Transcribed by Claude from the images:
 - repo2: "蓝台剪掉了很多尴尬场面，xf好多咄咄逼人的话被剪掉，LN反击XF的话也被剪了，大致是说雯婕这么多年没有变，每次在活动现场遇到都
   会主动打招呼，尚雯婕回了LN私信，转头对XF说，为什么没有回你，因为你人品不好…… 当时可尴尬了，看到LN那段话的时候还挺解气的。"
 
-Readings (**inference**): xf = 许飞, ln/LN = 厉娜, 老大 = 尚雯婕, 蓝台 = 浙江卫视; st and gxt are probably 沈腾 and 关晓彤.
+Readings (Yuhan, 2026-12-12): xf = 许飞, ln/LN = 厉娜, 老大 = 尚雯婕, st = 沈腾, gxt = 关晓彤; 蓝台 = 浙江卫视 (**inference**).
+Both repos most likely come from 尚雯婕's fans who came to the recording to see her (Yuhan): a side in the exchange,
+not neutral witnesses. Yuhan is looking for unblurred originals.
 
 How the project treats them (Claude's design, 2026-12-12):
 1. **Not evidence of what was said at the recording.** Anonymous, undated, identities blurred, relayed by a 营销号.
