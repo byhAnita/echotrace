@@ -6,10 +6,10 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **Running: C9 (tier 2, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
+- **Running: C10 (tier 2, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
   time", workflow, waits, script change and test all approved). See "Retry of errorno 1989002" below.
-- Tier 1 DONE (471 of 600). Tier 2 after C8: 29,745 of 70,000 used (8 runs, 2 refusals, 1 retried); left after C8:
-  8,167 pages and 22 floors with comments pending (plus floors found on those pages).
+- Tier 1 DONE (471 of 600). Tier 2 after C9: 33,745 of 70,000 used (9 runs, 2 refusals, 1 retried); left after C9:
+  4,167 pages and 73 floors with comments pending (plus floors found on those pages).
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
   a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
@@ -135,6 +135,10 @@ answered errorno 1989002; the run wrote `retried.jsonl` and closed itself. After
 4,000 requests in one run (`20261212T060935Z`), exit 0: 4,000 good pages, 0 not found, no retry. `summary`:
 tier 2 has 8 runs, 29,745 requests, 2 refusals, 1 retried. Left: 8,167 pages, 22 floors with comments pending.
 
+## C9 (2026-12-12)
+4,000 requests in one run (`20261212T093129Z`), exit 0: 4,000 good pages, 0 not found, no retry. `summary`:
+tier 2 has 9 runs, 33,745 requests, 2 refusals, 1 retried. Left: 4,167 pages, 73 floors with comments pending.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -147,3 +151,4 @@ tier 2 has 8 runs, 29,745 requests, 2 refusals, 1 retried. Left: 8,167 pages, 22
 | C7 | 2 | 20261212T024108Z | 257 | 0 | ecb8d29ca140dd2195482b3c06fef6de057e7fb6182e0b554029fdce3b4198b1 | 256 pages; 1989002 on pb 305556560 pn1023, retried after 300 s |
 | C7 | 2 | 20261212T025940Z | 3,743 | 0 | 6c8af4fc52a27d5e1f05bc2b42f4b921e30b09ec59ca560eed5f8f44681fb025 | 3,743 pages (pn1023 good) |
 | C8 | 2 | 20261212T060935Z | 4,000 | 0 | bd3f2558773252fa6fe09fb94725830796ed9dd7d583f23597aeba943a271acf | 4,000 pages |
+| C9 | 2 | 20261212T093129Z | 4,000 | 0 | c6b8cd6af5edbe7e2ccc3270c9d2b708eb260dcbdffc766196ecbfd3a0fc2528 | 4,000 pages |
