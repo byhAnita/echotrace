@@ -6,17 +6,18 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **Running: C11 (tier 2, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
+- **Running: C12 (tier 3, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
   time", workflow, waits, script change and test all approved). See "Retry of errorno 1989002" below.
-- Tier 1 DONE (471 of 600). Tier 2 after C10: 37,745 of 70,000 used (10 runs, 2 refusals, 1 retried); left after C10:
-  167 pages and 1,054 floors with comments pending (plus new floor pages).
+- Tier 1 DONE (471 of 600). Tier 2 DONE after C11: 39,509 of 70,000 used (11 runs, 2 refusals, 1 retried); `plan`:
+  41,120 of 41,120 pages, 3,208 floors with comments, 0 pending, 0 manifest files absent. Tier 3 before C12: 32 of
+  25,319 pages held, 25,287 missing (giants 159646669 with 12,890 pages and 720545719 with 12,429), cap 45,000.
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
   a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
   filter disabled. `plan` prints the count as "stored refusals". Cost: `plan` reads every pb/floor file twice
   (38.6 s for tier 2 on 2026-12-12).
-- Next chunk: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 4000` (from `backend/`), then
-  `finish --tier 2` (closes the last run of the chunk; runs closed by a retry are already finished).
+- Next chunk: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 3 --cap 4000` (from `backend/`), then
+  `finish --tier 3` (closes the last run of the chunk; runs closed by a retry are already finished).
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
@@ -144,6 +145,12 @@ tier 2 has 9 runs, 33,745 requests, 2 refusals, 1 retried. Left: 4,167 pages, 73
 tier 2 has 10 runs, 37,745 requests, 2 refusals, 1 retried. Left: 167 pages, 1,054 floors with comments pending
 (the pages fetched in C10 revealed the floors).
 
+## C11: tier 2 done (2026-12-12)
+1,764 requests in one run (`20261212T162036Z`), exit 0, TIER DONE: 167 pages and 1,597 comment pages, 0 not found,
+no retry. `plan --tier 2` agrees with the files on disk: 41,120 pages held, 0 missing, 3,208 floors with comments,
+0 pending, 0 manifest files absent, 3 stored refusals (fetched again; good copies held). Tier 2 total: 39,509 of
+70,000.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -158,3 +165,4 @@ tier 2 has 10 runs, 37,745 requests, 2 refusals, 1 retried. Left: 167 pages, 1,0
 | C8 | 2 | 20261212T060935Z | 4,000 | 0 | bd3f2558773252fa6fe09fb94725830796ed9dd7d583f23597aeba943a271acf | 4,000 pages |
 | C9 | 2 | 20261212T093129Z | 4,000 | 0 | c6b8cd6af5edbe7e2ccc3270c9d2b708eb260dcbdffc766196ecbfd3a0fc2528 | 4,000 pages |
 | C10 | 2 | 20261212T125343Z | 4,000 | 0 | 94d50e77d7c08bac359118e2c64ecde21a036b6b5d215d4704626e9f00118060 | 4,000 pages |
+| C11 | 2 | 20261212T162036Z | 1,764 | 0 | 5346ee689c23497a06937755e22f7f17762c5bbe0d666145af12a6c4742a592f | 167 pages, 1,597 comment pages; tier done |
