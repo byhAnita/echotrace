@@ -3,20 +3,21 @@
 Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure helpers:
 `backend/src/echotrace/sources/tieba/crawl_index.py`.
 
-## Pick up here — 2026-12-11 (crawl session)
+## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **STOPPED, waiting for Yuhan (2026-12-11).** C5 (tier 2) stopped itself after 1,792 requests on a refusal:
-  `pb/page` for thread 305556560 page 12 answered HTTP 200 with errorno 1989002 ("加载数据失败", load failed).
-  Not 4 or 350008, so this is on the plan's stop list; not retried. Run `20261211T202209Z` is left open (not
-  finished). Tier 1 DONE (471 of 600). Tier 2: 20,992 of 70,000 used.
-- Known defect found at the stop: the refused response was saved as `pb_305556560_pn12.bin` and listed in the
-  manifest, so the have-index counts that page as held, and `plan --tier 2` now crashes parsing it (ApiError
-  1989002). The have-index and the files disagree on what is usable: also on the stop list. Proposed fix (not
-  made): keep a page whose stored body parses as an ApiError out of `Held`, with a regression test, then `plan`.
-- Decisions for Yuhan: (1) is 1989002 a transient server error (retry later) or a soft block (stop the crawl)?
-  (2) approve the have-index fix above? Then: fix, `plan --tier 2`, `finish --tier 2`, C6 at 4,000 requests (the
-  plan's drop-back for a chunk ended early): `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 4000`.
+- **Running: C6 (tier 2, 4,000 requests, background).** Resumed after Yuhan's decisions (2026-12-12): (1) errorno
+  1989002 may be retried; (2) the have-index fix is approved. Chunks are 4,000 from here (the plan's drop-back
+  after C5 ended early).
+- Tier 1 DONE (471 of 600). Tier 2: 20,992 of 70,000 used before C6; `plan` before C6: 16,918 pages missing,
+  6 floors pending, 1 stored refusal (pb 305556560 pn12, fetched again by C6).
+- Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
+  4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
+  a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
+  filter disabled. `plan` prints the count as "stored refusals". Cost: `plan` reads every pb/floor file twice
+  (38.6 s for tier 2 on 2026-12-12).
+- Next: at C6's end, `summary`, update this doc, commit, then C7:
+  `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 4000` (from `backend/`).
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
@@ -93,6 +94,10 @@ floor held. `plan --tier 2` after: pages held 22,411 of 41,120, missing 18,709; 
 mean 3.004 s, min 2.107 s, max 4.038 s; 4 gaps under 2.5 s, 0 over 10 s. `plan --tier 2` crashes on the stored
 refused page (see Pick up here); `summary`: tier 2 has 4 runs, 20,992 requests, 1 refusal.
 
+Resolved 2026-12-12. Yuhan: 1989002 may be retried, and the have-index fix is approved. The fix and its test are
+in the Pick up block. After the fix, `plan --tier 2` ran (1 stored refusal, 16,918 pages missing) and
+`finish --tier 2` closed run `20261211T202209Z` (manifest sha256 in the chunk log). Chunks drop back to 4,000.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -100,4 +105,4 @@ refused page (see Pick up here); `summary`: tier 2 has 4 runs, 20,992 requests, 
 | C3 | 2 | 20261211T040259Z | 4,000 | 0 | 5980b4d46fb03d58dd85913fcc290cdfe492bcb378a29f9d9671ee82607d7ac7 | 4,000 pages |
 | T1 | 1 | 20261211T072409Z | 471 | 0 | 1c07c92038e28f9ed0960b00152a769f94b45913c403d336e507f4aec79f9068 | 440 pages, 22 comment pages, 9 gone; tier done |
 | C4 | 2 | 20261211T074821Z | 15,000 | 0 | 0426d6af4f842f26d3631a93fdf7223e674934141edbf5a235f5cac9c0336a7f | 15,000 pages |
-| C5 | 2 | 20261211T202209Z | 1,792 | 1 | - (run left open) | stopped: errorno 1989002 on pb 305556560 pn12 |
+| C5 | 2 | 20261211T202209Z | 1,792 | 1 | 6fd6556a9e88902d5c7e7d29f1555107b7bdcaa21b71a12e7c53c642513b1430 | stopped: errorno 1989002 on pb 305556560 pn12 |

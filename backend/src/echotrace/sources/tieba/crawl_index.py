@@ -42,6 +42,13 @@ def index_files(files: Iterable[tuple[str, str]]) -> Held:
     return held
 
 
+def index_usable(files: Iterable[tuple[str, str]], refused: AbstractSet[str]) -> Held:
+    """The have-index without the locations in `refused`: stored bodies that are a refusal
+    (an errorno other than "gone"), not a page. Such a page is not held, so it is fetched
+    again, and a later good copy of it counts even though the refused one came first."""
+    return index_files((name, where) for name, where in files if where not in refused)
+
+
 def missing_pages(
     totals: Mapping[int, int | None], held: AbstractSet[Page], gone: AbstractSet[int]
 ) -> Iterator[Page]:

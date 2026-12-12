@@ -38,9 +38,11 @@ from echotrace.fetch.store import FINISHED, MANIFEST, RawRun, RawStore, RunNotFo
 from echotrace.sources.base import ParseError
 from echotrace.sources.tieba import app_api
 from echotrace.sources.tieba.crawl_index import (
+    FLOOR_RE,
+    PB_RE,
     Held,
     has_next_comment_page,
-    index_files,
+    index_usable,
     missing_pages,
     next_comment_page,
     parse_approval,
@@ -79,8 +81,9 @@ def manifests(data: Path) -> Iterable[tuple[Path, dict[str, object]]]:
             yield path.parent, json.loads(line)
 
 
-def have_index(data: Path) -> tuple[Held, int]:
-    """The have-index, and how many manifest lines point at a file that is not on disk."""
+def have_index(data: Path) -> tuple[Held, int, int]:
+    """The have-index, how many manifest lines point at a file that is not on disk, and
+    how many held files are a stored refusal (left out of the index, so fetched again)."""
     pairs, absent = [], 0
     for run_dir, entry in manifests(data):
         name = entry["file"]
@@ -88,7 +91,23 @@ def have_index(data: Path) -> tuple[Held, int]:
             if not (run_dir / name).is_file():
                 absent += 1
             pairs.append((name, str(run_dir / name)))
-    return index_files(pairs), absent
+    refused = {where for name, where in pairs if is_refused(name, Path(where))}
+    return index_usable(pairs, refused), absent, len(refused)
+
+
+def is_refused(name: str, path: Path) -> bool:
+    """Whether a stored pb or floor body is a refusal: an errorno other than "gone"."""
+    pb = PB_RE.fullmatch(name) is not None
+    if not (pb or FLOOR_RE.fullmatch(name)) or not path.is_file():
+        return False
+    try:
+        if pb:
+            app_api.parse_pb(path.read_bytes())
+        else:
+            app_api.parse_floor(path.read_bytes())
+    except app_api.ApiError as exc:
+        return exc.code not in app_api.GONE_CODES
+    return False
 
 
 def parse_pb_file(path: str) -> app_api.PbPage | None:
@@ -196,7 +215,7 @@ def counts(held: Held, st: State) -> dict[str, int]:
 
 def cmd_plan(data: Path, tier: int) -> int:
     tids, cap = tier_tids(data, tier)
-    held, absent = have_index(data)
+    held, absent, refused = have_index(data)
     st = load_state(held, tids)
     c = counts(held, st)
     print(f"tier {tier}: cap {cap}, used {used(data, tier)}")
@@ -205,6 +224,7 @@ def cmd_plan(data: Path, tier: int) -> int:
     if tier == 3:
         print("  giants: " + ", ".join(f"{t} ({st.totals[t]} pages)" for t in tids))
     print(f"  manifest files absent on disk: {absent}")
+    print(f"  stored refusals (not held, fetched again): {refused}")
     return 1 if absent else 0
 
 
@@ -218,7 +238,7 @@ def stop(run: RawRun, exc: Exception) -> int:
 
 def cmd_run(data: Path, tier: int, cap: int) -> int:
     tids, tier_cap = tier_tids(data, tier)
-    held, absent = have_index(data)
+    held, absent, _ = have_index(data)
     if absent:
         print(f"stop: {absent} manifest files absent on disk")
         return 1

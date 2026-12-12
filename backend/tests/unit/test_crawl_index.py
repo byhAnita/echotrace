@@ -5,6 +5,7 @@ from __future__ import annotations
 from echotrace.sources.tieba.crawl_index import (
     has_next_comment_page,
     index_files,
+    index_usable,
     missing_pages,
     next_comment_page,
     parse_approval,
@@ -68,3 +69,18 @@ def test_approval_needs_its_first_line() -> None:
     assert parse_approval("12\n# approved 2026-12-12 cap 5000\n") is None
     assert parse_approval("# tier 1, not approved yet\n12\n") is None
     assert parse_approval("") is None
+
+
+def test_a_refused_body_is_not_held_and_a_later_good_copy_counts() -> None:
+    # C5 (docs/crawl-all.md): errorno 1989002 was stored as pb_..._pn12.bin and counted as held.
+    files = [
+        ("pb_7_pn12.bin", "old/pb_7_pn12.bin"),
+        ("pb_7_pn13.bin", "old/pb_7_pn13.bin"),
+        ("pb_7_pn12.bin", "new/pb_7_pn12.bin"),
+        ("floor_7_9_pn1.bin", "old/floor_7_9_pn1.bin"),
+    ]
+    held = index_usable(files, {"old/pb_7_pn12.bin", "old/floor_7_9_pn1.bin"})
+    assert held.pages == {(7, 12): "new/pb_7_pn12.bin", (7, 13): "old/pb_7_pn13.bin"}
+    assert held.floors == {}
+    alone = index_usable(files[:2], {"old/pb_7_pn12.bin"})
+    assert (7, 12) in set(missing_pages({7: 13}, set(alone.pages), set()))
