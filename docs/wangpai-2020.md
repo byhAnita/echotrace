@@ -11,8 +11,8 @@ Anchor excerpts and screenshot names: `docs/transcripts/wangpai-2020.md`.
 |---|---|---|---|
 | 2020-03 | Recording. 尚雯婕 is the main guest; 厉娜, 许飞, 唐笑, 韩真真 come on stage as a surprise | 许飞's post ("3月录制"); episode | seen |
 | 2020-04-03 | Episode airs. 许飞 asks 尚雯婕 why she never replies; **厉娜 speaks for 尚雯婕** ("我一定要替雯婕说一句话"); 沈腾 and 贾玲 step in. First wave, support split (Yuhan's reading) | Yuhan's transcript of the official clip | aired text seen; "split" **unverified** |
+| 2020-04-03 23:22 | 娱小梦 relays two anonymous "repo" screenshots (names and dates blurred): unaired exchanges at the recording, incl. 厉娜 telling 许飞 "为什么没有回你，因为你人品不好" (619 comments). The cut-passage claim circulates two days before 许飞's post | her profile search; `wangpai-repo{1,2}.jpg` | relay seen; what was said at the recording **unknown** |
 | 2020-04-05, before 17:59 | 许飞's long post (since deleted); point 5 describes a **cut** passage where 厉娜 said 尚雯婕 had replied to her | screenshot; earliest hashtag post 17:59 says "许飞刚发微博" | text seen; time **unverified** |
-| 2020-04-03 23:22 | 娱小梦: "粉丝repo……厉娜还直接说许飞人品不好" (619 comments): the cut-passage claim circulates before 许飞's post | her profile search | seen |
 | 2020-04-05 | 娱小梦's post "许飞背后插刀好姐妹厉娜 是道德败坏……" in #许飞回应超女重聚尴尬# (285 comments) | the manager's screenshot | not in the hashtag's 综合 list nor in her profile search: **probably deleted** |
 | 2020-04-05 (like date not shown) | **厉娜's manager** 吴立琪 (千吉的老吴): 娱小梦's post on her profile (read as a like), and shared into 厉娜's fan group | screenshots via 豆瓣 | seen; role per 豆瓣, **unverified** |
 | 2020-04-05 (per source) | **厉娜 in her fan group**: "你们要是私下问我 我肯定使劲说" … "反正不要再在群里说别人了" | screenshot via 豆瓣 | seen; date **unverified**; private group, public only through the leak |
@@ -62,10 +62,10 @@ All by Yuhan's browser (D5); one HAR per post, 按时间, `buildComments` filter
 | Sample | What | Why | Status |
 |---|---|---|---|
 | W1 | the 40 posts with >= 20 comments in hashtags 1-3 | the main body, phases B-C | checklist ready; 1 of 40 done |
-| W2 | profile time-search (04-01..05-12) of accounts active on the event; first 娱小梦: 6 posts, 1,344 comments, checklist rows 41-46 | hashtag frame misses untagged and deleted posts | 娱小梦 done (04-01..07); which other accounts: to decide |
+| W2 | profile time-search (04-01..05-12) of (a) the accounts named in our sources and screenshots, (b) the census authors with >= 2 event posts and one in the 40; then the >= 20 rule on what turns up. List in `data/raw/weibo/wangpai-posts.md` | hashtag frame misses untagged and deleted posts | decided 2026-12-12 (Yuhan); 娱小梦 done for 04-01..07, extend to 05-12 |
 | W3 | first wave: advanced search `许飞 尚雯婕`, 04-03 00:00 to 04-05 18:00, in slices under 50 pages | phase A (stage) | Yuhan |
 | W4 | censuses (综合, Preserve log) of #厉娜谈许飞回应超女重聚# (04-06), #韩真真发文力挺尚雯婕#, #厉娜回忆超女重聚细节#, #厉娜否认炒作#, #许飞又搞事情#; then the >= 20 rule | the 厉娜-side hashtags; the interview week | Yuhan; hashtags for the other events still being looked for |
-| W5 | the podcast window: search `厉娜 相由心生`, `厉娜 两面人`, `许飞 相由心生`, 04-14 to 04-30 | channel P, and the 04-16 / 04-22 order | to decide |
+| W5 | the podcast window: search `厉娜 相由心生`, `厉娜 两面人`, `许飞 相由心生`, 04-14 to 04-30 | channel P, and who used "相由心生" when | decided 2026-12-12 (Yuhan); Yuhan |
 | — | 厉娜's fan group, the manager's comment thread (8 comments) | evidence of events, not samples: the group is private, the thread is tiny | screenshots only, no collection |
 
 ## Analysis (proposal, for discussion)
@@ -86,12 +86,18 @@ Plus **L0**: hostile to 许飞 with no link to 厉娜. A comment can carry sever
 圆场" is N and S), so channels are multi-label and the shares do not sum to 100%.
 
 "相由心生" needs care: 许飞 used it on 04-16, so after that date it can echo either side; code P only when the
-comment ties it to 厉娜 or uses another podcast cue. M and G are about people around 厉娜 or her private words; a
+comment ties it to 厉娜 or uses another podcast cue. Yuhan (2026-12-12): both sources are reliable, and 许飞 most
+likely did not take the phrase from 厉娜; it is a common idiom, so its use alone shows no link. M and G are about people around 厉娜 or her private words; a
 comment citing them links to 厉娜 but not through anything she said in public.
 
 Mapping onto design-draft 5.2: S, K, M, G, P and I are sub-codes of L1 (L1-S, L1-K, ...); N is L2, and L3 when the narrative is
 attributed to 厉娜's own statements (2012 episode, or the 2020 interview if it is cited for the narrative).
 许飞's own post also names 厉娜 (point 5, about 厉娜's words on stage), so a comment echoing that passage codes S.
+S splits in two: **S-a**, the aired part; **S-c**, the claimed cut part ("人品" said by 厉娜 to 许飞, or 厉娜 rebuking
+许飞 off-air). S-c has three public sources, none verifiable: the anonymous repos relayed on 04-03, 许飞's point 5
+(04-05), and 娱小梦's 04-05 21:08 restatement of point 5 as a direct quote. A comment cannot tell us which one its
+author saw, so S-c is coded on the claim, not the source. The show is pre-recorded and edited, so whether the line
+was said can be neither confirmed nor ruled out; the project reports what was claimed, when, not what happened.
 
 **Measures.** Per phase, by comment time (proposal 2026-12-12): A 04-03 airing to 许飞's post (04-05 ~17:50);
 B to 韩真真's post 04-06 10:56; C to 许飞's 04-16 post; D to the podcast 04-22; E to the first interview 05-06;
@@ -111,7 +117,7 @@ hostile comments measures precision per channel; reported counts carry both.
 
 **Order of work.**
 1. Done 2026-12-11..12: episode transcript, interview dates, the statements that were never made, 厉娜's like
-   (seen), Yuhan's timeline with the manager, fan-group, 04-16 and podcast events. Podcast date official (04-22). Still open: samples W2-W5
+   (seen), Yuhan's timeline with the manager, fan-group, 04-16 and podcast events. Podcast date official (04-22). W2 accounts and W5 decided (2026-12-12); repo screenshots treated as circulation evidence. Still open: samples W1-W5
    (table above); what 厉娜 said by 04-06 13:43 (#厉娜谈许飞回应超女重聚#); a public source for 吴立琪's role (Yuhan).
 2. Cue lists per channel, each checked against its anchor text; phases fixed with exact times; frozen before the
    40 HARs are read (Yuhan and Claude have already seen some comments; stated).
@@ -126,3 +132,7 @@ hostile comments measures precision per channel; reported counts carry both.
 - The sample is comments under 营销号 posts in three hashtags, not Weibo. Phase A, where S should be strongest, is
   not in it: needs #王牌对王牌# or #尚雯婕# with a time range, or the show's own post.
 - Near-identical posts and repeated comments inflate volume; count distinct authors as well as items.
+- 营销号 engagement is likely partly bought (Yuhan, 2026-12-12; **unverified**): 娱小梦's 23 posts nearly all show
+  105-136 reposts and 110-150 comments, whatever the topic. So repost and comment counts on 营销号 posts are not
+  measures of reach, and some comments may be bought. Report each measure with and without comments whose text
+  repeats verbatim across authors.

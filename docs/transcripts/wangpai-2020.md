@@ -69,12 +69,37 @@ none of them carrying hashtags 1-3. **The "许飞背后插刀好姐妹厉娜" po
 the only record. The six, with comments at export time:
 - 04-03 23:22, IBFfJBvtk, 619: "#王牌对王牌#现场比播出的更尴尬……另外附一个粉丝repo，说是尚雯婕有回厉娜私信没回许飞的！然后厉娜还直接说许飞人品不好！"
   The cut-passage claim is already in circulation on 04-03, two days before 许飞's post (her point 5 answers it).
+  The two attached screenshots are below.
 - 04-03 23:47, IBFpMwttV, 124: "#许飞 尚雯婕#简直是王牌对王牌史上最尴尬重聚"
-- 04-05 21:08, IBXegpoJc, 212: "厉娜：没有回你，是因为许飞你人品有问题！这姐太刚了！" (a quote attributed to 厉娜; no such line was aired)
+- 04-05 21:08, IBXegpoJc, 212: "厉娜：没有回你，是因为许飞你人品有问题！这姐太刚了！" Restates 许飞's point 5 (posted the
+  same day) as a direct quote of 厉娜 (Yuhan, 2026-12-12). Not in the aired episode nor in any source from 厉娜.
 - 04-06 11:34, IC2TBeL7M, 134: 韩真真 "点赞说'许飞炒作，许飞台上台下两个面孔'的微博"
 - 04-07 01:02, IC8bLlvsU, 141; 04-07 03:07, IC90xvC5r, 114 (a vote-buying claim about 2006)
 Nearly all 23 posts, on any topic, show 105-136 reposts and 110-150 comments. That is the same narrow band as the
-near-identical hashtag posts (82-105 reposts). What it means is **not established**.
+near-identical hashtag posts (82-105 reposts). Yuhan (2026-12-12): 营销号 commonly buy reposts and comments, so
+these counts are likely partly bought (**unverified**).
+
+### The two "repo" screenshots in IBFfJBvtk
+Saved by Yuhan as `wangpai-repo1.jpg` and `wangpai-repo2.jpg`. Each is a post by an account whose avatar, name and
+date 娱小梦 blurred, with her watermark. They read as audience reports from the recording ("repo" = 现场返图/report).
+Transcribed by Claude from the images:
+- repo1: "昨天我还心疼这个b来着 / 后面录到一半，全场都被xf气死。st和gxt都听不下去了。xf一直在说老大什么冠军牛逼，发私信不回。
+  老大说内向，一直把大家放在心里。xf说他们又没死之类的。场面极度尴尬。还是ln出来解围，说老大其实很好，有回复ln，没回复xf，
+  xf自己心里没数吗。后期都不知道怎么剪，本来说要延播，不知道会不会剪"
+- repo2: "蓝台剪掉了很多尴尬场面，xf好多咄咄逼人的话被剪掉，LN反击XF的话也被剪了，大致是说雯婕这么多年没有变，每次在活动现场遇到都
+  会主动打招呼，尚雯婕回了LN私信，转头对XF说，为什么没有回你，因为你人品不好…… 当时可尴尬了，看到LN那段话的时候还挺解气的。"
+
+Readings (**inference**): xf = 许飞, ln/LN = 厉娜, 老大 = 尚雯婕, 蓝台 = 浙江卫视; st and gxt are probably 沈腾 and 关晓彤.
+
+How the project treats them (Claude's design, 2026-12-12):
+1. **Not evidence of what was said at the recording.** Anonymous, undated, identities blurred, relayed by a 营销号.
+   repo1 is itself hostile to 许飞. Neither is an anchor text.
+2. **Dated evidence of circulation.** By 04-03 23:22 the claim that 厉娜 told 许飞 "因为你人品不好" off-air was public,
+   with the frame "许飞 aggressive, 厉娜 rescues the scene". That is the earliest public form of the S-c claim found.
+3. **Coding.** A comment repeating it codes S-c (`docs/wangpai-2020.md`), whatever its source. The versions differ:
+   repo1 has 厉娜 say only that 尚雯婕 replied to her and "xf自己心里没数吗"; repo2 has "因为你人品不好"; 许飞's point 5
+   has "没有回我是不是因为我人品有问题？". Cue lists use the shared core ("人品" + 厉娜 / 回复 / 私信), not one wording.
+4. **Not a sample.** Two images are not comments; they are listed with the other screenshots and not counted.
 
 ## 许飞, 2020-04-16
 Known from a media post (海虾视频, 20-4-16 11:07): 许飞 posted six black-and-white photos with "你们文化人老把'相由心生'
