@@ -134,3 +134,10 @@ Findings:
 Yuhan gave two Douban group topics (ids 506954302 and 507048750), written by 许飞's fans, which tie hostile events
 to 厉娜. Partisan by her own description; useful for dates and venues, not as evidence. Not read yet: the main
 session makes no requests until the crawl ends.
+
+## Where did the "高层 / 雪藏" version come from? (Claude, 2026-12-12)
+The 2012 episode says a friend went "to the boss" (老板面前), heard "from the company". By 2020-04-06 a comment under
+韩真真's post tells it as "2008年公司高层换了一批……许飞去跟高层说厉娜想解约……被雪藏", and the 2020-05-07 腾讯娱乐 article
+says 厉娜 "早年……曾在采访中谈及自己因'被姐妹跑到高层面前搬弄是非'而遭公司雪藏". So either another, earlier interview of
+厉娜 used 高层 and 雪藏, or the retelling drifted. Lead: search for a 厉娜 interview (2010-2019) with 高层 / 雪藏 / 解约.
+Details: `docs/transcripts/wangpai-2020.md`.

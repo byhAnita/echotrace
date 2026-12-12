@@ -29,8 +29,15 @@ This is what was aired. 许飞's post of 2020-04-05 describes a cut passage as w
 Passages about the event (the articles' other sections are about careers and are not used):
 - 韩真真 (05-06): after the show, in the group chat, 许飞 "说我们几个人在演戏"; "许飞觉得她要面对的是尚雯婕……事实就是她把这个场面给搅合了".
 - 厉娜 (05-07, video and article): backstage 许飞 asked "娜娜，待会儿我们还是站在一起吧，大家应该挺想看到我们这对老CP的"; just before the screen opened "许飞突然说，她一会儿上台要搞点什么事情", which 厉娜 took as a joke; "后来大家在群里争论的时候，我也没吱声"; "你可以发表你自己的想法，但是你不可以替代我们来发言".
+  The article's own text (the journalists', not 厉娜's) also retells the old story: "早年，厉娜曾在采访中谈及自己因'被姐妹
+  跑到高层面前搬弄是非'而遭公司雪藏的经历，但时隔多年，面对《星里话》，她却不愿再多说，只淡淡称'经历了一些事情，才能真正
+  了解一个人'", right after naming the "飞雪CP". It names no one. Its words (姐妹, 高层, 搬弄是非, 雪藏) are not the 2012
+  episode's (朋友, 老板面前); "高层" and "雪藏" already appear in a comment of 04-06 18:26 (below), a month earlier.
+  Found by Claude, 2026-12-12, while checking cues against the anchors.
 - 刘力扬 (05-08): was not there; "这回的摩擦也会过去的吧".
-- 唐笑 (05-09): her own line was edited to open the segment, so viewers took her as the one who started it; in the group chat she defended 许飞 ("如果许飞不在乎这份友情，她也不会这样做"); and, on the past: "像许飞和厉娜的矛盾，我觉得就是走得太近了". **This is the only passage in the four interviews that refers to an old 许飞-厉娜 conflict**, and it is 唐笑's, not 厉娜's.
+- 唐笑 (05-09): her own line was edited to open the segment, so viewers took her as the one who started it; in the group chat she defended 许飞 ("如果许飞不在乎这份友情，她也不会这样做"); and, on the past: "像许飞和厉娜的矛盾，我觉得就是走得太近了". This is the only passage in the four interviews where an interviewee refers to an old 许飞-厉娜 conflict, and it is
+  唐笑's, not 厉娜's. (Corrected 2026-12-12: the 厉娜 article's journalists also retell it, see above.) 唐笑 also says
+  "这不是人品的问题" of the dispute.
 
 ## Posts and likes after 许飞's post (screenshots in `data/raw/weibo/wangpai/`)
 - 艾梦萌 (06 contestant, not on stage), reply dated 4-5 23:23: "她只是不和我们来往聚会罢了，没有不合". `2020-04-05-aimengmeng-reply.jpg`
@@ -65,9 +72,40 @@ Passages about the event (the articles' other sections are about careers and are
 - **厉娜 in the fan group** "娜就是光芒。" (512-515 members; dated 04-05 by Yuhan's source, the screenshots show no date):
   "你们要是私下问我 我肯定使劲说" / "狠狠地说" / "反正不要再在群里说别人了" / "我们不说别人了 乖" / "每个人都有自己的生存方式
   和咱不一样不代表对与错" / "没少和你说". A member quotes "@厉娜:我喜欢一对一说别人坏话"; the red note "粉丝引用ln原话" is the
-  豆瓣 poster's. No one is named in the visible lines. `2020-04-05-lina-weibofansgroup.JPG`
+  豆瓣 poster's. No one is named in the visible lines. The image is three chat screenshots joined side by side
+  (Yuhan, 2026-12-12): panel 1 (512 members, no time label) holds "使劲说" ... "反正不要再在群里说别人了", circled;
+  panel 2 (512, below "以下是新消息" and "8分钟前") holds "我们不说别人了 乖" and "每个人都有自己的生存方式"; panel 3 (515)
+  holds the member's quote, circled. Which panel came first is not shown; the left-to-right order is the joiner's.
+  呱呱每日冲浪's crop shows the panel-2 lines under "43分钟前", so it is a separate capture, about 35 minutes later
+  (**inference** from the two labels). `2020-04-05-lina-weibofansgroup.JPG`
   (https://m.douban.com/group/topic/508358701). The member counts (512 -> 542) suggest 厉娜's remarks came before
   the manager's share (**inference**).
+
+## Screenshots picked by 许飞's fans (`hostile-words-providedby-xufei-fans/`, added by Yuhan 2026-12-12)
+Picked for being hostile to 许飞, so a selected set: used for cue seeds and dating, never for how common anything was.
+Commenters are private individuals (names blurred in the images) and are not named here.
+- `2020-04-6-hanzhenzhen-weibo-comments.JPG`: 韩真真's post (header: 2,028 reposts, 1.4万 comments, 29.6万 likes;
+  the earlier screenshot showed 750 / 2,480 / 4.8万, so it was taken later). Comments, with time and likes:
+  - 4-6 11:55, 4,265: "厉娜也点赞了" (**K**; dates 厉娜's like before 11:55)
+  - reply, 4-6 18:26, 1,591: "……2008年公司高层换了一批许飞去跟高层说厉娜想解约啥的，导致当年超火的厉娜被雪藏……这个事是
+    厉娜上访谈节目里说的，虽然没有指名道姓，不过一猜就知道是许飞" (**N attributed to 厉娜 = L3**). It agrees that the 2012
+    episode names no one; its details (2008, 高层换了一批, 解约, 雪藏, 通告) are not in the episode, which has only "跑到老板面前
+    去说了你什么什么" heard "从公司" (`balingshangxian-2012.md`)
+  - 4-6 12:33, 209: "厉娜点赞了哈哈……许飞真的是众人唾弃" (K)
+  - 4-6 11:38, 155: "真相了。果然不合群的还真是许飞" (before the first like comment; L0)
+  - reply, 4-6 15:57, 54: "……把她当好姐妹的被她捅刀子，不搭理她的也被想尽办法踩" (N, no 厉娜 name: L2)
+  - 4-6 17:14, 8: "听说是xf去ln的高层说她坏话，导致她后来没工作被雪藏" (N with 厉娜: L2; "听说", no source named)
+  - 4-8 00:20, 3: "……难道不是许飞一意孤行在台上胡说八道让所有人尴尬……" (L0-o and N in one comment)
+- `dont-know-where-this-from.JPG` (source unknown to Yuhan): a collage of the same thread ("厉娜也点赞了" at 4,263, so a
+  slightly earlier capture), with red underlines and a caption "扇动翅膀都快扇冒烟了吧" (the maker's framing). Adds
+  4-6 21:16 "现在的厉娜已经不计前嫌了，不然也不会一起去王牌，只能说厉娜大度！" and a reply "许飞做人太不行了 去吃一下
+  超女的瓜吧 她当时和厉娜还是好姐妹呢" (N).
+- `2020-04-22-lina-ximayv-podcast-comments.JPG`: two comments under the 喜马拉雅 episode, both 2020-04-22, at audio
+  09:31 "对，离那种小人远一点" and 03:07 "不允许搬弄是非人跟娜娜做朋友" (P cues). Neither names 许飞: under the podcast the
+  target is implied, not said (see "unnamed target" in `docs/wangpai-cues.md`).
+- `2020-05-07-xinlangyule.JPG` (via 豆瓣): 新浪娱乐, 20-5-7, "#厉娜回忆超女重聚细节# 近日，@厉娜 在采访中回忆了06超女重聚当天
+  的细节……'大家应该挺想看到我们这对老CP的'……许飞突然说，她一会儿上台要搞点什么事情" (1,210 reposts, 7,655 comments,
+  21.6万 likes). The post itself is a news relay, not hostile; its comments are the I-channel target (row 48).
 
 ## 娱小梦's posts, 2020-04-01..07 (profile search, `data/raw/weibo/post_yuxiaomeng.har`, 2026-12-12)
 Account 娱小梦, uid 5851174514. Her profile's time search (04-01 06:00 to 04-07 06:00) returns 23 posts, 6 about the event,

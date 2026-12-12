@@ -14,18 +14,20 @@ Anchor excerpts and screenshot names: `docs/transcripts/wangpai-2020.md`.
 | 2020-04-03 23:22 | 娱小梦 relays two anonymous "repo" screenshots (names and dates blurred): unaired exchanges at the recording, incl. 厉娜 telling 许飞 "为什么没有回你，因为你人品不好" (619 comments). The cut-passage claim circulates two days before 许飞's post | her profile search; `wangpai-repo{1,2}.jpg` | relay seen; what was said at the recording **unknown** |
 | 2020-04-05, before 17:59 | 许飞's long post (since deleted); point 5 describes a **cut** passage where 厉娜 said 尚雯婕 had replied to her | screenshot; earliest hashtag post 17:59 says "许飞刚发微博" | text seen; time **unverified** |
 | 2020-04-05 | 娱小梦's post "许飞背后插刀好姐妹厉娜 是道德败坏……" in #许飞回应超女重聚尴尬# (285 comments) | the manager's screenshot | not in the hashtag's 综合 list nor in her profile search: **probably deleted** |
-| 2020-04-05 (like date not shown) | **厉娜's manager** 吴立琪 (千吉的老吴): 娱小梦's post on her profile (read as a like), and shared into 厉娜's fan group | screenshots via 豆瓣 | seen; role per 豆瓣, **unverified** |
-| 2020-04-05 (per source) | **厉娜 in her fan group**: "你们要是私下问我 我肯定使劲说" … "反正不要再在群里说别人了" | screenshot via 豆瓣 | seen; date **unverified**; private group, public only through the leak |
+| 2020-04-05 (like date not shown) | **厉娜's manager** 吴立琪 (千吉的老吴): 娱小梦's post on her profile (read as a like), and shared into 厉娜's fan group | screenshots via 豆瓣 | seen; role per 豆瓣, **unverified**; no source in the timeline shows a "赞过" header for this or 呱呱's post, only the posts on her profile (Yuhan checked all, 2026-12-12) |
+| 2020-04-05 (per source) | **厉娜 in her fan group**: "你们要是私下问我 我肯定使劲说" … "反正不要再在群里说别人了" … "我们不说别人了 乖". The 豆瓣 image is three chat screenshots joined side by side (Yuhan, 2026-12-12); their order is the joiner's, not shown by the app | screenshot via 豆瓣 | seen; date **unverified**; private group, public only through the leak |
 | 2020-04-05 (post date; time not shown) | 营销号 **呱呱每日冲浪** posts a crop of the same group chat ("粉丝投稿"), showing only 厉娜's "我们不说别人了 乖" and "每个人都有自己的生存方式……": "即使被别人诋毁伤害，还在粉丝群里劝粉丝不要说别人的@厉娜！" (648 comments). Not in our hashtag censuses. 吴立琪's profile shows it, captioned as her like by whoever made the screenshot | screenshot via 豆瓣 (https://m.douban.com/group/topic/508358701, the topic that also carries the fan-group crop); `2020-04-wuliqi-likes.jpg` | post seen; like and its date **unverified** |
 | 2020-04-05 23:23 | 艾梦萌 (not on stage) replies: "没有不合" | screenshot | seen |
 | 2020-04-06 00:01 | 吴立琪 comments 😂😂😂 under a user's post "许飞站在边上就像个洗脚婢" (04-05 19:19) | screenshot via 豆瓣 | seen |
 | 2020-04-06 10:56 | 韩真真's post (public) | https://weibo.com/detail/4490666480990767 | seen |
 | 2020-04-06 | **厉娜 likes 韩真真's post**; 韩真真 likes 诸琴暨's hostile post (17:10) | 厉娜's profile, "她刚刚赞过的微博"; 营销号 reports | **seen** |
+| 2020-04-06, by 11:55 | A comment under 韩真真's post: "厉娜也点赞了" (11:55, ~4,265 likes). Dates 厉娜's like between the post (10:56) and 11:55 | two screenshots from 许飞's fans (`hostile-words-providedby-xufei-fans/`) | seen; Weibo comments cannot be edited, so the bound holds if the time label is real |
 | 2020-04-06 13:43 | Hashtag **#厉娜谈许飞回应超女重聚#** in use: some statement by 厉娜 by then | two posts in our census | what she said **unknown** |
 | 2020-04 (day unknown) | 孔潇一 (尚雯婕's producer) posts | screenshot ("今天 05:41") | day **unverified** |
 | 2020-04-16 | 许飞 posts photos: "你们文化人老把'相由心生'挂嘴上……我心做错了啥？" | media post (海虾视频 11:07) | seen |
 | 2020-04-22 | **厉娜's podcast** (喜马拉雅《超级喜欢Ta》): "两面人……搬弄是非……不背叛……相由心生", no name said | official 喜马拉雅 episode (https://xima.tv/1_eAmkvV); AI subtitles from a backup | seen; released after 许飞's 04-16 "相由心生" |
 | none found | Any statement by 尚雯婕 or her studio; any post by 韩真真's manager | Yuhan's search across platforms | absent as far as searched |
+| 2020-05-07 | 新浪娱乐 posts #厉娜回忆超女重聚细节# (the 老CP and "搞点什么事情" lines; 1,210 reposts, 7,655 comments, 21.6万 likes). Not in the 40 | screenshot via 豆瓣 (watermark), `hostile-words-providedby-xufei-fans/2020-05-07-xinlangyule.JPG` | seen; URL not yet found |
 | 2020-05-06..09 | 腾讯娱乐 interviews: 韩真真 05-06, **厉娜 05-07**, 刘力扬 05-08, 唐笑 05-09 (唐笑 mentions "许飞和厉娜的矛盾"). Hashtags #厉娜回忆超女重聚细节#, #厉娜否认炒作#, #许飞又搞事情# seen in 05-07 posts | article dates | seen |
 
 ## The Weibo sample (measured 2026-12-11)
@@ -63,9 +65,10 @@ All by Yuhan's browser (D5); one HAR per post, 按时间, `buildComments` filter
 | Sample | What | Why | Status |
 |---|---|---|---|
 | W1 | the 40 posts with >= 20 comments in hashtags 1-3 | the main body, phases B-C | checklist ready; 1 of 40 done |
-| W2 | profile time-search (04-01..05-12) of (a) the accounts named in our sources and screenshots (incl. 呱呱每日冲浪), (b) the census authors with >= 2 event posts and one in the 40; then the >= 20 rule on what turns up. List in `data/raw/weibo/wangpai-posts.md` | hashtag frame misses untagged and deleted posts | decided 2026-12-12 (Yuhan); 娱小梦 done for 04-01..07, extend to 05-12 |
+| W2 | profile time-search (04-01..05-12) of (a) the accounts named in our sources and screenshots (incl. 呱呱每日冲浪), (b) the census authors with >= 2 event posts and one in the 40; then the >= 20 rule on what turns up. List in `data/raw/weibo/wangpai-posts.md` | hashtag frame misses untagged and deleted posts | decided 2026-12-12 (Yuhan); 娱小梦 done for 04-01..07, extend to 05-12. Extended (Yuhan, 2026-12-12): every account that published a post shown in any of our screenshots (e.g. 新浪娱乐's 05-07 post); private commenters are not searched |
 | W3 | first wave: advanced search `许飞 尚雯婕`, 04-03 00:00 to 04-05 18:00, in slices under 50 pages | phase A (stage) | Yuhan |
 | W4 | censuses (综合, Preserve log) of #厉娜谈许飞回应超女重聚# (04-06), #韩真真发文力挺尚雯婕#, #厉娜回忆超女重聚细节#, #厉娜否认炒作#, #许飞又搞事情#; then the >= 20 rule | the 厉娜-side hashtags; the interview week | Yuhan; hashtags for the other events still being looked for |
+| W6 | other platforms (after Weibo): comments on the 喜马拉雅 podcast episode, on the 4 腾讯娱乐 interview articles, and on the popular 豆瓣 topics that carry our screenshots | the same hostility off Weibo; how each source was received | proposed 2026-12-12 (Yuhan); Claude checks each site's robots.txt and terms first; by hand where automated access is not allowed |
 | W5 | the podcast window: search `厉娜 相由心生`, `厉娜 两面人`, `许飞 相由心生`, 04-14 to 04-30 | channel P, and who used "相由心生" when | decided 2026-12-12 (Yuhan); Yuhan |
 | — | 厉娜's fan group, the manager's comment thread (8 comments) | evidence of events, not samples: the group is private, the thread is tiny | screenshots only, no collection |
 
@@ -120,14 +123,23 @@ measured mainly in posts about the interviews (hashtag #厉娜回忆超女重聚
 rate of such errors measures the cue list. The lexicon finds candidates (recall); a seeded hand-coded sample of
 hostile comments measures precision per channel; reported counts carry both.
 
+**Every source gets its reception recorded (Yuhan, 2026-12-12).** For each screenshot or source in the timeline, we also
+collect how it was received where that is public: the comments under the post (W1/W2), the replies on the 豆瓣 topic
+that carried it (W6). A source is used together with its reception, not alone.
+
 **Source position (Yuhan, 2026-12-12).** The screenshots of 厉娜's side reached us mostly through 豆瓣 group posts by
 neutral or 许飞-sympathetic posters; the repo screenshots come from 尚雯婕's fans at the recording (Yuhan's reading);
 许飞's own posts are deleted or follower-only, so her side also reaches us through others. The project does not hide
 this; it answers it by collecting every public, available and popular source whatever its position, and by these
 rules: record who made each screenshot and where it was found; the captions and red notes on a screenshot are the
 poster's framing, not data ("营销号通稿", "粉丝引用ln原话"); use a screenshot only for what is visible in it; where
-two crops of one item exist, show both. Example: of the same fan-group chat, the 豆瓣 crop shows "你们要是私下问我
-我肯定使劲说", the 呱呱每日冲浪 crop shows only the lines asking fans to stop.
+two crops of one item exist, show both. Example: of the same fan-group chat, the 豆瓣 image joins three screenshots and circles "你们要是私下问我
+我肯定使劲说"; the 呱呱每日冲浪 crop ("粉丝投稿") shows only the lines asking fans to stop. The folder
+`hostile-words-providedby-xufei-fans/` holds comments picked by 许飞's fans for being hostile: good cue seeds and
+dating evidence, but a picked set, so never a measure of how common anything was.
+
+**Inferences used as collection hints, not evidence (Yuhan, 2026-12-12).** 厉娜's fan-group remarks on 04-05 suggest
+the dispute was already live after the 04-03 airing, though maybe not yet hot; that only tells W3 where to look.
 
 **Order of work.**
 1. Done 2026-12-11..12: episode transcript, interview dates, the statements that were never made, 厉娜's like
@@ -141,12 +153,19 @@ two crops of one item exist, show both. Example: of the same fan-group chat, the
 
 | Yuhan (browser, by hand) | Claude (offline, in the repo) |
 |---|---|
-| W1: the 40 post HARs (1 done) and row 47 | `har` on each HAR as it lands; counts into the checklist |
-| W2: profile searches (list in `wangpai-posts.md`), 娱小梦 to 05-12, 呱呱每日冲浪 | event posts found -> new rows, >= 20 rule |
+| W1: the 40 post HARs (1 done), row 47 and row 48 | `har` on each HAR as it lands; counts into the checklist |
+| W2: profile searches (list in `wangpai-posts.md`), 娱小梦 to 05-12, 呱呱每日冲浪 (tests suspicion 4 below) | event posts found -> new rows, >= 20 rule |
 | W3, W4, W5 searches | cue lists per channel (incl. S-c core, L0-o) checked against the anchors |
 | unblurred originals of the repo screenshots, if they exist | exact phase times, for Yuhan's sign-off; then freeze |
 | a public source for 吴立琪's role | lexicon pass, seeded hand-coding sample, tables |
 | sign-off on cue lists and phases; hand-coding with Claude | flag anything odd in the data as it comes in |
+| W6 later, by hand where needed | robots.txt and terms for 喜马拉雅, 微信 articles, 豆瓣 before W6 |
+
+Cue lists and phase times, draft for sign-off: `docs/wangpai-cues.md`.
+
+**Open suspicions (2026-12-12, to test, not findings).** (4) The two 营销号 posts surfaced by the manager's screenshots
+are both missing from our censuses; if posts on 厉娜's side were deleted more often, M is undercounted. The 呱呱
+profile search tests it. (5) Phase A should be mostly L0-o, since no S-c claim is public before 04-03 23:22; W3 tests it.
 
 **Limits to state with any result.**
 - A channel is counted only when the comment says it. A commenter moved by the 2012 story who does not mention it
