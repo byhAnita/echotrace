@@ -38,7 +38,43 @@ Passages about the event (the articles' other sections are about careers and are
 - 诸琴暨 (verified account), 4-6 17:10, #韩真真发文力挺尚雯婕#: a post hostile to 许飞 ending "做人，不能太许飞了！"; the screenshot's header says 韩真真 liked it ("她1小时前赞过的微博"). `2020-04-06-zhuqinji-weibo.jpg`
 - 诸琴暨, a repost of 韩真真's post ("不得不说，许飞为了炒作，真是不择手段……连最大气的谭维维都看不下去了……这个第六名了吧"), shown on a "她的赞" page. Yuhan (2026-12-11): this page is **厉娜's** likes, taken from her homepage. The screenshot itself does not show whose page it is, and what it shows liked is 诸琴暨's repost (2 reposts, 37 comments, 205 likes), with 韩真真's post quoted inside it. `2020-04-06-zhuqinji-forward-of-hanzhenzhen.jpg`
 - 孔潇一 (尚雯婕's producer, per Yuhan), dated "今天 05:41" (the day is not shown): "据我所知尚除了工作就是工作，无社交……难看！". `2020-04-xx-kongxiaoyi-weibo.jpg`
-- 厉娜's like: **confirmed** (Yuhan, 2026-12-11), from the "她的赞" screenshot above plus several 营销号 posts that
-  reported "厉娜 liked 韩真真's post". Open: whether 厉娜 liked 韩真真's original post, 诸琴暨's repost, or both. The
-  screenshot shows only the repost, which also attacks 许飞 in its own words.
+- 厉娜's like of **韩真真's original post: seen** (2026-12-12). The screenshot is 厉娜's profile (header "厉娜", 微博 tab),
+  section "她刚刚赞过的微博", showing 韩真真's post "参加王牌节目前，我其实很疑虑自己这个身材……" dated "1小时前". Also
+  reported by several 营销号 (Yuhan). `2020-04-06-lina-likes.jpg` (from https://www.douban.com/group/topic/506839404)
+- Whose "她的赞" page shows 诸琴暨's repost (above) is still not shown in that screenshot.
+
+## 厉娜's side, 2020-04-05..06 (screenshots via 豆瓣 group posts; Yuhan's timeline `wangpai-timeline.json`)
+- **厉娜's manager** 吴立琪 (Weibo 千吉的老吴; shown in the fan group as "NikiWu吴立琪"; the role is per the 豆瓣 posts,
+  **unverified** by us):
+  - his profile's 微博 tab shows 娱小梦's post of 20-4-5 (139 reposts, 285 comments, 2,317 likes): "许飞背后插刀好姐妹厉娜
+    是道德败坏；……无端指责攻击尚雯婕……您就是不配，什么都不配！@许飞 #许飞回应超女重聚尴尬#". Yuhan's timeline reads it
+    as his like; the screenshot has no "赞过" header in view, and the date of the like is not shown.
+    `2020-04-05-wuliqi-weibo-like.jpg`, `-likes.JPG`
+  - "NikiWu吴立琪" shares the same 娱小梦 post into 厉娜's fan group "娜就是光芒。" (542 members at the time of the
+    screenshot); a member replies "06都开始安利我娜娜了". `2020-04-05-wuliqi-weibo-lina-weibofansgroup.JPG`
+  - 2020-04-06 00:01, he comments 😂😂😂 under a user's post of 2020-4-5 19:19, "#厉娜#真的好漂亮，许飞站在边上就像个洗脚婢"
+    (4 likes, 8 comments). `2020-04-06-wuliqi-reply.jpg`. The user is a private person; not named here.
+- **厉娜 in the fan group** "娜就是光芒。" (512-515 members; dated 04-05 by Yuhan's source, the screenshots show no date):
+  "你们要是私下问我 我肯定使劲说" / "狠狠地说" / "反正不要再在群里说别人了" / "我们不说别人了 乖" / "每个人都有自己的生存方式
+  和咱不一样不代表对与错" / "没少和你说". A member quotes "@厉娜:我喜欢一对一说别人坏话"; the red note "粉丝引用ln原话" is the
+  豆瓣 poster's. No one is named in the visible lines. `2020-04-05-lina-weibofansgroup.JPG`
+  (https://m.douban.com/group/topic/508358701). The member counts (512 -> 542) suggest 厉娜's remarks came before
+  the manager's share (**inference**).
+
+## 许飞, 2020-04-16
+Known from a media post (海虾视频, 20-4-16 11:07): 许飞 posted six black-and-white photos with "你们文化人老把'相由心生'
+挂嘴上，那么问题来了，我心做错了啥？要遭受这样的惩罚？" `2020-04-16-xufei-weibo.jpg`
+
+## 厉娜's podcast (喜马拉雅《超级喜欢Ta》, dated 2020-04-22 by Yuhan's source)
+Source: a backup upload, https://bili2233.cn/NA8KlE4; AI subtitles `2020-04-22-lina-boke-ai-subtitles.json`
+(258 lines, 697 s; the host's questions are mostly not in the subtitles). The host opens with "因为某档电视节目有关于06年的
+那场比赛". The passage (about 516-582 s):
+- "最近这段时间嘛 大家都在吃我们06年的瓜……"
+- "我其实很不喜欢那种两面人 就是在背后乱嚼舌根 搬弄是非啊 然后没原则没底线的"
+- "我觉得相互尊重吧……相互支持和鼓励 不背叛"
+- "我觉得相貌这个东西只要打扮好了 就不会有不美的 但是内在……我一直相信相由心生 作为一个艺人……要内外兼修才有艺德"
+
+No name is said. **Order to check:** 许飞's "相由心生" post (04-16) comes six days *before* the podcast's date (04-22).
+Either the episode was released or clipped earlier than 04-22, or the phrase reached 许飞 from somewhere else. The
+podcast's own release date on 喜马拉雅 is **unverified**.
 - Not found by Yuhan's search across platforms: any statement by 尚雯婕 or her studio, and any post by 韩真真's manager.

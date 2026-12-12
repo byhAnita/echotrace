@@ -2,7 +2,7 @@
 
 ## Pick up here — 2026-12-11 (Weibo crawler built and piloted; the Tieba crawl-all session runs in parallel)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
-  up to `e37b624`. `main` is not on the remote.
+  up to `9181150`. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests to Baidu. This session (on
   `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. **Weibo is allowed in parallel**
@@ -26,7 +26,7 @@
   kind, base64, raw_path).
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's and Weibo's terms on automated access; what
   the 22 uncounted comments of the pilot post are; which of the three XHR headers Weibo needs; what the ~5,100 comments missing from both lists of IBW3rCxK5 are.
-- **王牌 2020 (`docs/wangpai-2020.md`):** 3 hashtag censuses (596 posts); rule >= 20 comments gives 40 posts, folders
+- **王牌 2020 (`docs/wangpai-2020.md`):** Yuhan's timeline (`data/raw/weibo/wangpai/wangpai-timeline.json`) adds the manager, fan-group, 04-16 and podcast events; collection plan W1-W5 and channels S/K/M/G/P/I/N there (2026-12-12). 3 hashtag censuses (596 posts); rule >= 20 comments gives 40 posts, folders
   and checklist in `data/raw/weibo/` (`wangpai-posts.md`). Timeline and an analysis proposal (L1a/L1b split, phases)
   are under discussion with Yuhan, not pre-registered. Hashtag 3 likely hit a 50-page cap.
 - Weibo app API (`api.weibo.cn`) checked 2026-12-11: it needs a signed request ("校验参数不存在"), not pursued; D5 stands (`docs/SOURCES.md`).
