@@ -41,18 +41,19 @@ Passages about the event (the articles' other sections are about careers and are
 - 厉娜's like of **韩真真's original post: seen** (2026-12-12). The screenshot is 厉娜's profile (header "厉娜", 微博 tab),
   section "她刚刚赞过的微博", showing 韩真真's post "参加王牌节目前，我其实很疑虑自己这个身材……" dated "1小时前". Also
   reported by several 营销号 (Yuhan). `2020-04-06-lina-likes.jpg` (from https://www.douban.com/group/topic/506839404)
+- Not found by Yuhan's search across platforms: any statement by 尚雯婕 or her studio, and any post by 韩真真's manager.
 - Whose "她的赞" page shows 诸琴暨's repost (above) is still not shown in that screenshot.
 
 ## 厉娜's side, 2020-04-05..06 (screenshots via 豆瓣 group posts; Yuhan's timeline `wangpai-timeline.json`)
 - **厉娜's manager** 吴立琪 (Weibo 千吉的老吴; shown in the fan group as "NikiWu吴立琪"; the role is per the 豆瓣 posts,
   **unverified** by us):
-  - his profile's 微博 tab shows 娱小梦's post of 20-4-5 (139 reposts, 285 comments, 2,317 likes): "许飞背后插刀好姐妹厉娜
+  - her profile's 微博 tab shows 娱小梦's post of 20-4-5 (139 reposts, 285 comments, 2,317 likes): "许飞背后插刀好姐妹厉娜
     是道德败坏；……无端指责攻击尚雯婕……您就是不配，什么都不配！@许飞 #许飞回应超女重聚尴尬#". Yuhan's timeline reads it
-    as his like; the screenshot has no "赞过" header in view, and the date of the like is not shown.
+    as her like; the screenshot has no "赞过" header in view, and the date of the like is not shown.
     `2020-04-05-wuliqi-weibo-like.jpg`, `-likes.JPG`
   - "NikiWu吴立琪" shares the same 娱小梦 post into 厉娜's fan group "娜就是光芒。" (542 members at the time of the
     screenshot); a member replies "06都开始安利我娜娜了". `2020-04-05-wuliqi-weibo-lina-weibofansgroup.JPG`
-  - 2020-04-06 00:01, he comments 😂😂😂 under a user's post of 2020-4-5 19:19, "#厉娜#真的好漂亮，许飞站在边上就像个洗脚婢"
+  - 2020-04-06 00:01, she comments 😂😂😂 under a user's post of 2020-4-5 19:19, "#厉娜#真的好漂亮，许飞站在边上就像个洗脚婢"
     (4 likes, 8 comments). `2020-04-06-wuliqi-reply.jpg`. The user is a private person; not named here.
 - **厉娜 in the fan group** "娜就是光芒。" (512-515 members; dated 04-05 by Yuhan's source, the screenshots show no date):
   "你们要是私下问我 我肯定使劲说" / "狠狠地说" / "反正不要再在群里说别人了" / "我们不说别人了 乖" / "每个人都有自己的生存方式
@@ -61,12 +62,27 @@ Passages about the event (the articles' other sections are about careers and are
   (https://m.douban.com/group/topic/508358701). The member counts (512 -> 542) suggest 厉娜's remarks came before
   the manager's share (**inference**).
 
+## 娱小梦's posts, 2020-04-01..07 (profile search, `data/raw/weibo/post_yuxiaomeng.har`, 2026-12-12)
+Account 娱小梦, uid 5851174514. Her profile's time search (04-01 06:00 to 04-07 06:00) returns 23 posts, 6 about the event,
+none of them carrying hashtags 1-3. **The "许飞背后插刀好姐妹厉娜" post is not among them**, so it is probably deleted
+(a profile search could also hide it; **unverified**). Its 285 comments are then lost; the manager's screenshot is
+the only record. The six, with comments at export time:
+- 04-03 23:22, IBFfJBvtk, 619: "#王牌对王牌#现场比播出的更尴尬……另外附一个粉丝repo，说是尚雯婕有回厉娜私信没回许飞的！然后厉娜还直接说许飞人品不好！"
+  The cut-passage claim is already in circulation on 04-03, two days before 许飞's post (her point 5 answers it).
+- 04-03 23:47, IBFpMwttV, 124: "#许飞 尚雯婕#简直是王牌对王牌史上最尴尬重聚"
+- 04-05 21:08, IBXegpoJc, 212: "厉娜：没有回你，是因为许飞你人品有问题！这姐太刚了！" (a quote attributed to 厉娜; no such line was aired)
+- 04-06 11:34, IC2TBeL7M, 134: 韩真真 "点赞说'许飞炒作，许飞台上台下两个面孔'的微博"
+- 04-07 01:02, IC8bLlvsU, 141; 04-07 03:07, IC90xvC5r, 114 (a vote-buying claim about 2006)
+Nearly all 23 posts, on any topic, show 105-136 reposts and 110-150 comments. That is the same narrow band as the
+near-identical hashtag posts (82-105 reposts). What it means is **not established**.
+
 ## 许飞, 2020-04-16
 Known from a media post (海虾视频, 20-4-16 11:07): 许飞 posted six black-and-white photos with "你们文化人老把'相由心生'
 挂嘴上，那么问题来了，我心做错了啥？要遭受这样的惩罚？" `2020-04-16-xufei-weibo.jpg`
 
-## 厉娜's podcast (喜马拉雅《超级喜欢Ta》, dated 2020-04-22 by Yuhan's source)
-Source: a backup upload, https://bili2233.cn/NA8KlE4; AI subtitles `2020-04-22-lina-boke-ai-subtitles.json`
+## 厉娜's podcast (喜马拉雅《超级喜欢Ta》, released 2020-04-22)
+Source: the official 喜马拉雅 episode, https://xima.tv/1_eAmkvV (title 《搬弄是非的人不会成为我的朋友》; date per Yuhan,
+2026-12-12); a backup upload, https://bili2233.cn/NA8KlE4, gave the AI subtitles `2020-04-22-lina-boke-ai-subtitles.json`
 (258 lines, 697 s; the host's questions are mostly not in the subtitles). The host opens with "因为某档电视节目有关于06年的
 那场比赛". The passage (about 516-582 s):
 - "最近这段时间嘛 大家都在吃我们06年的瓜……"
@@ -74,7 +90,6 @@ Source: a backup upload, https://bili2233.cn/NA8KlE4; AI subtitles `2020-04-22-l
 - "我觉得相互尊重吧……相互支持和鼓励 不背叛"
 - "我觉得相貌这个东西只要打扮好了 就不会有不美的 但是内在……我一直相信相由心生 作为一个艺人……要内外兼修才有艺德"
 
-No name is said. **Order to check:** 许飞's "相由心生" post (04-16) comes six days *before* the podcast's date (04-22).
-Either the episode was released or clipped earlier than 04-22, or the phrase reached 许飞 from somewhere else. The
-podcast's own release date on 喜马拉雅 is **unverified**.
-- Not found by Yuhan's search across platforms: any statement by 尚雯婕 or her studio, and any post by 韩真真's manager.
+No name is said. **Order:** 许飞's "相由心生" post (04-16) comes six days *before* the podcast's release (04-22), and
+许飞 speaks of others who "老把'相由心生'挂嘴上". So either 厉娜 or someone else used the phrase in public before 04-16
+(not found yet), or 厉娜's line on 04-22 picks up 许飞's. The recording date is unknown.

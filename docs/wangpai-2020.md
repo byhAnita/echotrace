@@ -12,8 +12,9 @@ Anchor excerpts and screenshot names: `docs/transcripts/wangpai-2020.md`.
 | 2020-03 | Recording. 尚雯婕 is the main guest; 厉娜, 许飞, 唐笑, 韩真真 come on stage as a surprise | 许飞's post ("3月录制"); episode | seen |
 | 2020-04-03 | Episode airs. 许飞 asks 尚雯婕 why she never replies; **厉娜 speaks for 尚雯婕** ("我一定要替雯婕说一句话"); 沈腾 and 贾玲 step in. First wave, support split (Yuhan's reading) | Yuhan's transcript of the official clip | aired text seen; "split" **unverified** |
 | 2020-04-05, before 17:59 | 许飞's long post (since deleted); point 5 describes a **cut** passage where 厉娜 said 尚雯婕 had replied to her | screenshot; earliest hashtag post 17:59 says "许飞刚发微博" | text seen; time **unverified** |
-| 2020-04-05 | 娱小梦's post "许飞背后插刀好姐妹厉娜 是道德败坏……" in #许飞回应超女重聚尴尬# (285 comments). **Not in that hashtag's 综合 list** we exported | screenshot | post seen; link **missing** |
-| 2020-04-05 (like date not shown) | **厉娜's manager** 吴立琪 (千吉的老吴): 娱小梦's post on his profile (read as a like), and shared into 厉娜's fan group | screenshots via 豆瓣 | seen; role per 豆瓣, **unverified** |
+| 2020-04-03 23:22 | 娱小梦: "粉丝repo……厉娜还直接说许飞人品不好" (619 comments): the cut-passage claim circulates before 许飞's post | her profile search | seen |
+| 2020-04-05 | 娱小梦's post "许飞背后插刀好姐妹厉娜 是道德败坏……" in #许飞回应超女重聚尴尬# (285 comments) | the manager's screenshot | not in the hashtag's 综合 list nor in her profile search: **probably deleted** |
+| 2020-04-05 (like date not shown) | **厉娜's manager** 吴立琪 (千吉的老吴): 娱小梦's post on her profile (read as a like), and shared into 厉娜's fan group | screenshots via 豆瓣 | seen; role per 豆瓣, **unverified** |
 | 2020-04-05 (per source) | **厉娜 in her fan group**: "你们要是私下问我 我肯定使劲说" … "反正不要再在群里说别人了" | screenshot via 豆瓣 | seen; date **unverified**; private group, public only through the leak |
 | 2020-04-05 23:23 | 艾梦萌 (not on stage) replies: "没有不合" | screenshot | seen |
 | 2020-04-06 00:01 | 吴立琪 comments 😂😂😂 under a user's post "许飞站在边上就像个洗脚婢" (04-05 19:19) | screenshot via 豆瓣 | seen |
@@ -22,7 +23,7 @@ Anchor excerpts and screenshot names: `docs/transcripts/wangpai-2020.md`.
 | 2020-04-06 13:43 | Hashtag **#厉娜谈许飞回应超女重聚#** in use: some statement by 厉娜 by then | two posts in our census | what she said **unknown** |
 | 2020-04 (day unknown) | 孔潇一 (尚雯婕's producer) posts | screenshot ("今天 05:41") | day **unverified** |
 | 2020-04-16 | 许飞 posts photos: "你们文化人老把'相由心生'挂嘴上……我心做错了啥？" | media post (海虾视频 11:07) | seen |
-| 2020-04-22 | **厉娜's podcast** (喜马拉雅《超级喜欢Ta》): "两面人……搬弄是非……不背叛……相由心生", no name said | backup upload, AI subtitles | text seen; release date **unverified** (it follows 许飞's 04-16 "相由心生") |
+| 2020-04-22 | **厉娜's podcast** (喜马拉雅《超级喜欢Ta》): "两面人……搬弄是非……不背叛……相由心生", no name said | official 喜马拉雅 episode (https://xima.tv/1_eAmkvV); AI subtitles from a backup | seen; released after 许飞's 04-16 "相由心生" |
 | none found | Any statement by 尚雯婕 or her studio; any post by 韩真真's manager | Yuhan's search across platforms | absent as far as searched |
 | 2020-05-06..09 | 腾讯娱乐 interviews: 韩真真 05-06, **厉娜 05-07**, 刘力扬 05-08, 唐笑 05-09 (唐笑 mentions "许飞和厉娜的矛盾"). Hashtags #厉娜回忆超女重聚细节#, #厉娜否认炒作#, #许飞又搞事情# seen in 05-07 posts | article dates | seen |
 
@@ -49,10 +50,11 @@ Three hashtags, 综合 tab, every page exported by Yuhan with Preserve log (`dat
   from different accounts; the ones with reposts each show 82-105. Measured on the first 80 characters of each post.
   What this is (coordinated posting or copying) is **not established**; recorded because it affects any
   volume count and the L4 author analysis.
-- **The 综合 list is not a full census** (found 2026-12-12): 娱小梦's 04-05 post carries #许飞回应超女重聚尴尬# and shows
-  285 comments, but is not among the 216 posts of that hashtag's export. Either it was deleted or hidden after 2020,
-  or 综合 leaves posts out. So ">= 20 comments in the 综合 lists" undercounts; known posts found elsewhere are added
-  by hand (sample W2 below).
+- **Hashtag censuses miss posts** (found 2026-12-12). 娱小梦's 04-05 post (285 comments, tagged with hashtag 1) is in
+  neither the hashtag export nor her profile search, so it is probably deleted. Her profile search also shows six
+  more posts on the event (114-619 comments), none with our hashtags. So a hashtag frame misses the 营销号 posts that
+  carry no hashtag, and the deleted ones. Remedy: time-ranged profile searches of the accounts that posted in the
+  hashtags (W2), and the keyword search (W3).
 
 ## Weibo collection plan (updated 2026-12-12, for discussion)
 All by Yuhan's browser (D5); one HAR per post, 按时间, `buildComments` filter.
@@ -60,7 +62,7 @@ All by Yuhan's browser (D5); one HAR per post, 按时间, `buildComments` filter
 | Sample | What | Why | Status |
 |---|---|---|---|
 | W1 | the 40 posts with >= 20 comments in hashtags 1-3 | the main body, phases B-C | checklist ready; 1 of 40 done |
-| W2 | known posts outside W1: 娱小梦 04-05 (285 comments; N, and the manager's like) | the 综合 list missed it | link needed; check it is still live |
+| W2 | profile time-search (04-01..05-12) of accounts active on the event; first 娱小梦: 6 posts, 1,344 comments, checklist rows 41-46 | hashtag frame misses untagged and deleted posts | 娱小梦 done (04-01..07); which other accounts: to decide |
 | W3 | first wave: advanced search `许飞 尚雯婕`, 04-03 00:00 to 04-05 18:00, in slices under 50 pages | phase A (stage) | Yuhan |
 | W4 | censuses (综合, Preserve log) of #厉娜谈许飞回应超女重聚# (04-06), #韩真真发文力挺尚雯婕#, #厉娜回忆超女重聚细节#, #厉娜否认炒作#, #许飞又搞事情#; then the >= 20 rule | the 厉娜-side hashtags; the interview week | Yuhan; hashtags for the other events still being looked for |
 | W5 | the podcast window: search `厉娜 相由心生`, `厉娜 两面人`, `许飞 相由心生`, 04-14 to 04-30 | channel P, and the 04-16 / 04-22 order | to decide |
@@ -74,9 +76,9 @@ of three channels:
 |---|---|---|---|
 | **S, stage 2020** | 厉娜's part on stage: speaking for 尚雯婕 after 许飞's question (aired), and the cut passage 许飞 describes | 04-03 (airing) | the episode transcript (Yuhan's) |
 | **K, like 2020** | 厉娜's like on 韩真真's post | 04-06 | the like (seen on 厉娜's profile) |
-| **M, manager 2020** | 吴立琪's like and fan-group share of 娱小梦's post; his 😂 under the "洗脚婢" post | 04-05 (public once leaked; date of leak unknown) | the screenshots |
+| **M, manager 2020** | 吴立琪's like and fan-group share of 娱小梦's post; her 😂 under the "洗脚婢" post | 04-05 (public once leaked; date of leak unknown) | the screenshots |
 | **G, fan group 2020** | 厉娜's own words in her fan group ("私下问我 我肯定使劲说") | when leaked (unknown) | the screenshot |
-| **P, podcast 2020** | 厉娜's podcast: "两面人", "搬弄是非", "不背叛", "相由心生" | 04-22 (release date unverified) | the subtitles |
+| **P, podcast 2020** | 厉娜's podcast: "两面人", "搬弄是非", "不背叛", "相由心生" | 04-22 (release) | the subtitles |
 | **I, interview 2020** | 厉娜's interview ("你不可以替代我们来发言", the 老CP remark); sub-code I-other for the other three, esp. 唐笑's "许飞和厉娜的矛盾" | 05-06 (05-07 for 厉娜's own) | the four articles |
 | **N, 2012 narrative** | the old 背刺 / 告密 / 出卖 story, with or without 厉娜's name | any time | `docs/transcripts/balingshangxian-2012.md` and lexicon `source_2012` |
 
@@ -109,8 +111,8 @@ hostile comments measures precision per channel; reported counts carry both.
 
 **Order of work.**
 1. Done 2026-12-11..12: episode transcript, interview dates, the statements that were never made, 厉娜's like
-   (seen), Yuhan's timeline with the manager, fan-group, 04-16 and podcast events. Still open: samples W2-W5 (table
-   above); the podcast's release date; what 厉娜 said by 04-06 13:43 (#厉娜谈许飞回应超女重聚#).
+   (seen), Yuhan's timeline with the manager, fan-group, 04-16 and podcast events. Podcast date official (04-22). Still open: samples W2-W5
+   (table above); what 厉娜 said by 04-06 13:43 (#厉娜谈许飞回应超女重聚#); a public source for 吴立琪's role (Yuhan).
 2. Cue lists per channel, each checked against its anchor text; phases fixed with exact times; frozen before the
    40 HARs are read (Yuhan and Claude have already seen some comments; stated).
 3. Yuhan exports the 40 HARs; `har` on each; lexicon pass; hand-coded sample; tables.
