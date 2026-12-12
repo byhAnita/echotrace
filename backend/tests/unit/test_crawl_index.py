@@ -9,6 +9,7 @@ from echotrace.sources.tieba.crawl_index import (
     missing_pages,
     next_comment_page,
     parse_approval,
+    retry_wait,
 )
 
 
@@ -84,3 +85,14 @@ def test_a_refused_body_is_not_held_and_a_later_good_copy_counts() -> None:
     assert held.floors == {}
     alone = index_usable(files[:2], {"old/pb_7_pn12.bin"})
     assert (7, 12) in set(missing_pages({7: 13}, set(alone.pages), set()))
+
+
+def test_load_failed_is_retried_after_growing_waits_then_stops() -> None:
+    assert [retry_wait(1989002, n) for n in (1, 2, 3)] == [300, 900, 2700]
+    assert retry_wait(1989002, 4) is None
+    assert retry_wait(1989002, 0) is None
+
+
+def test_other_errornos_are_never_retried() -> None:
+    for code in (4, 350008, 1, 110001, 1989001, 1989003):
+        assert retry_wait(code, 1) is None

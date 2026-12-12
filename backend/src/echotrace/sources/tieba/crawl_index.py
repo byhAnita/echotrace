@@ -95,3 +95,18 @@ def parse_approval(text: str) -> tuple[str, int, list[int]] | None:
         if line and not line.startswith("#"):
             tids.append(int(line))
     return m[1], int(m[2]), sorted(set(tids))
+
+
+# errorno 1989002 ("load failed") came back twice mid-thread, each time followed by hundreds
+# of good pages of the same thread; Yuhan approved retrying it every time (2026-12-12).
+RETRY_CODES = frozenset({1989002})
+RETRY_WAITS = (300, 900, 2700)  # seconds before the 1st, 2nd and 3rd retry of one request
+
+
+def retry_wait(code: int, failures: int) -> int | None:
+    """Seconds to wait before asking again after `failures` (>= 1) answers of errorno `code`
+    in a row for the same request; None means stop the crawl (not a retried code, or the
+    retries for this request are used up)."""
+    if code not in RETRY_CODES or not 1 <= failures <= len(RETRY_WAITS):
+        return None
+    return RETRY_WAITS[failures - 1]

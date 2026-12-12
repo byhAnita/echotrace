@@ -6,25 +6,23 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **STOPPED after C6 (2026-12-12): errorno 1989002 again; waiting for Yuhan.** Yuhan's 2026-12-12 approval
-  covered retrying the C5 refusal once; a second refusal is a stop under the plan ("approval for one instance is
-  not approval for the next"). C7 is NOT started.
-- Tier 1 DONE (471 of 600). Tier 2: 21,745 of 70,000 used (5 runs, 2 refusals). The C5 page (pb 305556560 pn12)
-  was fetched again by C6 and is good. Stored refusal now: pb 305556560 pn766 (fetched again by the next run).
-- Decision for Yuhan: (a) may 1989002 be retried every time it appears (it looks like a transient "load failed",
-  not a block: 752 good pages of the same thread came after the C5 one), or only with a fresh approval each time?
-  (b) should the crawler pause (e.g. some minutes) before retrying, which would be a script change?
+- **Running: C7 (tier 2, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
+  time", workflow, waits, script change and test all approved). See "Retry of errorno 1989002" below.
+- Tier 1 DONE (471 of 600). Tier 2 before C7: 21,745 of 70,000 used (5 runs, 2 refusals, both 1989002 on
+  pb 305556560, pn12 and pn766; pn12 is now good, pn766 is fetched again by C7).
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
   a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
   filter disabled. `plan` prints the count as "stored refusals". Cost: `plan` reads every pb/floor file twice
   (38.6 s for tier 2 on 2026-12-12).
-- Next, after Yuhan's answer: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 4000`
-  (from `backend/`); the have-index already skips the refused body.
+- Next chunk: `uv run python -I ../scripts/phase0/crawl_all.py run --tier 2 --cap 4000` (from `backend/`), then
+  `finish --tier 2` (closes the last run of the chunk; runs closed by a retry are already finished).
 - If a background chunk died without a summary: run `plan --tier N` and start the next chunk; the have-index skips
   what is held. An unfinished `crawlall_tN` run is resumed by the next `run`.
 
 ## Approvals
+- 2026-12-12, Yuhan: errorno 1989002 may be retried every time it appears; the crawler's wait/retry workflow, the
+  script change and its tests are hers to approve and she approved them ("all approved").
 - 2026-12-11, Yuhan (paste-in instruction): tier 2, cap 70,000 requests; tier 3, cap 45,000 requests; the worktree.
 - Tier 1: approved only by the first line of `D:/EchoTrace/data/crawl_queue/tier1.txt`. Seen after C3: the line
   `# approved 2026-12-11 cap 600`, 113 thread ids (written on `dev`, commit 77bfda5 "tier 1 approved, full queue,
@@ -107,6 +105,25 @@ in the Pick up block. After the fix, `plan --tier 2` ran (1 stored refusal, 16,9
 pages 13 to 765 good, then page 766 answered errorno 1989002 ("加载数据失败"). Spacing of `fetched_at`: median
 3.001 s, mean 3.003 s, min 2.289 s, max 3.750 s; 6 gaps under 2.5 s, 0 over 10 s. `summary`: tier 2 has 5 runs,
 21,745 requests, 2 refusals. `finish --tier 2` closed the run (sha in the chunk log). Stopped for Yuhan.
+
+## Retry of errorno 1989002 (2026-12-12)
+- What: `RETRY_CODES = {1989002}` and `retry_wait(code, failures)` in `crawl_index.py`; `cmd_run` in
+  `crawl_all.py` is now a loop around `run_once`. When a request answers 1989002, the run writes the request's file
+  name to `retried.jsonl` (not `refused.jsonl`), closes itself (`finished run ...` with its sha in the log) and
+  returns; `cmd_run` waits 300 s, 900 s or 2,700 s (1st, 2nd, 3rd failure in a row of the same request) and opens
+  a new run with what is left of the chunk cap. The refused body stays on disk; the have-index leaves it out, so the
+  next run asks for that page first. A 4th failure in a row of one request stops the crawl (exit 3), as does any
+  other errorno. A failure of a different request starts the waits again from 300 s.
+- Why a new run and not an in-run retry: a run cannot hold two files of one name, and only `pb_<tid>_pn<n>.bin`
+  names are indexed, so a second copy under another name would never count.
+- `summary` now prints "N retried" next to the refusals. One chunk may span several runs: each gets a chunk-log row.
+- Tests: `test_load_failed_is_retried_after_growing_waits_then_stops`, `test_other_errornos_are_never_retried`
+  (`test_crawl_index.py`) and four tests of the loop in `test_crawl_all_retry.py` (script loaded by path,
+  `run_once` and `time.sleep` faked). Seen RED under 7 mutations: flat waits, no retry bound, any errorno retried,
+  no reset for another request, chunk cap not carried over, cap check removed, never stopping. Not covered by a
+  test: the `except app_api.ApiError` branch of `run_once` itself (it needs the network); checked by reading.
+- Full suite 142 passed; ruff, ruff format, mypy (package) clean. `mypy` on the script alone shows the same 8
+  import-untyped errors as at HEAD.
 
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |

@@ -9,8 +9,11 @@ Tiers (each a complete set of threads):
 Nothing is fetched twice: the have-index is built from the `file` field of every
 manifest under raw/tieba_app/, finished runs and unfinished ones. Each run fetches the
 missing pages first, then the comment pages of every floor with comments read so far.
-A thread or floor deleted since (app_api.GONE_CODES) is counted and skipped; any other
-errorno, refusal or 404 stops the run and is written to refused.jsonl.
+A thread or floor deleted since (app_api.GONE_CODES) is counted and skipped. An errorno in
+crawl_index.RETRY_CODES closes the run (written to retried.jsonl), waits (retry_wait) and
+goes on in a new run with the rest of the budget; the refused body is not held, so the
+request is made again. Any other errorno, refusal or 404, or a request that keeps failing
+after its retries, stops the crawl and is written to refused.jsonl.
 
 Run from backend/ (--data defaults to the main checkout's data folder):
     uv run python -I ../scripts/phase0/crawl_all.py plan --tier 2
@@ -25,6 +28,7 @@ import argparse
 import hashlib
 import json
 import sys
+import time
 from collections import Counter, defaultdict, deque
 from collections.abc import Iterable
 from dataclasses import dataclass, field
@@ -46,6 +50,7 @@ from echotrace.sources.tieba.crawl_index import (
     missing_pages,
     next_comment_page,
     parse_approval,
+    retry_wait,
 )
 
 DEFAULT_DATA = Path("D:/EchoTrace/data")
@@ -60,6 +65,15 @@ EXIT_REFUSED, EXIT_TIER_CAP = 3, 4
 
 class Refused(Exception):
     pass
+
+
+@dataclass
+class Retry:
+    """A run closed on an errorno that is retried: what failed, and the requests it used."""
+
+    name: str
+    code: int
+    requests: int
 
 
 @dataclass
@@ -237,6 +251,34 @@ def stop(run: RawRun, exc: Exception) -> int:
 
 
 def cmd_run(data: Path, tier: int, cap: int) -> int:
+    """One chunk: runs until `cap` requests are used, opening a new run after each retry."""
+    failed: tuple[str, int] | None = None  # the request that failed last, and how often
+    spent = 0
+    while True:
+        result = run_once(data, tier, cap - spent)
+        if not isinstance(result, Retry):
+            return result
+        spent += result.requests
+        failures = failed[1] + 1 if failed and failed[0] == result.name else 1
+        failed = (result.name, failures)
+        wait = retry_wait(result.code, failures)
+        if wait is None:
+            print(f"STOP: {result.name} failed {failures} times in a row, retries used up")
+            return EXIT_REFUSED
+        if spent >= cap:
+            print(f"chunk cap reached after a retried errorno {result.code} on {result.name}")
+            return 0
+        print(f"RETRY {failures} of {result.name} (errorno {result.code}) in {wait} s", flush=True)
+        time.sleep(wait)
+
+
+def close(run: RawRun) -> None:
+    run.finish({"requests": len(run)}, datetime.now(UTC))
+    digest = hashlib.sha256((run.path / MANIFEST).read_bytes()).hexdigest()
+    print(f"finished run {run.id}: {len(run)} requests, manifest sha256 {digest}", flush=True)
+
+
+def run_once(data: Path, tier: int, cap: int) -> int | Retry:
     tids, tier_cap = tier_tids(data, tier)
     held, absent, _ = have_index(data)
     if absent:
@@ -253,12 +295,15 @@ def cmd_run(data: Path, tier: int, cap: int) -> int:
     ctx = CrawlContext(run, fetcher)
     out: Counter[str] = Counter()
     have = set(held.pages)
+    asking = ""  # the file name of the request in flight
 
-    def spend() -> bool:
+    def spend(name: str) -> bool:
         """Whether one more request fits the budget."""
+        nonlocal asking
         if out["requests"] >= budget:
             return False
         out["requests"] += 1
+        asking = name
         if out["requests"] % 200 == 0:
             print(f"{out['requests']:6}/{budget} {dict(out)}", flush=True)
         return True
@@ -269,13 +314,13 @@ def cmd_run(data: Path, tier: int, cap: int) -> int:
             tid, pn = work.popleft()
             if tid in st.gone:
                 continue
-            if not spend():
+            if not spend(name := f"pb_{tid}_pn{pn}.bin"):
                 break
             item = ctx.post(
                 app_api.PB_URL,
                 content=app_api.multipart(app_api.pb_body(tid, pn, RN_PB)),
                 kind="pb",
-                name=f"pb_{tid}_pn{pn}.bin",
+                name=name,
                 headers=app_api.HEADERS,
             )
             have.add((tid, pn))
@@ -296,16 +341,27 @@ def cmd_run(data: Path, tier: int, cap: int) -> int:
             if tid in st.gone or out["requests"] >= budget:
                 continue
             seen = st.comments[(tid, pid)]
-            while (cpn := next_comment_page(seen)) is not None and spend():
+            while (cpn := next_comment_page(seen)) is not None and spend(
+                name := f"floor_{tid}_{pid}_pn{cpn}.bin"
+            ):
                 item = ctx.post(
                     app_api.FLOOR_URL,
                     content=app_api.multipart(app_api.floor_body(tid, pid, cpn)),
                     kind="floor",
-                    name=f"floor_{tid}_{pid}_pn{cpn}.bin",
+                    name=name,
                     headers=app_api.HEADERS,
                 )
                 seen[cpn] = floor_more(item.body, cpn)
                 out["comment_pages" if seen[cpn] is not None else "gone_floor"] += 1
+    except app_api.ApiError as exc:
+        print(f"run {run.id}: {dict(out)}")
+        if retry_wait(exc.code, 1) is None:
+            return stop(run, exc)
+        record = {"at": datetime.now(UTC).isoformat(), "file": asking, "error": str(exc)}
+        with (run.path / "retried.jsonl").open("a", encoding="utf-8", newline="\n") as f:
+            f.write(json.dumps(record) + "\n")
+        close(run)
+        return Retry(asking, exc.code, out["requests"])
     except (FetchError, NotFound, ParseError) as exc:
         print(f"run {run.id}: {dict(out)}")
         return stop(run, exc)
@@ -331,10 +387,7 @@ def cmd_finish(data: Path, tier: int) -> int:
     if not runs:
         print(f"tier {tier}: no unfinished run")
         return 1
-    run = runs[-1]
-    run.finish({"requests": len(run)}, datetime.now(UTC))
-    digest = hashlib.sha256((run.path / MANIFEST).read_bytes()).hexdigest()
-    print(f"finished run {run.id}: {len(run)} requests, manifest sha256 {digest}")
+    close(runs[-1])
     return 0
 
 
@@ -344,13 +397,17 @@ def cmd_summary(data: Path) -> int:
         runs = tier_runs(data, tier)
         if not runs:
             continue
-        refused = sum(
-            len((r.path / "refused.jsonl").read_text(encoding="utf-8").splitlines())
-            for r in runs
-            if (r.path / "refused.jsonl").is_file()
+        refused, retried = (
+            sum(
+                len((r.path / log).read_text(encoding="utf-8").splitlines())
+                for r in runs
+                if (r.path / log).is_file()
+            )
+            for log in ("refused.jsonl", "retried.jsonl")
         )
         lines.append(
-            f"tier {tier}: {len(runs)} runs, {used(data, tier)} requests, {refused} refusals"
+            f"tier {tier}: {len(runs)} runs, {used(data, tier)} requests, "
+            f"{refused} refusals, {retried} retried"
         )
         for r in runs[-3:]:
             state = "finished" if (r.path / FINISHED).exists() else "open"
