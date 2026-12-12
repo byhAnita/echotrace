@@ -6,10 +6,10 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **Running: C7 (tier 2, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
+- **Running: C8 (tier 2, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
   time", workflow, waits, script change and test all approved). See "Retry of errorno 1989002" below.
-- Tier 1 DONE (471 of 600). Tier 2 before C7: 21,745 of 70,000 used (5 runs, 2 refusals, both 1989002 on
-  pb 305556560, pn12 and pn766; pn12 is now good, pn766 is fetched again by C7).
+- Tier 1 DONE (471 of 600). Tier 2 after C7: 25,745 of 70,000 used (7 runs, 2 refusals, 1 retried); left after C7:
+  12,167 pages and 8 floors with comments pending (plus floors found on those pages).
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
   a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
@@ -125,6 +125,12 @@ pages 13 to 765 good, then page 766 answered errorno 1989002 ("加载数据失�
 - Full suite 142 passed; ruff, ruff format, mypy (package) clean. `mypy` on the script alone shows the same 8
   import-untyped errors as at HEAD.
 
+## C7: first chunk with the retry (2026-12-12)
+4,000 requests in two runs, exit 0. Run `20261212T024108Z`: 257 requests, 256 good pages, then pb 305556560 pn1023
+answered errorno 1989002; the run wrote `retried.jsonl` and closed itself. After the 300 s wait, run
+`20261212T025940Z`: 3,743 requests, 3,743 good pages (pn1023 among them), 0 not found. `summary`: tier 2 has
+7 runs, 25,745 requests, 2 refusals, 1 retried. Left: 12,167 pages, 8 floors with comments pending.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -134,3 +140,5 @@ pages 13 to 765 good, then page 766 answered errorno 1989002 ("加载数据失�
 | C4 | 2 | 20261211T074821Z | 15,000 | 0 | 0426d6af4f842f26d3631a93fdf7223e674934141edbf5a235f5cac9c0336a7f | 15,000 pages |
 | C5 | 2 | 20261211T202209Z | 1,792 | 1 | 6fd6556a9e88902d5c7e7d29f1555107b7bdcaa21b71a12e7c53c642513b1430 | stopped: errorno 1989002 on pb 305556560 pn12 |
 | C6 | 2 | 20261212T013016Z | 753 | 1 | 4f60c4fee7d8f48595eea53ae5c165bcea13089bcd7c5dc0dc333f2274b45a69 | stopped: errorno 1989002 on pb 305556560 pn766 |
+| C7 | 2 | 20261212T024108Z | 257 | 0 | ecb8d29ca140dd2195482b3c06fef6de057e7fb6182e0b554029fdce3b4198b1 | 256 pages; 1989002 on pb 305556560 pn1023, retried after 300 s |
+| C7 | 2 | 20261212T025940Z | 3,743 | 0 | 6c8af4fc52a27d5e1f05bc2b42f4b921e30b09ec59ca560eed5f8f44681fb025 | 3,743 pages (pn1023 good) |
