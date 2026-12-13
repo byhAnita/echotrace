@@ -18,6 +18,7 @@ from echotrace.fetch.http import USER_AGENT, Fetcher
 from echotrace.fetch.store import RawStore
 from echotrace.sources.base import ParseError, RawItem, Refused
 from echotrace.sources.weibo import (
+    CREATED_AT_FORMAT,
     FLOW_TIME,
     OverBudget,
     PostRef,
@@ -25,6 +26,7 @@ from echotrace.sources.weibo import (
     comments_url,
     crawl_post,
     har_items,
+    id_time,
     mid_to_id,
     parse_page,
     parse_post_url,
@@ -61,6 +63,20 @@ def test_mid_to_id_matches_the_pair_seen_in_the_browser() -> None:
 def test_mid_to_id_pads_inner_groups_to_seven_digits() -> None:
     # "0001" is 1 in base62; as an inner group it must stay 7 digits wide.
     assert mid_to_id("10001") == 1 * 10**7 + 1
+
+
+def test_id_time_gives_the_created_at_shown_with_the_id() -> None:
+    # Post IBXegpoJc (uid 5851174514): id 4490458166053258, created_at
+    # "Sun Apr 05 21:08:38 +0800 2020" in post_yuxiaomeng.har (2026-12-13).
+    seen = datetime.strptime("Sun Apr 05 21:08:38 +0800 2020", CREATED_AT_FORMAT)
+    got = id_time(4490458166053258)
+    assert got == seen
+    assert got.utcoffset() == timedelta(hours=8)
+
+
+def test_id_time_refuses_a_number_that_is_not_an_id() -> None:
+    with pytest.raises(ValueError):
+        id_time(12345)
 
 
 def test_parse_post_url_takes_code_or_number_and_ignores_the_query() -> None:

@@ -1,4 +1,4 @@
-# 《王牌对王牌》 2020: cue lists and phases (v1: signed off by Yuhan 2026-12-13, one phase boundary open)
+# 《王牌对王牌》 2020: cue lists and phases (v1: signed off by Yuhan 2026-12-13)
 
 Channels and codes are defined in `docs/wangpai-2020.md` (Analysis). Anchor excerpts: `docs/transcripts/wangpai-2020.md`.
 Cues find candidates (recall); hand coding decides. A match never codes a comment by itself.
@@ -67,7 +67,7 @@ seen in comments or proposed, to be checked in the first hand-coding sample).
 | Phase | From | To | How exact |
 |---|---|---|---|
 | A | 2020-04-03 21:10, airing on 浙江卫视 (season 5 aired Fridays 21:10, per its 百度百科 entry) | 04-05 17:59, the first post saying "许飞刚发微博" | start from the schedule; end is the first evidence, the post itself may be some minutes earlier |
-| B | 04-05 17:59 | 04-06 10:56, 韩真真's post | **in question**: the screenshot shows 10:56, the live post shows 11:56 to Yuhan (2026-12-13); see below |
+| B | 04-05 17:59 | 04-06 10:56:24, 韩真真's post | from the post id (see below), 2026-12-13 |
 | C | 04-06 10:56 | 04-16 11:07 (海虾视频's post showing 许飞's; time seen in its screenshot) | upper bound; her post time is not known |
 | D | 04-16 11:07 | 04-22 00:00 (podcast release day) | day-level; the 喜马拉雅 app shows only the day, and day level is enough: comments on the podcast all fall in E |
 | E | 04-22 00:00 | 05-06 10:58 (韩真真's interview) | exact (article time) |
@@ -77,12 +77,13 @@ seen in comments or proposed, to be checked in the first hand-coding sample).
 Inside B, K cannot appear before 韩真真's post and is seen at 11:55 ("厉娜也点赞了"); the like is between the two.
 Comments 04-05 17:00-17:59 are flagged "boundary hour" and reported with both A and B in a sensitivity check.
 
-**The 10:56 / 11:56 conflict (open, 2026-12-13).** The repost screenshot shows 韩真真's post at 10:56; Yuhan sees
-11:56 on the live post. The fans' screenshots show comments under it at 11:38 and 11:55, which cannot precede an
-11:56 post, so one of the labels is shifted by an hour (a display time zone is the likely cause, **unverified**).
-It is settled by the post's raw `created_at` (which carries `+0800`) in its HAR (W1 row 47), and the comment times
-are re-read from the same HAR. Until then B ends at 10:56.
+**The 10:56 / 11:56 conflict (settled 2026-12-13: 10:56).** The repost screenshot showed 韩真真's post at 10:56;
+Yuhan saw 11:56 on the live post. A Weibo id carries its own creation time: (id >> 22) + 515483463 is the unix
+time. On the 4,533 posts and comments in our HARs that formula is always within 2 s of `created_at` (+0800).
+Post 4490666480990767 gives **2020-04-06 10:56:24 Beijing**, which also fits the comments at 11:38 and 11:55.
+Why the live page showed 11:56 is not known (**unverified**; it is not her Stockholm time zone, which differs by 7
+hours, not 1). `echotrace.sources.weibo.id_time`; `docs/TECH_NOTES.md`. Row 47's HAR is still needed for its
+comments, and its `created_at` is checked against this when it lands.
 
 ## Not decided yet
-- The B/C boundary (above).
 - R-atm's cues other than 尴尬, checked in the first hand-coding sample.

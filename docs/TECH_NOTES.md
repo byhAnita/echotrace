@@ -128,6 +128,17 @@ URL (mutation-verified). A server-refreshed cookie is not followed: when it expi
 refusal, and Yuhan copies a fresh one.
 **Cost.** Long runs may need a new cookie by hand. The cookie still sits in plain text in `.env` (gitignored).
 
+## Reading a Weibo post's time from its id
+**What.** A Weibo post or comment id is a time-ordered id (like Twitter's Snowflake): the bits above the lowest 22
+count seconds, so (id >> 22) + 515483463 is the unix time of creation. `echotrace.sources.weibo.id_time` does this.
+**Instead of.** Reading the time printed on the page or on a screenshot. On 2026-12-13 those disagreed by an hour
+for 韩真真's post (screenshot 10:56, live page 11:56), and the HAR with the raw `created_at` was not exported yet.
+**Why.** The id is in the post's URL, so any link we hold is dated without opening anything. Checked on the 4,533
+posts and comments in our HARs: every one within 2 s of its `created_at`; one test pins a seen pair, and four
+mutations (offset, shift, time zone, the size guard) go red.
+**Cost.** The offset was found from our own data, not from Weibo documentation; it is a property of the ids, and
+could differ for very old or other kinds of ids (checked only on 2020 posts and comments). Seconds only.
+
 ## Sanitized HAR export as the collection format for Weibo
 **What.** Yuhan scrolls a post's comments in her own browser with DevTools open and saves the network log with
 "Export HAR (sanitized)". `echotrace.sources.weibo.har_items` pulls the buildComments responses out of it as the

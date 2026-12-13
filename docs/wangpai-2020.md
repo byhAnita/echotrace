@@ -19,7 +19,7 @@ Anchor excerpts and screenshot names: `docs/transcripts/wangpai-2020.md`.
 | 2020-04-05 (post date; time not shown) | 营销号 **呱呱每日冲浪** posts a crop of the same group chat ("粉丝投稿"), showing only 厉娜's "我们不说别人了 乖" and "每个人都有自己的生存方式……": "即使被别人诋毁伤害，还在粉丝群里劝粉丝不要说别人的@厉娜！" (648 comments). Not in our hashtag censuses. 吴立琪's profile shows it, captioned as her like by whoever made the screenshot | screenshot via 豆瓣 (https://m.douban.com/group/topic/508358701, the topic that also carries the fan-group crop); `2020-04-wuliqi-likes.jpg` | post seen; like and its date **unverified** |
 | 2020-04-05 23:23 | 艾梦萌 (not on stage) replies: "没有不合" | screenshot | seen |
 | 2020-04-06 00:01 | 吴立琪 comments 😂😂😂 under a user's post "许飞站在边上就像个洗脚婢" (04-05 19:19) | screenshot via 豆瓣 | seen |
-| 2020-04-06 10:56 | 韩真真's post (public) | https://weibo.com/detail/4490666480990767 | seen; the live post shows 11:56 to Yuhan (2026-12-13), the screenshot 10:56; settled by the HAR's `created_at` (`docs/wangpai-cues.md`) |
+| 2020-04-06 10:56 | 韩真真's post (public) | https://weibo.com/detail/4490666480990767 | seen; 10:56:24 from the post id (settled 2026-12-13; the live page showed 11:56 to Yuhan, cause unknown; `docs/wangpai-cues.md`) |
 | 2020-04-06 | **厉娜 likes 韩真真's post**; 韩真真 likes 诸琴暨's hostile post (17:10) | 厉娜's profile, "她刚刚赞过的微博"; 营销号 reports | **seen** |
 | 2020-04-06, by 11:55 | A comment under 韩真真's post: "厉娜也点赞了" (11:55, ~4,265 likes). Dates 厉娜's like between the post (10:56) and 11:55 | two screenshots from 许飞's fans (`hostile-words-providedby-xufei-fans/`) | seen; Weibo comments cannot be edited, so the bound holds if the time label is real |
 | 2020-04-06 13:43 | Hashtag **#厉娜谈许飞回应超女重聚#** in use: some statement by 厉娜 by then | two posts in our census | what she said **unknown** |
@@ -161,7 +161,7 @@ the dispute was already live after the 04-03 airing, though maybe not yet hot; t
 | unblurred originals of the repo screenshots, if they exist | exact phase times, for Yuhan's sign-off; then freeze |
 | a public source for 吴立琪's role | lexicon pass, seeded hand-coding sample, tables |
 | ~~sign-off on cue lists and phases~~ (done 2026-12-13); hand-coding with Claude | flag anything odd in the data as it comes in |
-| row 47 HAR first: it settles 10:56 vs 11:56 | read `created_at` from it |
+| row 47 HAR first (the largest post; its time is already settled from the id) | check its `created_at` against the id |
 | the date 厉娜 and 许飞 unfollowed each other on Weibo (2011 or 2012) | the leads entry on how the story was attributed |
 | W6 later, by hand where needed | robots.txt and terms for 喜马拉雅, 微信 articles, 豆瓣 before W6 |
 
