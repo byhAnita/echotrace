@@ -85,5 +85,21 @@ Why the live page showed 11:56 is not known (**unverified**; it is not her Stock
 hours, not 1). `echotrace.sources.weibo.id_time`; `docs/TECH_NOTES.md`. Row 47's HAR is still needed for its
 comments, and its `created_at` is checked against this when it lands.
 
+## Frozen as (2026-12-13, before any of rows 2-48 was read)
+`packs/wangpai-cues-1.0.0.yaml`, read by `echotrace.wangpai`. A test pins the file's SHA-256: a change is a new
+version file, never an edit, and goes in the deviations list. The pack holds exactly the tables above:
+- `hostile`: the Step 1 event terms (the lexicon's `hostility` group is added by the code).
+- `r_atm`: the R-atm cues.
+- `channels`, in the order of the table. Each rule has `cues` and an optional `with` (any one of them must also
+  occur). `@name` means a lexicon group (`@lina_alias`, `@narrative`) or a channel found earlier in the file
+  (`@N`, `@P`: another cue of that channel). N's attribution row is the channel `N-attr`.
+- `unless_other_channel` (L0-o): found only when no other channel is.
+- `not_before`: an S, K or I cue before its date (K: before 韩真真's post, per the Phases note) is reported as `early`, a coding error (Known collisions).
+- `phases` and the `boundary` hour.
+
+For each comment the code returns the hashtags (stripped before matching), the Step 1 terms, whether it names
+许飞 or 厉娜, the cues per channel, the R-atm cues, `early`, the phase and the boundary flag. It codes nothing: the
+target rule and every collision above stay with hand coding.
+
 ## Not decided yet
 - R-atm's cues other than 尴尬, checked in the first hand-coding sample.

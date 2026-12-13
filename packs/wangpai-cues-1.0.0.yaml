@@ -1,0 +1,80 @@
+# Cue lists and phases for the 2020 《王牌对王牌》 analysis: docs/wangpai-cues.md, signed off by
+# Yuhan 2026-12-13, frozen here before any of W1 rows 2-48 was read. Recall only: a match finds a
+# candidate, hand coding decides. Read by echotrace.wangpai.
+# FROZEN: a test pins this file's SHA-256. A change is a new version file plus a line in the
+# deviations list, never an edit.
+# Matching is the lexicon's (packs/lexicon.yaml): both sides folded, ASCII-only terms as whole words,
+# other terms as substrings, the lexicon's exclusions applied. Hashtag spans #...# are removed first.
+# `@name` is a lexicon group, or a channel found earlier in this file.
+version: 1.0.0
+lexicon: 0.3.0
+# Step 1: event terms, beside the lexicon's `hostility` group.
+hostile: [碰瓷, 搞事, 咄咄逼人, 声讨, 情商, 一意孤行, 胡说八道, 任性, 不合群, 众人唾弃, 做人, 不择手段,
+  洗脚婢, 两面, 台上台下, 憨批, 演戏, 搅合]
+# Reunion atmosphere: counted beside hostility, never inside it.
+r_atm: [尴尬, 冷场, 不熟, 塑料, 生疏, 场面, 重聚]
+# Each rule: `cues`, and optionally `with` (any one of them must also occur).
+channels:
+  S-a:
+    rules:
+      - cues: [替雯婕, 替尚雯婕, 说一句话, 内向, 解围, 圆场]
+        with: ['@lina_alias']
+    not_before: '2020-04-03T21:10:00+08:00'
+  S-c:
+    rules:
+      - cues: [人品]
+        with: ['@lina_alias', 回复, 回了, 私信]
+      - cues: [心里没数]
+        with: ['@lina_alias']
+    not_before: '2020-04-03T21:10:00+08:00'
+  K:
+    rules:
+      - cues: [点赞, 赞了, 赞过, 点了赞, 赞了韩真真]
+        with: ['@lina_alias']
+    not_before: '2020-04-06T10:56:24+08:00'
+  M:
+    rules:
+      - cues: [经纪人, 吴立琪, 老吴, 千吉]
+  G:
+    rules:
+      - cues: [粉丝群]
+        with: ['@lina_alias']
+      - cues: [私下问我, 使劲说, 狠狠地说, 不说别人, 说别人坏话, 一对一, 生存方式]
+  P:
+    rules:
+      - cues: [两面人, 搬弄是非, 嚼舌根, 不背叛, 艺德, 内外兼修, 播客, 喜马拉雅, 电台]
+      - cues: [相由心生]
+        with: ['@lina_alias', '@P']
+  I:
+    rules:
+      - cues: [老cp, 搞点什么事情, 替代我们, 代替我们, 没吱声]
+      - cues: [站在一起, 采访]
+        with: ['@lina_alias']
+    not_before: '2020-05-07T11:05:00+08:00'
+  I-other:
+    rules:
+      - cues: [演戏, 搅合, 走得太近]
+        with: [韩真真, 唐笑, 采访]
+    not_before: '2020-05-06T10:58:00+08:00'
+  N:
+    rules:
+      - cues: ['@narrative', '@source_2012', 捅刀, 高层, 解约, 好姐妹, 超女的瓜, 当年]
+  N-attr:
+    rules:
+      - cues: [访谈, 节目里说, 上节目, 八零上线, 采访中]
+        with: ['@N']
+  L0-o:
+    rules:
+      - cues: [碰瓷, 搞事, 咄咄逼人, 声讨, 一意孤行, 胡说八道, 任性, 炒作, 蹭热度]
+    unless_other_channel: true
+# Phase starts, Beijing time; a comment before A has no phase.
+phases:
+  A: '2020-04-03T21:10:00+08:00'
+  B: '2020-04-05T17:59:00+08:00'
+  C: '2020-04-06T10:56:24+08:00'
+  D: '2020-04-16T11:07:00+08:00'
+  E: '2020-04-22T00:00:00+08:00'
+  F: '2020-05-06T10:58:00+08:00'
+  G: '2020-05-13T00:00:00+08:00'
+# The hour before B's start, reported with both A and B in a sensitivity check.
+boundary: ['2020-04-05T17:00:00+08:00', '2020-04-05T17:59:00+08:00']

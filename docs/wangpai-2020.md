@@ -147,8 +147,9 @@ the dispute was already live after the 04-03 airing, though maybe not yet hot; t
 1. Done 2026-12-11..12: episode transcript, interview dates, the statements that were never made, 厉娜's like
    (seen), Yuhan's timeline with the manager, fan-group, 04-16 and podcast events. Podcast date official (04-22). W2 accounts and W5 decided (2026-12-12); repo screenshots treated as circulation evidence; L0-o and the source-position rules (2026-12-12). Still open: samples W1-W5
    (table above); what 厉娜 said by 04-06 13:43 (#厉娜谈许飞回应超女重聚#); a public source for 吴立琪's role (Yuhan).
-2. Cue lists per channel, each checked against its anchor text; phases fixed with exact times; frozen before the
-   40 HARs are read (Yuhan and Claude have already seen some comments; stated).
+2. Done 2026-12-13: cue lists per channel, each checked against its anchor text; phases fixed with exact times;
+   frozen as `packs/wangpai-cues-1.0.0.yaml` (read by `echotrace.wangpai`) before the 40 HARs are read (Yuhan and
+   Claude had already seen some comments; stated).
 3. Yuhan exports the 40 HARs; `har` on each; lexicon pass; hand-coded sample; tables.
 
 **Who does what (2026-12-12).**
@@ -158,7 +159,7 @@ the dispute was already live after the 04-03 airing, though maybe not yet hot; t
 | W1: the 40 post HARs (1 done), row 47 and row 48 | `har` on each HAR as it lands; counts into the checklist |
 | W2: profile searches (list in `wangpai-posts.md`), 娱小梦 to 05-12, 呱呱每日冲浪 (tests suspicion 4 below) | event posts found -> new rows, >= 20 rule |
 | W3, W4, W5 searches | cue lists per channel (incl. S-c core, L0-o) checked against the anchors |
-| unblurred originals of the repo screenshots, if they exist | exact phase times, for Yuhan's sign-off; then freeze |
+| unblurred originals of the repo screenshots, if they exist | ~~exact phase times, for Yuhan's sign-off; then freeze~~ (done 2026-12-13, `packs/wangpai-cues-1.0.0.yaml`) |
 | a public source for 吴立琪's role | lexicon pass, seeded hand-coding sample, tables |
 | ~~sign-off on cue lists and phases~~ (done 2026-12-13); hand-coding with Claude | flag anything odd in the data as it comes in |
 | row 47 HAR first (the largest post; its time is already settled from the id) | check its `created_at` against the id |

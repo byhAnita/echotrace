@@ -115,6 +115,22 @@ protobuf form (fields in number order, zero fields left out).
 - **Cost:** an exclusion list is never complete; a missed ordinary word is a false hit. The counts per term show
   where to look.
 
+## Channel cues as rules in a frozen pack, and a cue that cannot meet its own condition
+- **What:** the 王牌 2020 channels (`docs/wangpai-cues.md`) are rules of the form "cue, and one of these terms"
+  (人品 + 厉娜 or 回复). `packs/wangpai-cues-1.0.0.yaml` holds them as data: `cues`, `with`, `@group` for a lexicon
+  group, `@P` for another cue of channel P. `echotrace.wangpai.Cues.find` applies them to one comment, after
+  stripping `#...#` hashtag spans (every post in one hashtag carries 尴尬, so the hashtag would match every time).
+- **Replaced:** the rules as prose in the doc, applied by hand or by ad hoc code per channel. Neither can be pinned
+  before the data is read, and code per channel hides a rule change inside a diff.
+- **Frozen like a pre-registration:** a SHA-256 test pins the pack, so a cue added after seeing comments is a new
+  version file, visible as a deviation. A second test checks that every term in the pack is written in the
+  signed-off doc, so the pack cannot carry a cue Yuhan did not see.
+- **Trap avoided:** 八零上线 is both an N cue (lexicon `source_2012`) and an attribution cue whose condition is "and an
+  N cue". Checked naively, the word meets its own condition and every bare mention becomes an attributed one
+  (L3). Each cue's condition is checked on the terms found *other than that cue*.
+- **Cost:** the rules are as coarse as substring co-occurrence in one comment; the target rule and every collision
+  stay with hand coding. Mutation-checked: 21 deliberate breaks, each caught by a test.
+
 ## A borrowed cookie as a per-request header, outside the replay key
 **What.** The Weibo crawl (`echotrace.sources.weibo`) needs a logged-in cookie. It is read from `.env` by the
 script and passed to `ctx.get(..., headers={"Cookie": ...})` on every request. The Fetcher's cookie jar still
