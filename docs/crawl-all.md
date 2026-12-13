@@ -6,12 +6,12 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **Running: C18 (tier 3, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
-  time", workflow, waits, script change and test all approved). See "Retry of errorno 1989002" below.
+- **Crawl DONE (2026-12-13): tiers 1, 2 and 3 complete; `feat/crawl-all` is ready to merge (Yuhan merges).** The
+  automatic retry of errorno 1989002 (Yuhan, 2026-12-12) is described in "Retry of errorno 1989002" below.
 - Tier 1 DONE (471 of 600). Tier 2 DONE after C11: 39,509 of 70,000 used (11 runs, 2 refusals, 1 retried); `plan`:
   41,120 of 41,120 pages, 3,208 floors with comments, 0 pending, 0 manifest files absent. Tier 3 before C12: 32 of
-  25,319 pages held, 25,287 missing (giants 159646669 with 12,890 pages and 720545719 with 12,429), cap 45,000. Tier 3 after C17: 24,000 of 45,000 used (8 runs, 2 refusals retried once each); left 1,289 pages,
-  0 floors with comments (open question, see C13).
+  25,319 pages held, 25,287 missing (giants 159646669 with 12,890 pages and 720545719 with 12,429), cap 45,000. Tier 3 DONE after C18: 25,289 of 45,000 used (9 runs, 2 refusals retried once each); `plan`: 25,319 of
+  25,319 pages, 0 missing, 0 manifest files absent, 0 floors with comments (open question, see C13).
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
   a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
@@ -183,6 +183,13 @@ files absent, 5 stored refusals (not held, fetched again), still 0 floors with c
 4,000 requests in one run, exit 0, no refusals. Left: 1,289 pages; `plan --tier 3`: 24,030 of
 25,319 held, 0 manifest files absent, 5 stored refusals, still 0 floors with comments.
 
+## C18 (2026-12-13)
+1,289 requests in one run, exit 0, no refusals, TIER DONE. Final `plan --tier 3`: 25,319 of 25,319 pages held,
+0 missing, page1_missing 0, 0 manifest files absent, 5 stored refusals (superseded by later fetches), 0 floors
+with comments. `summary`: tier 1 471 requests; tier 2 11 runs, 39,509 requests; tier 3 9 runs, 25,289 requests.
+Open: whether the two giant threads truly have no floor comments; a one-request `pb/floor` check would settle it
+(needs Yuhan's approval).
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -206,3 +213,4 @@ files absent, 5 stored refusals (not held, fetched again), still 0 floors with c
 | C15 | 3 | 20261213T041724Z | 4,000 | 0 | 343b6d616f435c3b8059dadc7e804653cc8e2d853e2d10d4a8f6f835b548754d | 4,000 pages |
 | C16 | 3 | 20261213T074130Z | 4,000 | 0 | d746fcacaa6a5f4931612ca641a20745af3ddf5930f7982c5648fccc104dbbfb | 4,000 pages |
 | C17 | 3 | 20261213T110529Z | 4,000 | 0 | e65a47075073eba1257f8f30a967996b5f9dcc9c8607bc8bee3280a60beea544 | 4,000 pages |
+| C18 | 3 | 20261213T143008Z | 1,289 | 0 | fe37be874bb4d1be68cea7ce8fc14933b2f22721e4d3ad8973f822fd386a7db4 | 1,289 pages, TIER DONE |
