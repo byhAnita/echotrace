@@ -6,11 +6,11 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 ## Pick up here — 2026-12-12 (crawl session)
 - Written by Claude Code (crawl session), worktree `D:/EchoTrace-crawl`, branch `feat/crawl-all` (from `dev` at
   0d4610d). Nothing pushed; pushing and merging need Yuhan.
-- **Running: C14 (tier 3, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
+- **Running: C15 (tier 3, 4,000), with the automatic retry of errorno 1989002** (Yuhan, 2026-12-12: "retry every
   time", workflow, waits, script change and test all approved). See "Retry of errorno 1989002" below.
 - Tier 1 DONE (471 of 600). Tier 2 DONE after C11: 39,509 of 70,000 used (11 runs, 2 refusals, 1 retried); `plan`:
   41,120 of 41,120 pages, 3,208 floors with comments, 0 pending, 0 manifest files absent. Tier 3 before C12: 32 of
-  25,319 pages held, 25,287 missing (giants 159646669 with 12,890 pages and 720545719 with 12,429), cap 45,000. Tier 3 after C13: 8,000 of 45,000 used (2 runs, 0 refusals); left 17,287 pages,
+  25,319 pages held, 25,287 missing (giants 159646669 with 12,890 pages and 720545719 with 12,429), cap 45,000. Tier 3 after C14: 12,000 of 45,000 used (5 runs, 2 refusals retried once each); left 13,289 pages,
   0 floors with comments (open question, see C13).
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
@@ -166,6 +166,11 @@ threads have no floor comments, or `pb/page` leaves the field out for them. Not 
 kept, so comments can be fetched later if a check (e.g. one `pb/floor` call on a tier-3 floor, with Yuhan's
 approval) shows they exist.
 
+## C14 (2026-12-13)
+4,000 requests in three runs, exit 0. Two errorno 1989002 refusals (pb 159646669 pn 8642 and pn 10768), each
+passed on the first retry after 300 s. Left: 13,289 pages; `plan --tier 3`: 12,030 of 25,319 held, 0 manifest
+files absent, 5 stored refusals (not held, fetched again), still 0 floors with comments.
+
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -183,3 +188,6 @@ approval) shows they exist.
 | C11 | 2 | 20261212T162036Z | 1,764 | 0 | 5346ee689c23497a06937755e22f7f17762c5bbe0d666145af12a6c4742a592f | 167 pages, 1,597 comment pages; tier done |
 | C12 | 3 | 20261212T175202Z | 4,000 | 0 | 13b472618602b975edb4860d486994cb70568db19ff88b05cc811471cd65726d | 4,000 pages |
 | C13 | 3 | 20261212T211337Z | 4,000 | 0 | 10383fd15df2394769c173263d7094fdf6de79ccd734026882f8a5ed6efcb249 | 4,000 pages |
+| C14 | 3 | 20261213T003733Z | 629 | 0 | 682f8903216c1c8516b33a00cfc5473868434591418b6aa73f4efaad6e1f61a2 | refusal 1989002, retried |
+| C14 | 3 | 20261213T011453Z | 2,126 | 0 | ae6ff00381f31645f97fa15f18d3dedc7d7d9a38ff1aad2863022b58179d8c78 | refusal 1989002, retried |
+| C14 | 3 | 20261213T031252Z | 1,245 | 0 | 8834f416c23120c52ff9096eed07028171c56295b36f6effbb7a5fbaac5bbeed | 1,245 pages |
