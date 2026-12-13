@@ -150,3 +150,17 @@ Yuhan reports sold well (a sales figure of about 6 million CNY; **source not yet
 have spread this version. Test: the earliest dated text that names 许飞 as the friend, and the earliest with
 高层 / 雪藏; compare with the unfollow date. Tieba (2011-2013) is where to look.
 Details: `docs/transcripts/wangpai-2020.md`.
+
+Partial answer from the proxy check (2026-12-13, `docs/coverage.md`): among the 148 narrative-cue units of sets A
+and B, the earliest that names 许飞 as the friend is a 厉娜吧 floor of 2017-01-24 (it also has 雪藏, attributing the
+drop to the company). None of the 130 pre-broadcast cue units refers to the story. This covers only units with a
+lexicon cue in the surviving threads of tiers 2-3; 2012-2016 text without a cue term is not searched.
+
+## 《八零上线》: an earlier appearance? (proxy check, 2026-12-13, not verified)
+- A 厉娜吧 floor dated **2012-04-29** (thread about her drama 《唱支山歌给党听》) says: fans remember "80上线", where
+  厉娜 said her next drama role is a big villain. The broadcast date used everywhere is 2012-07-01 (confirmed by
+  Yuhan, 2026-12-10). Either she appeared on 《八零上线》 (or a similarly named show) before that, or the date is
+  of a different programme. Check: the show's episode list for 2012-03 to 2012-04.
+- A 厉娜吧 floor of 2012-07-25 says "准备看80上线" and links a Youku video (id in
+  `data/phase0/proxy_check.csv`, unit 205). It may be the episode, which would settle the "video URL" item in
+  `CLAUDE.md`. Not opened.

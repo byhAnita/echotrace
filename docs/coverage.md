@@ -1,7 +1,8 @@
 # Phase 0 coverage (EchoTrace)
 
 Status (2026-12-13): Batch D step 4 was written from the Batch C data. Tiers 1-3 are merged; the crawl-all
-corpus, M1, M5 and the cue-L2 part of M6 are added below; M2-M4 wait for the proxy check. The first section was
+corpus, M1-M6 and the hand check of the proxy are added below (M3/M4 as term counts: the proxy's precision is
+under half). The first section was
 committed before any crawl-all result was read, and must not be edited after that; changes go under
 "Deviations" with a date and a reason.
 
@@ -10,7 +11,9 @@ committed before any crawl-all result was read, and must not be edited after tha
   they are no longer in any thread list, and 2013-2015 has no sampling frame at all.
 - In the year before the 2012 broadcast, 厉娜吧 and 超级女声吧 lost most sampled threads (21% and 14% open);
   许飞吧 did not (83%).
-- Narrative terms and the 2012 phrases are near absent in 54,622 units of text read so far.
+- Narrative terms and the 2012 phrases are near absent, also in all 1,308,414 units of tiers 1-3.
+- The hostile-term proxy is weak: 28 of 100 sampled hostile-term units are hostile, 0 toward 许飞. Of 148
+  narrative-cue units, 7 refer to the 2012 story (2017 and 2026), none of the 130 before the broadcast.
 - Weibo is blocked to anonymous access. 厉娜's own posts cover 2007-2010 and 2018-12 on, not 2012.
 - Go/no-go: H1 go for Tieba only; H2 answerable for 许飞吧 only, under the adopted threshold; H3 no-go for now;
   H4 go for Tieba 2016-2026 only; H5 go from 2018-12 only.
@@ -332,26 +335,73 @@ Against today's numbers (2011 and 2012 creation years, as the closest cells):
 So H2 can only be answered for 许飞吧, the forum least likely to keep hostility toward 许飞 (design-draft 6.2,
 asymmetric deletion). That limit goes into the H2 wording.
 
-## Go/no-go per research question (provisional until M2-M4 and the proxy check)
+## Go/no-go per research question (final for Phase 0, 2026-12-13; M2-M6 and the proxy check below)
 | Question | Decision | Why |
 | --- | --- | --- |
-| H1 Share | **Go, Tieba only** | Text with dated posts opens for 2006-2012 and 2016-2026. 2013-2015 has no frame, and Weibo is blocked, so H1 is a statement about surviving Tieba threads. Narrative cues are so rare that L2+ shares may be too small to estimate; M3 on the crawl-all text decides whether H1 is reported as shares or as counts. |
-| H2 Precedence | **Go for 许飞吧 only** (under the adopted threshold) | 厉娜吧 and 超级女声吧 lost most threads created in the half-year before the broadcast. |
+| H1 Share | **Go on Tieba as counts, not shares; Weibo by hand (D5) is the main source for 2020** | Text with dated posts opens for 2006-2012 and 2016-2026; 2013-2015 has no frame. On Tieba the hostile-term proxy has precision 28% [20%, 37%] and 0 of 100 sampled units are hostile toward 许飞, so by the frozen rule M3/M4 are term counts, and an L-level share needs hand coding, not the lexicon. Story references are 7 units in 1.3 million. |
+| H2 Precedence | **Go for 许飞吧 only** (under the adopted threshold) | 厉娜吧 and 超级女声吧 lost most threads created in the half-year before the broadcast. Result so far: 0 of 130 pre-broadcast cue-L2 units in sets A and B refer to the story (upper bound 2.87%); earliest story reference found: a 厉娜吧 floor of 2017-01-24. |
 | H3 Origin & spread | **No-go for now** | It needs more than one venue. Only Tieba is reachable, and L2+ items are too few to trace a first appearance. Revisit if Phase 2 opens Weibo or Douban. |
 | H4 Continuity | **Go for Tieba 2016-2026; no-go for 2012-2015** | The creation-sorted list is nearly complete from 2016 (124 of 125 survivors listed in 许飞吧), so it can serve as a full frame. 2013-2015 has none, and the 2020-2025 bursts named in design-draft 3 likely happened on Weibo (**assumption**). |
 | H5 厉娜's later conduct | **Go from 2018-12-07 only** | Her own posts are reachable through the Baidu mirror from 2018-12-07 and the blog for 2007-2010. 2012-2018 has no own-post data. Port in Phase 2. |
 
-## Crawl-all measures (M1-M6): corpus, M1, M5, cue-L2 part of M6 (2026-12-13)
+## Crawl-all measures (M1-M6) and the proxy check (2026-12-13)
 Tiers 1-3 are merged (61cd775). Built offline by `scripts/phase0/crawl_corpus.py` (`build`, `tables`, `sample`)
 with the measure definitions in `backend/src/echotrace/measures.py` (tested; each guard seen RED under mutation).
 Tier membership comes from `crawl_all.py` itself (imported), so it cannot drift from what was crawled. Lexicon
 **0.2.0** throughout, as frozen; 0.3.0 counts are in `data/phase0/crawl_terms_by_year_lexicon_0.3.0.csv`
 (exploratory, not written up yet).
 
-**M2-M4 and the H part of M6 are not written up yet:** the proxy check comes first (frozen rule). The sample is
-drawn: `data/phase0/proxy_check.csv` (local), 100 of the 1,803 H units of sets A and B in P0-P2 (seed 20261211),
-and all 148 cue-L2 units of sets A and B (fewer than the cap of 200). The pool size 1,803 is an M2 count and was
-seen when the sample was drawn; no other M2-M4 number was read.
+The proxy check was made before M2-M4 were read (frozen rule): `data/phase0/proxy_check.csv` (local, codes
+filled in, SHA-256 `0139574402876b50...`), 100 of the 1,803 H units of sets A and B in P0-P2 (seed 20261211) and
+all 148 cue-L2 units of sets A and B (fewer than the cap of 200). The pool size 1,803 is an M2 count and was seen
+when the sample was drawn; no other M2-M4 number was read before the codes were written. Coded by Claude (main
+session), 2026-12-13, one reader, no second coder: **not checked by Yuhan**.
+
+### Proxy check (hand-coded, measured on the sample)
+**Hostile (toward anyone): 28/100 = 28.00% [20.14%, 37.49%]. Fewer than half, so under the frozen rule M3 and M4
+are reported below only as counts of terms, not as shares of hostility.** Toward 许飞: 0/100 = 0% [0%, 3.70%].
+
+| Sampled H units by forum | Hostile | Note |
+| --- | --- | --- |
+| A 超级女声吧 | 24/30 = 80.00% [62.69%, 90.49%] | at contestants, judges, the show, other fan groups |
+| A 厉娜吧 | 4/61 = 6.56% [2.58%, 15.68%] | mostly banter among fans (去死, 恶心 as jokes); 31 of the 61 are from giant 159646669 (1 hostile) |
+| A 许飞吧 | 0/7 | all from one fan "family" chat thread, banter |
+| B 飞雪吧 | 0/2 | fiction; a fan's copy of a Weibo exchange |
+
+By period: P0 17/85, P1-P2 11/15. Units with an `identity_slur` term: 4 sampled, 3 hostile (coded, not quoted).
+Coding rule used: hostile = an insult or attack aimed at a person or group (also a show or its judges), as the
+thread context reads it; jokes between fans, self-mockery, fiction and non-personal uses (恶心 as nausea) are not
+hostile. For "回复：N楼" one-liners the preceding floors were read.
+
+**Cue-L2 units (all 148): refer to the 2012 story 7 = 4.73% [2.31%, 9.44%];** name the episode only 3; ordinary
+words 138 (出卖 in fan banter, 不止一次 in a repeated 超女 complaint, 对号入座 in fiction disclaimers, song lyrics).
+The 7 are one 厉娜吧 floor from 2017 and six 飞雪吧 floors from 2026-11. **Before 2012-07-01: 0 of 130 cue-L2 units
+refer to the story (0% [0%, 2.87%]).** From 2012-07-01: 7 of 18 (38.89% [20.31%, 61.38%]).
+
+Two leads, **not verified**, kept out of the measures: a 厉娜吧 floor dated 2012-04-29 recalls 厉娜 saying on
+"80上线" that her next drama role is a villain, so either she appeared on the show before 2012-07-01 or that is a
+different programme; and a 厉娜吧 floor of 2012-07-25 links a Youku video it calls 80上线 (id in the local file,
+unit 205). Both are in `docs/leads.md`.
+
+### M2 (H, term proxy, precision 28% as above)
+| Set, group | H units, all periods | P0 | P1 | P2 | P3 | H and xufei_alias |
+| --- | --- | --- | --- | --- | --- | --- |
+| A all | 1,719/1,271,913 = 0.14% | 1,536 | 173 | 10 | 0 | 18 |
+| A 许飞吧 | 202/95,242 | 161 | 40 | 1 | 0 | 9 |
+| A 厉娜吧 | 1,080/1,108,005 | 1,055 | 25 | 0 | 0 | 4 |
+| A 超级女声吧 | 437/68,666 | 320 | 108 | 9 | 0 | 5 |
+| B 飞雪吧 | 85/28,946 = 0.29% | 83 | 0 | 1 | 1 | 48 |
+
+Authors with an H unit: A 407 of 16,284; B 30 of 2,439. With a precision of 28% and 0 of 100 toward 许飞, these
+are counts of hostile words, not of hostility toward 许飞.
+
+### M3 and M4 (counts of terms within H; not shares, by the frozen rule)
+- cue-L1 (a lina_alias term in the unit): A 115, B 26. cue-L2: A 3, B 0. cue-L3: 0 and 0.
+- Thread context (cue anywhere earlier in the thread): cue-L1 A 1,421, B 66; cue-L2 A 980, B 17. This measures the
+  forum, not the unit: in 厉娜吧 1,071 of 1,080 H units sit in threads that name 厉娜 (titles do), and the cue-L2
+  context hits come from the ordinary-word 出卖 / 不止一次 floors above.
+- M4 events: A 2, B 2. Neither events nor a link cue: A 1,599, B 59.
+Per group and period: `data/phase0/crawl_measures.csv`.
 
 ### The corpus (measured)
 Corpus file SHA-256 `80c5ab8477ddc6b3...` (`data/phase0/crawl_corpus.jsonl`, 1,308,414 units). Have-index: 67,302
@@ -398,17 +448,20 @@ These are term counts, not hostility, and not yet checked by hand.
 | B 飞雪吧 | 16 | 6 | 2006-06-08 (floor) |
 | C 飞雪吧 / 厉娜吧 (existence only) | 4 / 0 | 1 / 3 | 2007-08-01 (title) / 2014-10-20 (title) |
 
-Most pre-broadcast hits are 出卖 and 不止一次, both ordinary words. **Whether any of them refers to the 2012 story is
-the hand check's second question; until then these are term hits, not precedence.** Per unit, with the survival
-rate of the thread's creation year: `data/phase0/crawl_m5.csv`.
+Most pre-broadcast hits are 出卖 and 不止一次, both ordinary words. **Hand check: none of the 130 pre-broadcast
+cue-L2 units of sets A and B refers to the 2012 story** (proxy check above). So in the threads that survive, no
+narrative cue precedes the broadcast; this says nothing about deleted threads (survival per creation year is in
+`data/phase0/crawl_m5.csv`). Set C's 4 pre-broadcast 飞雪吧 titles were not hand-checked.
 
-### M6, cue-L2 part (per unit, set A, all periods)
+### M6 (per unit, set A, all periods)
 - 厉娜吧 giant 159646669: 30/251,845 = 0.01% [0.01%, 0.02%]
 - 厉娜吧 giant 720545719: 0/248,577 = 0% [0%, 0.002%]
 - set A without the giants: 96/771,491 = 0.01% [0.01%, 0.02%]
 
 The giants do not carry more cue-L2 per unit than the rest of set A. On this measure, P2's worry (`docs/PROPOSALS.md`)
-that terms live in the unread pages of the long threads is not borne out. The H part waits for the proxy check.
+that terms live in the unread pages of the long threads is not borne out.
+H part (term proxy): giant 159646669 390/251,845 = 0.15% [0.14%, 0.17%]; giant 720545719 0/248,577; set A without
+the giants 1,329/771,491 = 0.17% [0.16%, 0.18%]. Same reading: the giants hold no extra hostile-term units.
 By period, set A: P0 114/1,230,652 = 0.01%; P1 10/37,427 = 0.03% [0.01%, 0.05%]; P2 2/3,771 = 0.05%
 [0.01%, 0.19%]; P3 0/63.
 
