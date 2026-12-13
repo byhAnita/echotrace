@@ -2,10 +2,10 @@
 
 ## Pick up here — 2026-12-11 (Weibo crawler built and piloted; the Tieba crawl-all session runs in parallel)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
-  up to `9303fd8`; later commits unpushed. `main` is not on the remote.
+  up to `7789b3f`; later commits unpushed. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests to Baidu. This session (on
-  `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. **Weibo is allowed in parallel**
+  `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. Tiers 1-3 finished and merged into `dev` (61cd775, 2026-12-13). Next for that session: tier 5, 不屈不挠粽子吧 (`docs/crawl-zongzi-plan.md`; Z0 (cap 10) approved by its paste-in instruction; Z1/Z2 only by approval lines in `data/crawl_queue/zongzi_list.txt` and `tier5.txt`, which this session writes when Yuhan approves). **Weibo is allowed in parallel**
   (Yuhan, 2026-12-11; a different host).
 - **Weibo (D4 in `docs/SOURCES.md`, design-draft 10.1, decided 2026-12-11):** our own crawler,
   `echotrace.sources.weibo` + `scripts/weibo/comments.py`, logged in with a cookie from an account Yuhan lends
@@ -21,7 +21,7 @@
   posts, and her posts from when 《后会友期》 started airing.
 - Earlier today: Batch D steps 1-4 (lexicon 0.2.0 frozen, `docs/coverage.md`), lexicon 0.3.0, H2 threshold and
   L4 N adopted, Q12 = H4a; leads in `docs/leads.md`.
-- Verified: `uv run pytest` (210 passed, 2026-12-13), ruff, ruff format, mypy in `backend/`; the new Weibo guards seen RED
+- Verified: `uv run pytest` (225 passed after the merge, 2026-12-13), ruff, ruff format, mypy in `backend/`; the new Weibo guards seen RED
   under mutation (ok check, host, cursor repeat, budget, replay-free budget, padding, cookie not stored, headers; HAR import: cookie refusal x3, host, status,
   kind, base64, raw_path).
 - Not verified: speaker attribution (Yuhan); the video URL; Baidu's and Weibo's terms on automated access; what
@@ -30,7 +30,7 @@
   and checklist in `data/raw/weibo/` (`wangpai-posts.md`). Timeline and an analysis proposal (L1a/L1b split, phases)
   are under discussion with Yuhan, not pre-registered. Hashtag 3 likely hit a 50-page cap.
 - Weibo app API (`api.weibo.cn`) checked 2026-12-11: it needs a signed request ("校验参数不存在"), not pursued; D5 stands (`docs/SOURCES.md`).
-- Next action: settle the analysis design with Yuhan; as she exports post HARs, run `har` on each. When the Tieba crawl finishes: merge `feat/crawl-all` into `dev`, add M1-M6 (with
+- Next action: settle the analysis design with Yuhan; as she exports post HARs, run `har` on each. Tieba tiers 1-3 are merged: add M1-M6 (with
   `packs/lexicon-0.2.0.yaml`), 0.3.0 counts, the proxy hand check (100 H units, seed 20261211) and the P2
   measurement to `docs/coverage.md`, and finalise go/no-go.
 

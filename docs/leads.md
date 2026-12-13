@@ -36,7 +36,7 @@ held (survival sample with later pages and comments: 41,062; 飞雪吧: 3,603; �
 vocabulary is absent from the 许飞吧, 厉娜吧, 超级女声吧 and 飞雪 samples. That fits either deletion in those
 forums or talk that lived in other forums.
 
-**To check, after the crawl ends (live requests, Tieba app API):** does 不屈不挠粽子吧 exist and answer; its thread
+**To check (planned in `docs/crawl-zongzi-plan.md`, 2026-12-13; live requests, Tieba app API):** does 不屈不挠粽子吧 exist and answer; its thread
 count and list depth; Wayback list snapshots near 2012-12; a thread created about 2012-12-05 whose floors match
 the text above. A matching thread would date the lead; none found would not refute it.
 
