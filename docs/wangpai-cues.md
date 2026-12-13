@@ -1,4 +1,4 @@
-# 《王牌对王牌》 2020: cue lists and phases (draft v0, 2026-12-12, for Yuhan's sign-off)
+# 《王牌对王牌》 2020: cue lists and phases (v1: signed off by Yuhan 2026-12-13, one phase boundary open)
 
 Channels and codes are defined in `docs/wangpai-2020.md` (Analysis). Anchor excerpts: `docs/transcripts/wangpai-2020.md`.
 Cues find candidates (recall); hand coding decides. A match never codes a comment by itself.
@@ -13,12 +13,22 @@ words; other terms as substrings. `X + Y` means both in the same comment. "Lina"
 
 ## Step 1: is the comment hostile to 许飞?
 Candidates: the lexicon's `hostility` group, plus these event terms (seen in comments, or in the anchors as noted):
-碰瓷, 搞事, 咄咄逼人 (repo2), 声讨 (episode), 尴尬, 情商, 一意孤行, 胡说八道, 任性, 不合群, 众人唾弃, 做人, 不择手段,
+碰瓷, 搞事, 咄咄逼人 (repo2), 声讨 (episode), 情商, 一意孤行, 胡说八道, 任性, 不合群, 众人唾弃, 做人, 不择手段,
 洗脚婢, 两面, 台上台下, 憨批, 演戏 (韩真真 interview), 搅合 (same).
 
 **Target.** A comment counts as hostile to 许飞 only if it names her (Xufei) or answers a post or comment that does,
 or is under her own post. Under a post about 厉娜 that names no one (the podcast, 厉娜's posts), a hostile comment
 that names no one ("离那种小人远一点") is coded **unnamed target** and reported apart, never added to 许飞's count.
+
+**Reunion atmosphere (R-atm, Yuhan 2026-12-13): not hostility.** 尴尬 and its kin are mostly said of the reunion as
+a whole ("they are not that familiar, this reunion feels awkward"), aimed at everyone or at the scene, not at 许飞.
+Such a comment is coded **R-atm** and counted as its own category, beside hostility, never inside it. The report
+gives, per phase, how many comments are about the reunion's atmosphere and how many attack 许飞: two different
+kinds of reception. A comment that blames the awkwardness on 许飞 ("许飞……让所有人尴尬") is L0-o (it may carry
+R-atm too). Cues: 尴尬, 冷场, 不熟, 塑料, 生疏, 场面, 重聚 (尴尬: episode, repos, seen in comments; the rest
+seen in comments or proposed, to be checked in the first hand-coding sample).
+**Hashtag text is removed before matching.** Every post in #许飞回应超女重聚尴尬# carries 尴尬 in its hashtag, and
+#许飞又搞事情# carries 搞事; cues are matched on the text with `#...#` spans stripped, the hashtag recorded apart.
 
 ## Step 2: channels (multi-label)
 | Channel | Cues | Rule | From the anchor? |
@@ -35,7 +45,8 @@ that names no one ("离那种小人远一点") is coded **unnamed target** and r
 | I-other | 演戏, 搅合, 走得太近 | + (韩真真 or 唐笑 or 采访) | the three other interviews |
 | N | lexicon `narrative`, `source_2012`; plus 捅刀, 高层, 解约, 好姐妹, 超女的瓜, 当年 | alone; L2, or L3 with an attribution cue | `balingshangxian-2012.md`; 捅刀..当年 seen in comments |
 | N attribution (L3) | 访谈, 节目里说, 上节目, 八零上线, 采访中 | + an N cue | the 18:26 comment under row 47; the 05-07 article |
-| L0-o | 碰瓷, 搞事, 咄咄逼人, 声讨, 一意孤行, 胡说八道, 任性, 炒作, 蹭热度, 尴尬 | hostile, no other channel | episode, repo2; seen in comments |
+| L0-o | 碰瓷, 搞事, 咄咄逼人, 声讨, 一意孤行, 胡说八道, 任性, 炒作, 蹭热度 | hostile, no other channel | episode, repo2; seen in comments |
+| R-atm (not hostility) | 尴尬, 冷场, 不熟, 塑料, 生疏, 场面, 重聚 | about the reunion or scene, no single target | see Step 1 |
 
 ## Known collisions (each one is a hand-coding rule)
 - **搞事 / 搞事情**: L0-o before 05-07; from 05-07 also I (the interview's "搞点什么事情", hashtag #许飞又搞事情#). Code I
@@ -48,22 +59,30 @@ that names no one ("离那种小人远一点") is coded **unnamed target** and r
 - **搬弄是非**: P, but the 05-07 腾讯娱乐 article also uses it (journalists retelling the old story, "跑到高层面前搬弄是非").
   From 05-07, 搬弄是非 + 高层/雪藏 is N attributed to an interview (L3 by the design's rule), not P.
 - **人品**: 唐笑 (05-09) says "这不是人品的问题"; a comment citing her is I-other, not S-c.
-- **I before its date**: an I or I-other cue before 05-06 is a coding error and is counted as one.
+- **I before its date**: an I-other cue before 05-06 10:58, or an I cue before 05-07 11:05, is a coding error and is
+  counted as one.
+- **S before the airing**: an S cue before 04-03 21:10 is a coding error unless it answers a preview clip.
 
-## Phases (draft; Yuhan signs off)
+## Phases (Beijing time, UTC+8; signed off by Yuhan 2026-12-13)
 | Phase | From | To | How exact |
 |---|---|---|---|
-| A | 2020-04-03 airing (hour **unverified**; until checked, 04-03 00:00) | 04-05 17:59, the first post saying "许飞刚发微博" | day-level start; end is the first evidence, the post itself may be some minutes earlier |
-| B | 04-05 17:59 | 04-06 10:56, 韩真真's post | exact (post time) |
-| C | 04-06 10:56 | 04-16 11:07 (海虾视频's post showing 许飞's) | upper bound; her post time is not known |
-| D | 04-16 11:07 | 04-22 00:00 (podcast release day) | day-level |
-| E | 04-22 00:00 | 05-06 00:00 (韩真真's interview day) | day-level |
-| F | 05-06 00:00 | 05-13 00:00 | interview week, by design |
+| A | 2020-04-03 21:10, airing on 浙江卫视 (season 5 aired Fridays 21:10, per its 百度百科 entry) | 04-05 17:59, the first post saying "许飞刚发微博" | start from the schedule; end is the first evidence, the post itself may be some minutes earlier |
+| B | 04-05 17:59 | 04-06 10:56, 韩真真's post | **in question**: the screenshot shows 10:56, the live post shows 11:56 to Yuhan (2026-12-13); see below |
+| C | 04-06 10:56 | 04-16 11:07 (海虾视频's post showing 许飞's; time seen in its screenshot) | upper bound; her post time is not known |
+| D | 04-16 11:07 | 04-22 00:00 (podcast release day) | day-level; the 喜马拉雅 app shows only the day, and day level is enough: comments on the podcast all fall in E |
+| E | 04-22 00:00 | 05-06 10:58 (韩真真's interview) | exact (article time) |
+| F | 05-06 10:58 | 05-13 00:00 | interview week, by design. Article times: 韩真真 05-06 10:58, 厉娜 05-07 11:05, 刘力扬 05-08 11:11, 唐笑 05-09 11:13 (official pages, Yuhan) |
 | G | 05-13 00:00 | | after |
 
-Inside B, K cannot appear before 10:56 and is seen at 11:55 ("厉娜也点赞了"); the like is between the two. Comments
-04-05 17:00-17:59 are flagged "boundary hour" and reported with both A and B in a sensitivity check.
+Inside B, K cannot appear before 韩真真's post and is seen at 11:55 ("厉娜也点赞了"); the like is between the two.
+Comments 04-05 17:00-17:59 are flagged "boundary hour" and reported with both A and B in a sensitivity check.
+
+**The 10:56 / 11:56 conflict (open, 2026-12-13).** The repost screenshot shows 韩真真's post at 10:56; Yuhan sees
+11:56 on the live post. The fans' screenshots show comments under it at 11:38 and 11:55, which cannot precede an
+11:56 post, so one of the labels is shifted by an hour (a display time zone is the likely cause, **unverified**).
+It is settled by the post's raw `created_at` (which carries `+0800`) in its HAR (W1 row 47), and the comment times
+are re-read from the same HAR. Until then B ends at 10:56.
 
 ## Not decided yet
-- The airing hour (Yuhan: the official schedule, or the earliest Weibo post from the 04-03 broadcast).
-- Whether 尴尬 is too broad for L0-o (it is also used of the whole scene, not of 许飞).
+- The B/C boundary (above).
+- R-atm's cues other than 尴尬, checked in the first hand-coding sample.

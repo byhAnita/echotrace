@@ -140,4 +140,13 @@ The 2012 episode says a friend went "to the boss" (老板面前), heard "from th
 韩真真's post tells it as "2008年公司高层换了一批……许飞去跟高层说厉娜想解约……被雪藏", and the 2020-05-07 腾讯娱乐 article
 says 厉娜 "早年……曾在采访中谈及自己因'被姐妹跑到高层面前搬弄是非'而遭公司雪藏". So either another, earlier interview of
 厉娜 used 高层 and 雪藏, or the retelling drifted. Lead: search for a 厉娜 interview (2010-2019) with 高层 / 雪藏 / 解约.
+
+**Yuhan's account (2026-12-13), to be sourced.** In every source we know (2012 《八零上线》, the 2020-04-22 podcast,
+the 2020-05-07 interview) 厉娜 names no one, and the passage is a few lines long. Her other public act: she
+unfollowed 许飞 on Weibo, and 许飞 unfollowed her the same day, in 2011 or 2012 (date to be found, Yuhan). So the
+attribution to 许飞 is most likely made by others, from (a) the mutual unfollow, (b) less interaction between two
+who were close during the 2006 contest; and "雪藏" from 厉娜's drop in work after her 2007 album 《Lina》, which
+Yuhan reports sold well (a sales figure of about 6 million CNY; **source not yet given**). Unofficial web posts may
+have spread this version. Test: the earliest dated text that names 许飞 as the friend, and the earliest with
+高层 / 雪藏; compare with the unfollow date. Tieba (2011-2013) is where to look.
 Details: `docs/transcripts/wangpai-2020.md`.
