@@ -11,7 +11,7 @@ Brief: `docs/crawl-all-plan.md`. Script: `scripts/phase0/crawl_all.py`; pure hel
 - Tier 1 DONE (471 of 600). Tier 2 DONE after C11: 39,509 of 70,000 used (11 runs, 2 refusals, 1 retried); `plan`:
   41,120 of 41,120 pages, 3,208 floors with comments, 0 pending, 0 manifest files absent. Tier 3 before C12: 32 of
   25,319 pages held, 25,287 missing (giants 159646669 with 12,890 pages and 720545719 with 12,429), cap 45,000. Tier 3 DONE after C18: 25,289 of 45,000 used (9 runs, 2 refusals retried once each); `plan`: 25,319 of
-  25,319 pages, 0 missing, 0 manifest files absent, 0 floors with comments (open question, see C13).
+  25,319 pages, 0 missing, 0 manifest files absent, 0 floors with comments (checked 2026-12-13 with one `pb/floor` request: none, see C18).
 - Fix (2026-12-12): `have_index` leaves out a held pb/floor file whose stored body is an errorno other than
   4/350008 (`is_refused` in `crawl_all.py`, `index_usable` in `crawl_index.py`), so the page is fetched again and
   a later good copy counts. Test `test_a_refused_body_is_not_held_and_a_later_good_copy_counts`, seen RED with the
@@ -187,8 +187,11 @@ files absent, 5 stored refusals (not held, fetched again), still 0 floors with c
 1,289 requests in one run, exit 0, no refusals, TIER DONE. Final `plan --tier 3`: 25,319 of 25,319 pages held,
 0 missing, page1_missing 0, 0 manifest files absent, 5 stored refusals (superseded by later fetches), 0 floors
 with comments. `summary`: tier 1 471 requests; tier 2 11 runs, 39,509 requests; tier 3 9 runs, 25,289 requests.
-Open: whether the two giant threads truly have no floor comments; a one-request `pb/floor` check would settle it
-(needs Yuhan's approval).
+Floor-comment check (Yuhan approved, 2026-12-13): the two giants span 2007-01-01 to 2007-12-05 (159646669) and
+2010-02-26 to 2010-07-13 (720545719), read from the stored pages. One `pb/floor` request on the latest floor
+(720545719, pid 8916823836, page 1), run `floorcheck_t3/20261213T171615Z`: no errorno, an empty comment list,
+total_page 0. So the 0 is real for that floor, not a missing field 13; with every floor of both threads posted by
+mid-2010, no floor comments are expected. Unverified: when Tieba introduced floor comments.
 
 ## Chunk log
 | Chunk | Tier | Run id | Requests | Refusals | Manifest SHA-256 | Notes |
