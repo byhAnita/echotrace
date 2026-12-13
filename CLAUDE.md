@@ -1,8 +1,8 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-11 (Weibo crawler built and piloted; the Tieba crawl-all session runs in parallel)
+## Pick up here — 2026-12-13 (crawl-all corpus and M1/M5 written; proxy hand check next; Weibo HARs by hand)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
-  up to `7789b3f`; later commits unpushed. `main` is not on the remote.
+  up to `b8778c8`; later commits unpushed. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests to Baidu. This session (on
   `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. Tiers 1-3 finished and merged into `dev` (61cd775, 2026-12-13). Next for that session: tier 5, 不屈不挠粽子吧 (`docs/crawl-zongzi-plan.md`; Z0 (cap 10) approved by its paste-in instruction; Z1/Z2 only by approval lines in `data/crawl_queue/zongzi_list.txt` and `tier5.txt`, which this session writes when Yuhan approves). **Weibo is allowed in parallel**
@@ -30,9 +30,14 @@
   and checklist in `data/raw/weibo/` (`wangpai-posts.md`). Timeline and an analysis proposal (L1a/L1b split, phases)
   are under discussion with Yuhan, not pre-registered. Hashtag 3 likely hit a 50-page cap.
 - Weibo app API (`api.weibo.cn`) checked 2026-12-11: it needs a signed request ("校验参数不存在"), not pursued; D5 stands (`docs/SOURCES.md`).
-- Next action: settle the analysis design with Yuhan; as she exports post HARs, run `har` on each. Tieba tiers 1-3 are merged: add M1-M6 (with
-  `packs/lexicon-0.2.0.yaml`), 0.3.0 counts, the proxy hand check (100 H units, seed 20261211) and the P2
-  measurement to `docs/coverage.md`, and finalise go/no-go.
+- **Crawl-all coverage (2026-12-13):** `scripts/phase0/crawl_corpus.py build|tables|sample` (offline; definitions in
+  `echotrace.measures`, tests seen RED x11) built 1,308,414 units of tiers 1-3 and wrote the corpus, M1, M5 and the
+  cue-L2 part of M6 into `docs/coverage.md`. The two giants are both 厉娜吧 threads. M2-M4 and H are not written
+  up: the proxy sample is drawn (`data/phase0/proxy_check.csv`, local: 100 H units + all 148 cue-L2 units).
+- Next action: the proxy hand check: read `data/phase0/proxy_check.csv` and code hostile / toward 许飞 /
+  refers to 2012 (slur units coded, never quoted); then write M2-M4 and M6's H part under the frozen rules and
+  finalise go/no-go. Alongside: run `har` on each Weibo HAR as Yuhan exports it; write `zongzi_list.txt` /
+  `tier5.txt` approval lines when Yuhan approves Z1 / Z2.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's

@@ -1,8 +1,9 @@
 # Phase 0 coverage (EchoTrace)
 
-Status (2026-12-11): Batch D step 4 written from the Batch C data. The crawl-all measures M1-M6 are added when
-the crawl session finishes (tiers 1-3). The first section was committed before any crawl-all result was read,
-and must not be edited after that; changes go under "Deviations" with a date and a reason.
+Status (2026-12-13): Batch D step 4 was written from the Batch C data. Tiers 1-3 are merged; the crawl-all
+corpus, M1, M5 and the cue-L2 part of M6 are added below; M2-M4 wait for the proxy check. The first section was
+committed before any crawl-all result was read, and must not be edited after that; changes go under
+"Deviations" with a date and a reason.
 
 **In short:**
 - Old Tieba threads still open by id: 53-93% per creation year for 2006-2011, in all three forums. Before 2016
@@ -331,7 +332,7 @@ Against today's numbers (2011 and 2012 creation years, as the closest cells):
 So H2 can only be answered for 许飞吧, the forum least likely to keep hostility toward 许飞 (design-draft 6.2,
 asymmetric deletion). That limit goes into the H2 wording.
 
-## Go/no-go per research question (provisional until M1-M6)
+## Go/no-go per research question (provisional until M2-M4 and the proxy check)
 | Question | Decision | Why |
 | --- | --- | --- |
 | H1 Share | **Go, Tieba only** | Text with dated posts opens for 2006-2012 and 2016-2026. 2013-2015 has no frame, and Weibo is blocked, so H1 is a statement about surviving Tieba threads. Narrative cues are so rare that L2+ shares may be too small to estimate; M3 on the crawl-all text decides whether H1 is reported as shares or as counts. |
@@ -340,9 +341,76 @@ asymmetric deletion). That limit goes into the H2 wording.
 | H4 Continuity | **Go for Tieba 2016-2026; no-go for 2012-2015** | The creation-sorted list is nearly complete from 2016 (124 of 125 survivors listed in 许飞吧), so it can serve as a full frame. 2013-2015 has none, and the 2020-2025 bursts named in design-draft 3 likely happened on Weibo (**assumption**). |
 | H5 厉娜's later conduct | **Go from 2018-12-07 only** | Her own posts are reachable through the Baidu mirror from 2018-12-07 and the blog for 2007-2010. 2012-2018 has no own-post data. Port in Phase 2. |
 
-## Crawl-all measures (M1-M6): pending
-The crawl session was in tier 2 when this was written (about 2,200 requests, 0 refusals). M1-M6, the proxy check
-and the P2 measurement are added here when it finishes, under the rules frozen above.
+## Crawl-all measures (M1-M6): corpus, M1, M5, cue-L2 part of M6 (2026-12-13)
+Tiers 1-3 are merged (61cd775). Built offline by `scripts/phase0/crawl_corpus.py` (`build`, `tables`, `sample`)
+with the measure definitions in `backend/src/echotrace/measures.py` (tested; each guard seen RED under mutation).
+Tier membership comes from `crawl_all.py` itself (imported), so it cannot drift from what was crawled. Lexicon
+**0.2.0** throughout, as frozen; 0.3.0 counts are in `data/phase0/crawl_terms_by_year_lexicon_0.3.0.csv`
+(exploratory, not written up yet).
+
+**M2-M4 and the H part of M6 are not written up yet:** the proxy check comes first (frozen rule). The sample is
+drawn: `data/phase0/proxy_check.csv` (local), 100 of the 1,803 H units of sets A and B in P0-P2 (seed 20261211),
+and all 148 cue-L2 units of sets A and B (fewer than the cap of 200). The pool size 1,803 is an M2 count and was
+seen when the sample was drawn; no other M2-M4 number was read.
+
+### The corpus (measured)
+Corpus file SHA-256 `80c5ab8477ddc6b3...` (`data/phase0/crawl_corpus.jsonl`, 1,308,414 units). Have-index: 67,302
+pages and 3,232 comment pages held, 0 manifest files absent, 5 stored refusals left out (a later good copy
+counts). Every opened thread of sets A and B has all its pages: A 64,767 of 64,767, B 1,672 of 1,672.
+
+| Set | Threads | Units | Titles / floors / comments | Authors | P0 | P1 | P2 | P3 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| A (step 2, tiers 2-3) | 775 | 1,271,913 | 775 / 1,265,657 / 5,481 | 16,284 | 1,230,652 | 37,427 | 3,771 | 63 |
+| B (飞雪吧, tier 2) | 357 | 28,946 | 357 / 28,301 / 288 | 2,439 | 27,857 | 151 | 359 | 579 |
+| C (tier 1, by title) | 104 opened, 9 gone | 7,555 | 104 / 7,406 / 45 | 1,030 | 7,224 | 124 | 22 | 185 |
+
+Set A by forum: 许飞吧 95,242 units (282 threads), 厉娜吧 1,108,005 (296), 超级女声吧 68,666 (197). **The two giants
+are both 厉娜吧 threads** (159646669, created 2007-01-01, 251,845 units; 720545719, created 2010-02-27, 248,577),
+so 39% of set A is two threads of one forum, almost all P0. Rates for set A are given with and without them.
+
+### M1 terms per year (cue terms, units; set A)
+| Term (group) | to 2011 | 2012 | 2013-2019 | 2020-2025 | 2026 |
+| --- | --- | --- | --- | --- | --- |
+| all units | 1,214,944 | 20,501 | 32,634 | 3,771 | 63 |
+| 厉娜 (lina_alias) | 86,950 | 173 | 1,138 | 14 | 0 |
+| 娜娜 (lina_alias) | 7,199 | 2 | 225 | 2 | 1 |
+| ln (lina_alias) | 6,754 | 1 | 0 | 0 | 0 |
+| 出卖 (narrative) | 70 | 0 | 1 | 0 | 0 |
+| 告密 | 7 | 1 | 1 | 0 | 0 |
+| 雪藏 | 3 | 0 | 4 | 0 | 0 |
+| 对号入座 | 4 | 0 | 0 | 2 | 0 |
+| 打小报告, 白眼狼, 插刀 | 4, 4, 3 | 0 | 0 | 0 | 0 |
+| 不止一次 (source_2012) | 15 | 0 | 0 | 0 | 0 |
+| 无中生有 (source_2012) | 3 | 0 | 2 | 0 | 0 |
+| 80上线 (source_2012) | 0 | 3 | 0 | 0 | 0 |
+| 好朋友 (narrative, flagged) | 208 | 9 | 16 | 0 | 0 |
+
+No other narrative or source_2012 term has a hit in set A. Set B: 出卖 10, 对号入座 4, 不止一次 3, 告密 3 (all 2026),
+八零上线 1 (2026), 雪藏 1 (2026). Per-author counts and all other terms: `data/phase0/crawl_terms_by_year.csv`.
+These are term counts, not hostility, and not yet checked by hand.
+
+### M5 precedence (cue-L2 units, before / from 2012-07-01)
+| Set, forum | Before | From | Earliest |
+| --- | --- | --- | --- |
+| A 许飞吧 | 5 | 2 | 2009-10-07 (floor) |
+| A 厉娜吧 | 91 | 8 | 2006-11-30 (floor) |
+| A 超级女声吧 | 18 | 2 | 2005-08-23 (floor) |
+| B 飞雪吧 | 16 | 6 | 2006-06-08 (floor) |
+| C 飞雪吧 / 厉娜吧 (existence only) | 4 / 0 | 1 / 3 | 2007-08-01 (title) / 2014-10-20 (title) |
+
+Most pre-broadcast hits are 出卖 and 不止一次, both ordinary words. **Whether any of them refers to the 2012 story is
+the hand check's second question; until then these are term hits, not precedence.** Per unit, with the survival
+rate of the thread's creation year: `data/phase0/crawl_m5.csv`.
+
+### M6, cue-L2 part (per unit, set A, all periods)
+- 厉娜吧 giant 159646669: 30/251,845 = 0.01% [0.01%, 0.02%]
+- 厉娜吧 giant 720545719: 0/248,577 = 0% [0%, 0.002%]
+- set A without the giants: 96/771,491 = 0.01% [0.01%, 0.02%]
+
+The giants do not carry more cue-L2 per unit than the rest of set A. On this measure, P2's worry (`docs/PROPOSALS.md`)
+that terms live in the unread pages of the long threads is not borne out. The H part waits for the proxy check.
+By period, set A: P0 114/1,230,652 = 0.01%; P1 10/37,427 = 0.03% [0.01%, 0.05%]; P2 2/3,771 = 0.05%
+[0.01%, 0.19%]; P3 0/63.
 
 ## Deviations
 - **D1, 2026-12-11: lexicon 0.3.0.** Yuhan added the nicknames and cues she read in a hostile screenshot dated
