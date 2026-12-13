@@ -1,8 +1,8 @@
 # EchoTrace (回声溯源)
 
-## Pick up here — 2026-12-13 (crawl-all M1-M6 and proxy hand check written; go/no-go final; Weibo HARs by hand)
+## Pick up here — 2026-12-13 (proxy codes accepted; tier 5 read approved; tier 6 brief written; Weibo HARs by hand)
 - Written by Claude Code, on branch `dev`. Remote: `origin` = github.com/byhAnita/echotrace (public). `dev` is pushed
-  up to `4f34bc6`; later commits unpushed. `main` is not on the remote.
+  up to `9dfff76`; later commits unpushed. `main` is not on the remote.
 - **Two sessions at once (Yuhan's exception, 2026-12-11):** a crawl session works in the worktree
   `D:/EchoTrace-crawl` on `feat/crawl-all` and is the only process that sends requests to Baidu. This session (on
   `dev`) never edits the crawl session's files. Rules: `docs/crawl-all-plan.md`. Tiers 1-3 finished and merged into `dev` (61cd775, 2026-12-13). Next for that session: tier 5, 不屈不挠粽子吧 (`docs/crawl-zongzi-plan.md`; Z0 (cap 10) approved by its paste-in instruction; Z1/Z2 only by approval lines in `data/crawl_queue/zongzi_list.txt` and `tier5.txt`, which this session writes when Yuhan approves). **Weibo is allowed in parallel**
@@ -33,13 +33,20 @@
 - **Crawl-all coverage (2026-12-13):** `scripts/phase0/crawl_corpus.py build|tables|sample` (offline; definitions in
   `echotrace.measures`, tests seen RED x11) built 1,308,414 units of tiers 1-3 and wrote the corpus, M1, M5 and the
   cue-L2 part of M6 into `docs/coverage.md`. The two giants are both 厉娜吧 threads. **Proxy hand check done**
-  (Claude, one coder, not checked by Yuhan; codes in `data/phase0/proxy_check.csv`, local): hostile 28/100, toward
+  (Claude, one coder; Yuhan accepted the codes as they are, 2026-12-13; codes in `data/phase0/proxy_check.csv`, local): hostile 28/100, toward
   许飞 0/100, so M3/M4 are term counts only (frozen rule); cue-L2 refers to the 2012 story 7/148, 0 of 130 before
   the broadcast. M2-M6 and the final go/no-go are in `docs/coverage.md`; two 《八零上线》 leads (a 2012-04-29
   mention, a Youku link) in `docs/leads.md`.
-- Next action: Yuhan reviews the proxy codes (or asks for a second coder) and the go/no-go; Weibo HARs are now
-  the main H1 source. Alongside: run `har` on each Weibo HAR as Yuhan exports it; write `zongzi_list.txt` /
-  `tier5.txt` approval lines when Yuhan approves Z1 / Z2.
+- **Tier 5 (粽子吧) read approved** (Yuhan delegated the workflow, 2026-12-13): approval line `cap 150` written into
+  `data/crawl_queue/tier5.txt`; dry plan 54 pages missing, 44 floors with comments. Two hand-lead 粽子吧 threads
+  (2011 Weibo unfollow) and one 厉娜吧 thread (2012-06-28 broadcast notice) need tids from Yuhan's share links
+  (screenshots in `data/raw/tieba_app/2011/`).
+- **Tier 6 brief** `docs/crawl-tier6-plan.md`: every held but unread pre-2013 id of 许飞吧/厉娜吧/飞雪吧 (3,112;
+  6a = 3,032 threads <= 100 est. pages, ~13,500 requests), 914 linked ids (6L), 80 big threads (6b, not
+  approved). Ids we hold are a small frame, not the whole forums. Waits for Yuhan's paste-in.
+- Next action: Yuhan pastes the tier-6 instruction into the crawl session and sends the three share links;
+  run `har` on each Weibo HAR as she exports it. After tiers 5-6 finish: merge `feat/crawl-all`, add them to
+  `crawl_corpus.py build`.
 
 ## What this project is
 A measurement of how much online hostility toward 许飞 (2012 to 2026) links to 厉娜's

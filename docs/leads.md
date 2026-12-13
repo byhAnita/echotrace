@@ -161,6 +161,10 @@ lexicon cue in the surviving threads of tiers 2-3; 2012-2016 text without a cue 
   厉娜 said her next drama role is a big villain. The broadcast date used everywhere is 2012-07-01 (confirmed by
   Yuhan, 2026-12-10). Either she appeared on 《八零上线》 (or a similarly named show) before that, or the date is
   of a different programme. Check: the show's episode list for 2012-03 to 2012-04.
-- A 厉娜吧 floor of 2012-07-25 says "准备看80上线" and links a Youku video (id in
-  `data/phase0/proxy_check.csv`, unit 205). It may be the episode, which would settle the "video URL" item in
-  `CLAUDE.md`. Not opened.
+- A 厉娜吧 floor of 2012-07-25 says "准备看80上线" and links a Youku video (unit 205 in
+  `data/phase0/proxy_check.csv`). Yuhan (2026-12-13): most likely a fan copy of the 2012-07-01 episode, which we
+  already have; not pursued. The link itself was not opened.
+- The 2012-04-29 floor: thread 1560318682, floor (post id) 19259283793; Yuhan checks it by hand (2026-12-13).
+- A 厉娜吧 thread of 2012-06-28 (screenshot `data/raw/tieba_app/2011/80discussion.jpg`, from Yuhan) announces the
+  broadcast: 《80上线》, 7月1日 22:30, 山东教育卫视, later on Youku; 51 replies. It agrees with the 2012-07-01 date.
+  It is not in the corpus (tiers 1-3 hold 305 厉娜吧 threads); no tid yet, Yuhan's share link would give it.
